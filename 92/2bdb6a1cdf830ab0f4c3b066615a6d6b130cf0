@@ -1,0 +1,29 @@
+docs/explainers/pstack-architecture.md
+  s_8fa030ea9276c0::t_b55208433624cb 209,211-213
+  s_8fa030ea9276c0::t_6b62f1ea0a4337 1-208,210,214-274,284-338
+  s_8fa030ea9276c0::t_f09b053bb95969 275-283
+docs/explainers/assets/pstack-architecture/system.mmd
+  s_8fa030ea9276c0::t_6b62f1ea0a4337 1-33
+README.md
+  s_8fa030ea9276c0::t_b55208433624cb 80-83
+docs/explainers/assets/pstack-architecture/system.svg
+  s_8fa030ea9276c0::t_7fb4593b94d5b6 1
+docs/explainers/pstack-architecture.html
+  s_8fa030ea9276c0::t_41bc4251d3f010 1-434
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "922bdb6a1cdf830ab0f4c3b066615a6d6b130cf0",
+  "prompts": {},
+  "sessions": {
+    "s_8fa030ea9276c0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22fd4-ee1c-7100-a791-f7e97f14a435",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "wangzhehan <wangzhehan@jd.com>"
+    }
+  }
+}
