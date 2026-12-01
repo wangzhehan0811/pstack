@@ -1,0 +1,786 @@
+skills/poteto-mode/scripts/watch-pr/github.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,470
+skills/statechart/scripts/test/corpus/LoginGuarded/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,8
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-6,9
+skills/statechart/scripts/run.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,45,131,190,271,280
+skills/why/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10
+skills/statechart/scripts/statechart
+  s_8fa030ea9276c0::t_1235517c655b33 2,19-20
+skills/statechart/scripts/test/corpus/CounterJump/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,7,13
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8-11,14
+skills/statechart/scripts/test/corpus/UserNoDeadlock/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-15
+skills/statechart/scripts/test/corpus/Counter/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-7
+skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,13,17,23
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-11,14-15,18-19,21,24-25,27-28
+skills/statechart/scripts/test/lean-corpus/InlineSubproof/InlineSubproof.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 9
+docs/guide/04-design.md
+  s_8fa030ea9276c0::t_1235517c655b33 14,25,47,54,65,78,86,97,108,116
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8,10-11,17,19,21-22,28,44,50-51,57,59,61-62,68,70,72-73,75,81,83,89,91-92,94,100,102-103,105,111,113,119,121-122,124,126-132,134,136
+skills/statechart/scripts/kill.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/poteto-mode/worker.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1,3-11
+skills/statechart/scripts/test/corpus/CounterGuard/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8-9,12,14
+  s_8fa030ea9276c0::t_276a867ae94975 1,7,11
+skills/principle-encode-lessons-in-structure/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12
+skills/statechart/scripts/test/corpus/Shadow/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-8
+skills/statechart/scripts/test/corpus/CounterStop/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-6
+skills/statechart/scripts/test/corpus/MediaPlayerFixed/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-7,10
+skills/statechart/scripts/test/java.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-3
+skills/poteto-mode/playbooks/multi-phase-plan.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-10,12
+skills/statechart/scripts/test/lean-corpus/WithSorry/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,14,18,34,41
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-12,15-16,19-20,24-25,28-29,32,35-36,38,42-43
+skills/statechart/scripts/passes/reach.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,18,104,117
+skills/principle-type-system-discipline/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 7-8,10,13,16
+  s_8fa030ea9276c0::t_5023b81b269a39 3,12,14
+skills/statechart/scripts/test/corpus/CounterView/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-27
+skills/statechart/scripts/lean/passes/check.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,13,44
+skills/principle-subtract-before-you-add/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-19
+skills/statechart/scripts/test/lean-view.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/show-me-your-work/scripts/log.sh
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-3,19-20,26-31
+skills/statechart/scripts/lean/passes/inline.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,14
+skills/make-bot-ui/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4-6,9-10,12,14-15,17,20,22-25,27-28,30,32,34-38,40,42-43,45,55,57-58,60,62,64,66,70-72,74-76,78,80-81,83,85,90,92,98,104,106-107,109,111-112,114-117,119-122
+skills/statechart/scripts/backends/mermaid.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,104,150
+skills/arena/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17-20,22-23,25,27,29-30,32,34-35,37,39,41-42,44,46,48-49,51,53-54,56
+skills/statechart/scripts/test/corpus/CounterFan/CounterFan.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+skills/statechart/scripts/test/tlc.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,24,36,70,95
+skills/bro/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7
+skills/statechart/scripts/test/lean-corpus/EquationArms/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-24
+skills/create-verification-skill/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17-21,23,25-26,28,30-35,37-38,40,42-43,45,47-48,50
+skills/statechart/scripts/test/corpus/MediaPlayer/MediaPlayer.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-5,10,12,23,29,34,39,44,53,61,71,76,81,88,97,100,104
+skills/statechart/scripts/frontends/marks.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,34,83
+skills/statechart/scripts/test/corpus/SpacedNames/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-15
+skills/statechart/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17-18,20,26,28-29,31,37-43,45-46,48-49,51-53,55-56,58,60-62,64,66,68,70,72-74,76,78,80,82-85,87-88,90-95,97-98,100,102-105,107-108,110,112-116,118,120-122,124-125,127-130,132,134-135,137,139,141,143-144,146,148-149,151-155
+skills/principle-test-behavior-not-implementation/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17
+skills/statechart/scripts/test/messages.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/backends/report.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,43
+skills/statechart/scripts/test/lean-deps.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/poteto-mode/SKILL.md
+  s_8fa030ea9276c0::t_5023b81b269a39 21,26-27,43-44,55,57-58,62,68,70,86,93,97,99,101,103
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,9-10,12,14-15,17,19,22-25,28-31,33-34,36,38,40-42,45-49,51,53-54,56,60,63-66,71,73,75,77-78,80,82,84,88-89,91,95-96,105,107,110,112-118,120-121,123,125,128,130
+docs/guide/06-verify-and-ship.md
+  s_8fa030ea9276c0::t_1235517c655b33 16,39,70,74,113,130,139,150,156,167
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8,10-11,13,19,21,23-27,29,31,33-34,36,42,44-50,52,54-55,57,63,65,67,77,79,81-86,88,90-91,93,99,101-102,104,110,116,118,120,122,124-125,127,133,135-136,142,144-145,147,153,159,161-162,164,170,172
+skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,14,21
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-12,15-16,19,22-23,25
+skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-21
+skills/poteto-mode/scripts/watch-pr/types.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,6,10,238-240,242-246
+skills/poteto-mode/playbooks/perf-issue.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-15,17-22,24,26
+skills/statechart/scripts/lean/passes/contract.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,15,40
+skills/statechart/scripts/test/corpus/CounterView/CounterView.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 15
+skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,13,17,24
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-11,14-15,18-19,22,25-26,28,30
+skills/statechart/scripts/test/lean-corpus/WithSorry/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-37
+skills/poteto-mode/playbooks/autopilot-full.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-9,11,13-15,17-18,20-21,23-24,26
+skills/statechart/scripts/test/corpus/MediaPlayerProps/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,15,21
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-7,10-13,16-19,22
+docs/guide/02-poteto-mode.md
+  s_8fa030ea9276c0::t_1235517c655b33 38,57,68,76,84,95,103,114,127,135,146
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-9,30,32-33,35,41,43-44,46,48-52,54,60,62-63,65,71,73,79,81,87,89-90,92,106,108-109,111,117,119-120,122,124,130,132,138,140-141,143,149,151,153,155
+skills/statechart/scripts/test/corpus/FirstRule/FirstRule.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+skills/statechart/scripts/test/lean-corpus/TermMode/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,15
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-13,16-17,19,21
+skills/poteto-mode/playbooks/feature.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-18,20,22
+skills/statechart/scripts/test/corpus/DieHard/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-17
+skills/statechart/scripts/test/corpus/LoginParallel/LoginParallel.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-5,10,12,23,28,37,47,52,61,65
+agents/poteto-agent.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,8-9,11
+skills/principle-laziness-protocol/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10-11
+skills/ketchup-video/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17,19,21,23-24,26,28-29,31,33
+automations/benny/skills/reproduce-and-fix-issues/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17-34,36-37,39,41-46,48,50,52-55,57,59-60,62,64,66-68,70,80,82,84-85,87,89-90,92,94,96-99,101,103-104,106,108,110,112-113,115,117,119,121-128,130,132,134-135,137,139,141,143-149,151,153-154,156,158,160-167,169,171,173-174,176,178,180,182,184-190,192,194,196-197,199,201-204,206,208,210,212-213,215,217,219,221-225,227,229,231-232,234,236,238,240-241,243,245-251,253,255,257-258,260,262,264-268,270,272,274,276,278-281,283-284,286,288,290-295,297,299,301-302,304,306-313,315,317,319-320,322,324-327,329
+docs/guide/03-understand.md
+  s_8fa030ea9276c0::t_1235517c655b33 16,25,34,45,53,62,68,79
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8,10-11,13,19,21-22,28,30-31,37,39,41-42,48,50,56,58-59,65,71,73-74,76,82,84,86
+skills/statechart/scripts/passes/label.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,58,72,103,117,242
+skills/poteto-mode/scripts/watch-pr/cli.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,12
+skills/statechart/scripts/test/corpus/CounterOrder/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-15
+skills/statechart/scripts/test/corpus/CounterStop/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7
+  s_8fa030ea9276c0::t_276a867ae94975 1,6
+skills/statechart/scripts/test/corpus/CounterRules/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,7,13,19,26
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8-9,11,14-15,17,20-21,23-24,27
+skills/statechart/scripts/frontends/verdict.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,24
+skills/statechart/scripts/frontends/spec.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,8,37,66,92,107
+skills/correct/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17,19-20,22-25,27-28,30,32-33,35,37
+skills/statechart/scripts/lean/passes/reduce.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,5,27
+skills/statechart/scripts/passes/loop-check.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,17
+skills/statechart/scripts/test/corpus/LoginParallel/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,8,18
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-6,9-16,19
+skills/statechart/scripts/test/corpus/LoginParallel/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/corpus/CounterInitPast/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-6,9-10,14
+  s_8fa030ea9276c0::t_276a867ae94975 1,8,13
+skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-26
+skills/poteto-mode/scripts/watch-pr/policy.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,10,36,63,153,166,178,191,227,247,298,323,343,379,438,576,597,668,732
+skills/statechart/scripts/test/corpus.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,45,48,51-54,60
+skills/statechart/scripts/backends/cfg.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,5,23
+skills/statechart/scripts/worker.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/corpus/MediaPlayerProps/MediaPlayer.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-5,10,12,23,29,34,39,44,53,61,71,76,81,88,97,100,104
+skills/statechart/scripts/frontends/view.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,64
+skills/poteto-mode/playbooks/autopilot-stack.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9
+skills/statechart/scripts/test/corpus/PickWorker/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-7
+skills/statechart/scripts/test/lean-corpus/ErrorTactic/ErrorTactic.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 9
+skills/statechart/scripts/test/corpus/CounterTie/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-27
+skills/statechart/scripts/test/lean-corpus/NativeDecide/NativeDecide.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 7
+skills/statechart/scripts/test/corpus/CounterInitPastHolds/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-7
+skills/statechart/scripts/test/corpus/CounterFan/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-12
+skills/statechart/scripts/test/corpus/HiddenClock/HiddenClock.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+skills/principle-fix-root-causes/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-15
+skills/statechart/scripts/lean/passes/view-lemmas.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,17,37
+skills/principle-model-the-domain/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14,16
+skills/statechart/scripts/test/corpus/CounterInstance/CounterSteps.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 7
+skills/statechart/scripts/test/corpus/CounterStop/CounterStop.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 16
+skills/swarm/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10-11,13,15,17-18,20-21,23-26,28-29,31,33,35,37,39,41-42,44,46-47,49
+automations/benny/templates/reproduce-automation-prompt.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8,14,24,26,28,30,32,34
+skills/statechart/scripts/lean/Extract.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1525
+  s_8fa030ea9276c0::t_45f4ecb4cebdef 5,16,21,27,81,100,120,131,154,163,172,176,214,218,222,235,274,296,338,354,383,408,459,463,470,488,505,513,522,527,534,566,570,576,611,622,630,679,688,709,721,731,741,745,855,862,867,878,887,895,902,940,944,1020,1025,1037,1440,1517
+skills/poteto-mode/scripts/watch-pr/github.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,34,54,66,79,87,99,103,108,113,123,130,168-170,177,206,237,251,267-270,290,326,349,366,378,409,431,464,639,662,676,701,707-708,754
+skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-48
+skills/statechart/scripts/test/lean-corpus/TermMode/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-18
+skills/statechart/scripts/test/config-fuzz.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,103,113,162,180,194
+skills/statechart/scripts/test/corpus/CounterInitPast/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-12
+skills/principle-experience-first/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-16,18,20
+skills/statechart/scripts/test/corpus/CounterInitPastHolds/CounterInitPastHolds.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 11
+skills/poteto-mode/scripts/watch-pr/render.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,6,25,37,50,61,67,91,153
+skills/principle-prove-it-works/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12
+skills/statechart/scripts/test/corpus/CounterLoop/CounterLoop.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+docs/guide/07-overnight.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-9,11,13-16,18,20-21,23,32,34-39,41,43,45-46,60,62-63,65,67,73,75,77-78,80,82,88,94,100-101,103,105,107-110,112,118-119,121,123-124,126,128,130
+  s_8fa030ea9276c0::t_1235517c655b33 26-29,70,85,91,97,115
+skills/principle-guard-the-context-window/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13
+skills/statechart/scripts/test/corpus/PickWorker/PickWorker.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+skills/statechart/scripts/test/corpus/MediaPlayerFixed/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-9
+skills/principle-minimize-reader-load/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-14,16
+skills/poteto-mode/playbooks/refactoring.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-11,13-15,17
+  s_8fa030ea9276c0::t_5023b81b269a39 12
+skills/poteto-mode/playbooks/session-pickup.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-10,12
+skills/statechart/scripts/test/cli.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,20,77,100,109,133,246,255,288,313,321,335,341,362,1218,1326,1338,1352
+skills/statechart/scripts/test/corpus/CounterGuard/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-31
+skills/teach/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-18,20,22
+skills/statechart/scripts/frontends/messages.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,11,17
+skills/poteto-help/references/prompting.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9-13,15-16,18-20,22-23,25-28,30-31,33-36,38-39,41-42,44-45,47-52,54-55,57-59
+skills/statechart/scripts/frontends/dot.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,45
+skills/principle-never-block-on-the-human/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-16
+skills/statechart/scripts/test/lean-corpus/BranchFold/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,13,29
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-11,14-15,18-19,21-22,24-25,27,30-31,33
+skills/statechart/scripts/test/corpus/CounterLoop/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-14
+skills/statechart/scripts/test/corpus/TwoPhaseFixed/TwoPhaseFixed.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-3,71,76
+skills/statechart/scripts/test/corpus/SpacedNames/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7-8,10-11,14-15,17-18
+  s_8fa030ea9276c0::t_276a867ae94975 1,6,13
+skills/statechart/scripts/test/lean-corpus/WithSorry/WithSorry.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 15
+skills/statechart/scripts/test/corpus/CounterGuard/CounterGuard.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 14
+automations/benny/skills/reproduce-and-fix-issues/references/feature-map.example.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-9,11,16-17,19-20,22-23,25-26,28-29,35,37-38,40-42,45,47-48,50-54,56-57,59-61,63-64,69-70,72,74-75,77,79-80,82,84-85,87-88,90-91,93,95-96,98,100-101,103,105-106,108,110-111,113,115-116,118,120-121,123,125-126,128-129,131-132,134,136-137,139,141-142,144,146-147,149,151-152,154,156-157,159,161-162,164,166-167,169-170,172-173,175,177-178,180,182-183,185,187-188,190,192-193,195,197-198,200,202-203,205,207-208,210-211,213-214,216,218-219,221,223-224,226,228-229,231,233-234,236,238-239,241-249
+skills/statechart/scripts/passes/regions.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,37
+skills/statechart/scripts/passes/paths.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,18
+skills/statechart/scripts/test/corpus/CounterTieInGraph/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-11
+skills/unslop/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-41
+skills/principle-boundary-discipline/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12
+skills/poteto-mode/scripts/watch-pr/types.compile.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,69-70
+automations/benny/templates/triage-automation-prompt.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8,14,24,26,28,30,32,40
+skills/statechart/scripts/test/corpus/TypeGuard/TypeGuard.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+agents/comment-sicko.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,6-7,9,11,13,15,17-21,23,25,27,29,31,33
+skills/statechart/scripts/test/corpus/Login/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,7
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8
+skills/statechart/scripts/lean/passes/attribute.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,22
+skills/statechart/scripts/lean/passes/budget.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,16,90,97,113,140,155
+skills/statechart/scripts/test/lean-cli.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,20,50
+skills/interrogate/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17,20,22,24-25,27,29,31-32,34-36
+skills/statechart/scripts/test/lean-corpus/BranchFold/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-29
+skills/statechart/scripts/test/corpus/CounterStart/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-11
+skills/poteto-help/references/recipes.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,18-19,21-26,28-29,38-39,41-42,45,48-49,52-53,56-57
+skills/statechart/scripts/test/corpus/UserNoDeadlock/UserNoDeadlock.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 9
+skills/maintain-formal-verification-skill/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17-20,22,24-25,27,29-30,32,34,36-40,42,44-46,48,50-51,53,55-59,61,63
+skills/statechart/scripts/test/corpus/FirstRule/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,6,12,18,24
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7-8,10,13-14,16,19-20,22,25-26,28-30
+skills/statechart/scripts/test/corpus/CounterJump/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-12
+skills/statechart/scripts/test/corpus/MediaPlayerProps/MediaPlayerProps.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 7
+skills/poteto-mode/scripts/watch-pr/policy.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/lean/ir.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/lean/passes/blocks.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,5
+MIRROR.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8,10-11,13,15-18,29,36,38,40,42,49,51,57,59
+skills/statechart/scripts/test/corpus/Shadow/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,6
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7,9-10
+skills/principle-build-the-lever/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-15
+automations/benny/skills/setup-benny/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14,16,18-19,21,23,25,27-32,34,36,38,48,50,62,64,66,68,70,72-73,75,80,82-86,88,90,92,94,96-97,99,101-113,115,117,119,121-122,124,126-129,131,133-138,140,142,144-145,147,149-152,154,156-157,159,161,163-169,171,173-174,176,178,180-181,183,185,187-195,197,199-206,208,210-220,222,224-225,227,229,231,233-238,240,242-249,251,253-254,256,258,260-261,263,265,267,269-275,277
+skills/statechart/scripts/test/ConfigOracle.java
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,45-46
+skills/statechart/scripts/lean/frontends/facts.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,248,268
+skills/statechart/scripts/test/corpus/MediaPlayerProps/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-19
+skills/statechart/scripts/test/drawn.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/reframe/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7,9,11-14,16
+skills/statechart/scripts/test/lean-corpus/EquationArms/EquationArms.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 10
+skills/poteto-mode/scripts/watch-pr/fakes.test-helper.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,31,36,48,60,72
+skills/statechart/scripts/test/corpus/CounterRules/CounterRules.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 25
+skills/how/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17,19,21-22,24
+docs/guide/08-principles.md
+  s_8fa030ea9276c0::t_1235517c655b33 14,20,26
+  s_8fa030ea9276c0::t_5023b81b269a39 51
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-9,11,17,23,29,31-32,34,36-45,47,49-50,52-54,56,58-62,64,66-67,69,71,73,75
+skills/statechart/scripts/test/corpus/TwoPhase/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-20
+skills/automate-me/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14,16-17,19-20,22,24-25,27-30,32-33,35,37-41,43,45-50,52,54-55,57,59,61,63-64,66,68-75,77,79-80,82,84-88,90-91,93,95,97-98,100,102-103,105-110,112-113,115,117,119-120,122-123
+skills/ketchup/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17,19,21,23-24,26,28,30,32,34,36,38-39,41,43,45,47
+docs/guide/01-setup.md
+  s_8fa030ea9276c0::t_1235517c655b33 65
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9,15,17,19-20,22,28,30,32,34,36-37,39,41,43,45,47,49-50,52,54-57,59-60,62,68,70,72
+skills/statechart/scripts/test/corpus/Counter/Counter.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 11
+skills/statechart/scripts/test/corpus/Counter/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7,9
+  s_8fa030ea9276c0::t_276a867ae94975 1,6
+skills/statechart/scripts/test/corpus/TwoPhase/TwoPhase.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-3,71,76
+skills/statechart/scripts/test/lean-steps.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/create-verification-skill/references/feature-map-example/create-note.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9-12,14-15,17-19,21-22,24,28-44
+docs/guide/05-build-and-clean.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9,15,21,27,33,35,37,39,45-46,48,54,56-57,59,61-62,64,66,72,74-75,77,83,85,87,89
+  s_8fa030ea9276c0::t_1235517c655b33 12,18,24,30,42,51,69,80
+skills/statechart/scripts/test/corpus/Shadow/ShadowSub.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4
+skills/maintain-verification-skill/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17-19,21-22,24,26-27,29,31,33,35,37,39,41,43
+skills/principle-attack-the-premise/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-14,16
+skills/principle-outcome-oriented-execution/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-16,18-22
+skills/create-verification-skill/references/feature-map-example/search.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9-14,16-17,19-21,23-24,26,29-50
+skills/statechart/scripts/test/differential.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,141,226,320,354,376
+skills/statechart/scripts/test/corpus/DieHard/DieHard.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-3,35-36,39
+automations/benny/skills/reproduce-and-fix-issues/references/verify-existing-fix.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-9,11,13-15,17,19,21-22,24,26,28-31,33,35-36,38,40,42,44-49,51,53-54,56,58-62,64,66-67,69-70,72,74-78,80-81,83,85-88,90-91,93,95-98,100-101,103
+docs/guide/09-make-it-yours.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-9,15,17,23,25-26,28,34,36-37,39,41-44,46,52,54,56,59,65,67,69-70,72,78,80-81,83,89,95,97,99,101,104,106
+  s_8fa030ea9276c0::t_1235517c655b33 20,31,49,62,75,86,92
+skills/statechart/scripts/frontends/trace.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,6
+automations/benny/skills/triage-issue-reports/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17-30,32-33,35,37-43,45,47-48,50,52,54-61,63,65-69,71,73-74,76,78-82,84,86,88-89,91,93-94,96,98-99,101,103-104,106,108-109,111,113-114,116,118,120-121,123,125-128,130,132-135,137,139-140,142,144,146-151,153,155,157-158,160,162,164-170,172,174-177,179,181,183,185-186,188,190-196,198,200,202-211,213,215-216,218,220,222,224-228,230,240,242,244,246-247,249,251-255,257
+skills/statechart/scripts/lean/backends/report.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,37,74
+skills/statechart/scripts/test/corpus/MediaPlayerProps/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/typescript-best-practices/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,8-9,11,13,15-30,32
+skills/statechart/scripts/test/corpus/LoginParallel/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-17
+docs/guide/README.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-17,19,21,27,29-30,32,38,40
+  s_8fa030ea9276c0::t_1235517c655b33 24,35
+skills/statechart/scripts/test/corpus/Login/Login.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-5,10,19,25,31,37,46,50,54,63
+skills/statechart/scripts/lean/passes/mark.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,27,45,58,74,191,218,251,456
+skills/statechart/scripts/test/corpus/CounterInitPastHolds/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,7
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8
+skills/principle-make-operations-idempotent/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14,16
+skills/typescript-best-practices/references/patterns.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9,28,30-31,33,46,48-49,51,53,70,76,82,92,94-95,97,103,117,119-120,122,138,140-141,143,160,162-163,165,187,195,197-200,202-203,205,207-211,220-221,223,231,233-234,236,270,272-273,275,286-287,289,291-293,295-296,298,317,319-320,343
+skills/statechart/scripts/test/corpus/CounterView/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/show-me-your-work/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17,19-24,26,36-37,39,41,43,45,47-48,50,52,54-55,57-58,60-61,63,65-67,69,71-72,74,76-79,81,83-84,86,88-89,91
+skills/figure-it-out/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17-18,20,22-24,26,28-29,31,33-36,38,40-41,43,45-47,49-50,52,54-55,57,59
+skills/poteto-mode/playbooks/bug-fix.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-14,16
+skills/statechart/scripts/lean/passes/fold.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,26,65
+skills/statechart/scripts/passes/lift.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,14,54
+skills/statechart/scripts/test/corpus/LoginGuarded/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/corpus/UserNoDeadlock/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,6,12
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7-8,10,13-14,16-18
+skills/statechart/scripts/test/labels.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,256,303,388,454,523,576,612
+skills/poteto-mode/playbooks/trace-forensics.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-13,15
+skills/statechart/scripts/backends/plain-text.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,17,43,66
+skills/statechart/scripts/test/lean-render.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/tlc-out.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/poteto-mode/playbooks/investigation.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-11,13,15
+skills/principle-explain-the-number/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10-13,15
+skills/statechart/scripts/frontends/value.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,68
+automations/benny/FOR_AGENTS.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-74,84,86,88,90,92,94,96
+skills/statechart/scripts/test/chart.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,93,221
+skills/statechart/scripts/test/corpus/CounterInstance/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7-8,11-13,16
+  s_8fa030ea9276c0::t_276a867ae94975 1,6,15
+skills/statechart/scripts/test/corpus/CounterJump/CounterJump.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 20
+skills/statechart/scripts/test/lean-corpus/BranchFold/BranchFold.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 17
+skills/statechart/scripts/test/lean-corpus/Clean/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,14,29
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-12,15-16,19-20,22-23,27,30-31,33-34,36-37
+skills/statechart/scripts/test/lean-corpus/Mutual/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-26
+skills/statechart/scripts/test/lean-live.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,19,41
+skills/statechart/scripts/test/lean-corpus/Mutual/Mutual.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 24
+README.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,8,14,20,24,29,32-33,35,41,43-44,46,48,52,54,64-65,67,69-70,72,74,76,78-79,84,87,89,93,95,97,101-102,108,115,117,119,121-122,124,126-127,129,131,133-134,136,138,140-141,143,156,158,160-181,187,189-191,193,195,197,199-200,202,213,215,217-251,257-258,260,264,305-306,308,310,312,314,316-317,319,322,324,326-337,339,341-349,353-354,356,358-360,362,364-365,369-370,372,374,376,378,380-381,383,385,387-388
+  s_8fa030ea9276c0::t_1235517c655b33 91,99,146-147,151-152,205,209,267-300,367
+  s_8fa030ea9276c0::t_5023b81b269a39 338,340
+skills/statechart/references/render.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9,11,13,15
+skills/create-verification-skill/references/feature-map-example/README.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9-14,16-17,19-24,26-27,29-35,37-38,40,42-45,47,49-50,52-53
+skills/statechart/scripts/test/corpus/DieHard/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,7,18
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8-16,19
+skills/recall/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14,16,18-22,24-29,31-32,34,36-39,41,43
+skills/principle-redesign-from-first-principles/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-15,17
+skills/statechart/scripts/test/corpus/Shadow/ShadowLib.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 7
+skills/poteto-mode/playbooks/visual-parity.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-10,12
+skills/create-formal-verification-skill/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12-13,15,17,19-20,22,24-25,27-33,35-36,38,40,42-43,45,47-48,50
+skills/statechart/scripts/janitor.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/corpus/CounterView/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,8,14,20,30
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-6,9-10,12,15-16,18,21-22,24-28,31
+skills/statechart/scripts/test/corpus/TypeGuard/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,7,14
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8-9,11-12,15,17
+skills/principle-separate-before-serializing-shared-state/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12
+skills/statechart/scripts/pipeline.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,26,43,61
+skills/statechart/scripts/test/lean-corpus/Mutual/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,14,21
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-12,15-16,19,22-23,25,27-28,30
+skills/statechart/scripts/test/pipeline.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/poteto-mode/references/bugbot-triage.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,9,11-13,15,17-18,20,32,34-35,37-38,40-43,45-158
+skills/statechart/scripts/test/corpus/CounterDeadlock/CounterDeadlock.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+skills/poteto-mode/playbooks/eval.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-14,16,18-24,26
+skills/poteto-mode/playbooks/opening-a-pr.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8,10
+skills/statechart/scripts/test/corpus/CounterAction/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-20
+skills/statechart/scripts/test/corpus/Login/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/in-your-own-words/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7
+skills/statechart/scripts/passes/region-check.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,17
+skills/statechart/scripts/test/lean-corpus/NativeDecide/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-24
+skills/poteto-mode/playbooks/hillclimb.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-20,22
+skills/poteto-mode/playbooks/authoring-a-skill.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-9,11,13
+skills/statechart/scripts/lean/backends/mermaid.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,18,24,58,65,82,104,129
+skills/no-comments/references/comment-sicko.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,6-7,9,11,13,15,17-21,23,25,27,29,31,33
+skills/statechart/scripts/test/corpus/CounterLoop/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,6,15
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7-8,10-13,16
+skills/statechart/scripts/test/corpus/MediaPlayer/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,15
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-7,10-13,16
+skills/statechart/scripts/test/corpus/TwoPhaseFixed/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-11
+skills/principle-foundational-thinking/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14
+skills/blast-radius/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14,16-17,19,21-22,24,26-30,32,34-35,37-42,44-45,47-51,53,55
+skills/statechart/scripts/lean/frontends/view.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,33
+skills/statechart/scripts/test/lean-corpus/CustomAxiom/CustomAxiom.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 11
+skills/statechart/scripts/test/corpus/MediaPlayerFixed/MediaPlayerFixed.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-5,10,12,23,29,34,39,44,53,61,71,76,81,88,97,101
+skills/statechart/scripts/ir.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,365
+skills/technical-writing/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-77
+skills/statechart/scripts/test/corpus/MediaPlayerFixed/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/corpus/CounterStart/CounterStart.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 16
+skills/statechart/scripts/test/corpus/TwoPhase/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/corpus/CounterDeadlock/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,8,14
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-6,9-10,12,15-16,18-20
+skills/statechart/scripts/test/render.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/lean/passes/trust.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,14,24,47
+skills/statechart/scripts/statechart.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-3
+mirror-assets/codex-policy.py
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-9,11-12
+  s_8fa030ea9276c0::t_1235517c655b33 23,36
+skills/statechart/scripts/test/corpus/HiddenClock/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-11
+skills/statechart/scripts/test/corpus/PickWorker/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,7
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8
+skills/tdd/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17-22,24-25,27,29,31-32,34-38,40-41,43,45-47
+skills/statechart/scripts/test/corpus/CounterAction/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8-9,11,14-15,17-20,23
+  s_8fa030ea9276c0::t_276a867ae94975 1,7,13,22
+skills/statechart/scripts/test/corpus/LoginGuarded/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-8
+skills/statechart/scripts/test/corpus/LoginGuarded/LoginGuarded.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-5,10,12,23,28,37,47,52,61,65
+docs/harness/claude-code.md
+  s_8fa030ea9276c0::t_5023b81b269a39 12
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-7,13-15,17-18,24-32,34-35,39-43,45-46,48,50-52,54-55,61-63,65-66,68,72-75
+skills/statechart/scripts/test/plain-tlc.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/lean-corpus/Clean/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-34
+skills/poteto-mode/playbooks/babysit.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-11
+skills/statechart/scripts/test/corpus/HiddenClock/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,8
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-6,9-13
+skills/statechart/scripts/test/corpus/SpacedNames/SpacedNames.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 10
+skills/poteto-mode/playbooks/shipping.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-11,13
+docs/guide/10-recipes-and-pitfalls.md
+  s_8fa030ea9276c0::t_5023b81b269a39 69
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-9,15,17-18,24,26-27,33,35-36,42,44-45,51,53-54,60,62-63,71-72,78,80-81,87,89-90,96,98-99,105,107-108,114,116-117,123,125-126,132,134-135,141,143-144,146,160,162-163,169,171-172,178,180,182-183,185-198,200,202
+  s_8fa030ea9276c0::t_1235517c655b33 12,21,30,39,48,57,66,75,84,93,102,111,120,129,138,149,153,157
+skills/statechart/scripts/lean/backends/lemma-chart.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,23,50,72,83
+skills/reflect/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14,16,18
+skills/statechart/scripts/test/corpus/CounterInitPast/CounterInitPast.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 11
+skills/statechart/scripts/test/corpus/CounterInstance/CounterInstance.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 11
+skills/poteto-mode/playbooks/prototype.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-13,15
+automations/benny/skills/reproduce-and-fix-issues/references/control-adapter.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8,10,12-13,15-16,18,20,22-26,28,30-34,36,38-39,41,43-49,51,53,55,57-58,60,62,64-69,71,73,75-76,78,80,82-87,89,91-92,94,96,98-101,103,105-106,108,110,112-115,117,119-120,122,124,126-130,132,134,136-137,139,141-149,151-152,154,156,158-160,162,164,166-167,169,171-179,181
+skills/statechart/scripts/test/corpus/CounterOrder/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-6,9-10,15-16
+  s_8fa030ea9276c0::t_276a867ae94975 1,8,14
+skills/statechart/scripts/test/corpus/CounterStart/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-5,8-9,13
+  s_8fa030ea9276c0::t_276a867ae94975 1,7,12
+skills/statechart/scripts/test/corpus/CounterTieInGraph/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,6,12
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7-8,10,13
+skills/sharpen/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7,9-12,14,16
+skills/statechart/scripts/test/corpus/CounterRules/Moves.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 6
+skills/statechart/scripts/test/lean-attribute.test.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,319
+skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,14,18,35,40
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-12,15-16,19-20,24-25,28-29,32-33,36-37,41-42,44,48,50-51
+skills/statechart/scripts/test/corpus/Login/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-7
+skills/statechart/scripts/test/lean-corpus/TermMode/TermMode.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 11
+skills/statechart/scripts/test/grid/Grid.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 10
+skills/poteto-mode/scripts/watch-pr/watch-pr
+  s_8fa030ea9276c0::t_1235517c655b33 2
+skills/statechart/scripts/lean/pipeline.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,30,36
+skills/poteto-mode/playbooks/worktree-cleanup.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4-9,11,13
+skills/statechart/scripts/test/corpus/CounterDeadlock/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-17
+skills/statechart/scripts/test/corpus/CounterFan/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4,7-11,14
+  s_8fa030ea9276c0::t_276a867ae94975 1,6,13
+skills/statechart/scripts/test/corpus/CounterTieInGraph/CounterTieInGraph.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 13
+skills/poteto-mode/playbooks/autonomous-run.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-12,14
+skills/principle-sequence-verifiable-units/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14
+skills/statechart/scripts/lean/toolchain.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,36,49,58,67
+skills/statechart/scripts/test/corpus/CounterInstance/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-14
+skills/statechart/scripts/test/corpus/FirstRule/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-25
+skills/statechart/scripts/test/corpus/CounterTie/CounterTie.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 15
+skills/statechart/scripts/test/corpus/MediaPlayer/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/corpus/TwoPhase/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,11,21
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-9,12-19,22
+skills/statechart/scripts/test/corpus/TwoPhaseFixed/view.mjs
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2
+skills/statechart/scripts/test/corpus/CounterTie/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-6,9-10,12,15-16,18,21-22,24-28,31
+  s_8fa030ea9276c0::t_276a867ae94975 1,8,14,20,30
+skills/statechart/scripts/test/corpus/MediaPlayer/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-14
+skills/principle-exhaust-the-design-space/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10
+skills/poteto-mode/scripts/worktree-audit.sh
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2-5,7-12,30,41-43,50-51,58-60,72-73,96-97,100,119-121
+skills/poteto-mode/scripts/bootstrap.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,19,28
+automations/benny/README.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1,4,6,8-9,11-13,23-25
+automations/benny/skills/triage-issue-reports/references/routing.example.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,55-56,58-63
+skills/poteto-mode/playbooks/pause-safely.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-9,11
+skills/setup-pstack/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,6-7,9,11-13,15,17-18,20-21,23,25-26,28,30,32,34-36,38,40-41,43,49,51,53-54,56,58-59,61,83-84,86,88-89,91,93-94,96
+skills/statechart/scripts/lean/backends/proof-chart.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,49,74,85,99,121,156,168,181
+skills/statechart/scripts/test/corpus/Shadow/Shadow.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md
+  s_8fa030ea9276c0::t_5023b81b269a39 3
+  s_8fa030ea9276c0::t_8c0b6e544926fb 7-8,10,12-15
+skills/statechart/scripts/test/corpus/TwoPhaseFixed/report.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 2,4-9,12
+  s_8fa030ea9276c0::t_276a867ae94975 1,11
+skills/statechart/scripts/test/lean-corpus/Clean/Clean.lean
+  s_8fa030ea9276c0::t_8c0b6e544926fb 26
+skills/statechart/scripts/test/corpus/TypeGuard/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-29
+skills/statechart/scripts/test/lean-corpus/EquationArms/report.md
+  s_8fa030ea9276c0::t_276a867ae94975 1,9,14,24
+  s_8fa030ea9276c0::t_8c0b6e544926fb 4,6-7,10-12,15-16,18-19,22,25-26,28
+SYNC-LOG.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6,8-52
+skills/statechart/scripts/test/corpus/CounterOrder/CounterOrder.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 12
+skills/statechart/scripts/passes/annotate.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,37,60,67,103
+skills/statechart/scripts/test/corpus/CounterRules/report.expected.txt
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-23
+skills/no-comments/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17,19-20,22-27
+skills/poteto-help/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14,16,19,21-25,27,29-31,33,35-36,38-39,41-43,45,47,49,51,53-54,56,58,60-62,64,66-67,69,71,73-107,111-146,148-155,157,159-160,162-165,167,169-170,172
+  s_8fa030ea9276c0::t_5023b81b269a39 109
+  s_8fa030ea9276c0::t_8b54ba39b19dcd 108,110
+skills/architect/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12
+skills/benchmark-checklist/SKILL.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 3,7-8,10,12,14-15,17-19,21-22,24-30,32-33,35-38,40-41,43-44
+skills/statechart/scripts/lean/run.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,32,108,134,139,146,152,181,299,312,387
+skills/statechart/scripts/test/corpus/CounterAction/CounterAction.tla
+  s_8fa030ea9276c0::t_8c0b6e544926fb 23
+skills/poteto-mode/scripts/watch-pr/cli.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,36,43,50,57,65,89,167,182
+skills/statechart/scripts/frontends/config.ts
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,64,150
+skills/poteto-mode/playbooks/runtime-forensics.md
+  s_8fa030ea9276c0::t_8c0b6e544926fb 1-2,4,6-10,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "48e34785fc38c47edd2d9b4d21e0e066e2b4b81d",
+  "prompts": {},
+  "sessions": {
+    "s_8fa030ea9276c0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22fd4-ee1c-7100-a791-f7e97f14a435",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "wangzhehan <wangzhehan@jd.com>"
+    }
+  }
+}
