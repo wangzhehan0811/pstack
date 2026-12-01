@@ -42,8 +42,8 @@ public class ConfigOracle {
   public static void main(String[] args) throws Exception {
     Field table = ModelConfig.class.getDeclaredField("configTbl");
     table.setAccessible(true);
-    // TLC 将注释深度保留在静态字段中并且从不重置它，因此结束的配置
-    // 嵌套注释内的内容将更改 JVM 中下一个配置的读取方式。
+    // TLC 用静态字段保存注释嵌套深度，且从不重置；若配置在嵌套注释内结束，
+    // 就会影响同一 JVM 中下一个配置的读取。
     Field depth = Class.forName("tla2sany.parser.TLAplusParserTokenManager").getDeclaredField("bracketCount");
     depth.setAccessible(true);
     BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));

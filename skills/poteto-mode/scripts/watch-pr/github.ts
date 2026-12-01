@@ -165,9 +165,9 @@ const REVIEW_DECISIONS = [
   "CHANGES_REQUESTED",
   "REVIEW_REQUIRED",
 ] as const;
-// `gh pr view` 将无审核决定报告为“”，不为空。只有这个字段可以
-// 它，因此规范化逻辑保留在这里，而不是放到 nullableEnum 中，因为在那里它
-// 将阻止真正意外的汇总状态失败关闭。
+// `gh pr view` 用空字符串 "" 而非 null 表示没有评审结论。只有该字段如此，
+// 因此仅在这里规范化，不放入 nullableEnum；否则真正异常的汇总状态
+// 也可能被接受，无法在异常时默认拒绝。
 const reviewDecision = (value: unknown): T.ReviewDecision =>
   nullableEnum(
     value === "" ? null : value,
@@ -264,10 +264,10 @@ export function parseFastCheck(value: unknown): T.Check {
     return { ...details, kind: "skipped", reportedState: state };
   return { ...details, kind: "failed", reportedState: state };
 }
-// 每个读取路径都会对此处的所有者批准门进行分类，因此该规则有一个
-// 家。待批准或等待业主批准的大门不得算作
-// 待处理或失败，或者观察者等待人类。
-// 合并备选门禁结论（gateOr）。
+// 所有读取路径都在此识别负责人审批门禁，使规则集中在一处。
+// 门禁处于待处理或等待负责人批准状态时，不得计入普通检查的
+// 待处理或失败结果，否则监听器会陷入等待人类审批。
+// 优先识别负责人审批门禁，否则保留传入的检查状态（gateOr）。
 function gateOr(
   kind: "pending" | "failed",
   details: {
@@ -704,8 +704,8 @@ export function orderStack(
   open: readonly T.OpenPullRequest[]
 ): T.NonEmpty<T.PrContext> {
   const byNumber = new Map(open.map((pr) => [pr.number, pr]));
-  // 基本引用属于此存储库。同名叉头
-  // 不能是其父分支，即使该名称是默认分支。
+  // 基分支引用属于当前仓库。来自 fork 仓库的同名源分支不能作为其父分支，
+  // 即使该名称与默认分支相同。
   const byHead = new Map(
     open.filter((pr) => !pr.isCrossRepository).map((pr) => [pr.headRefName, pr])
   );

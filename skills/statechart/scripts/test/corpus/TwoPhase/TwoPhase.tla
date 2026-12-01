@@ -1,5 +1,5 @@
 ---- MODULE TwoPhase ----
-\* Lamport 的两阶段提交，有一个种子错误：事务管理器
+\* Lamport 的两阶段提交，刻意植入一个缺陷：事务管理器
 \* 一旦任何资源管理器（而不是全部）准备好，就会立即提交。
 CONSTANT RM
 
@@ -68,7 +68,7 @@ TPNext ==
 
 TPSpec == TPInit /\ [][TPNext]_vars
 
-\* 没有资源管理器提交，而另一个资源管理器中止。
+\* 不会出现一个资源管理器提交、另一个却中止的情况。
 TCConsistent ==
   \A r1, r2 \in RM : ~ /\ rmState[r1] = "aborted"
                        /\ rmState[r2] = "committed"

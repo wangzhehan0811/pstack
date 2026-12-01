@@ -1,15 +1,15 @@
 ---- MODULE MediaPlayerFixed ----
 \* 由 chart-to-tla.mjs 从 media-player-fixed.mmd 生成。
-\* 每个区域是一个变量，每个转换标签是一个动作。
-\* 一旦您从实际代码中添加了防护和变量，该文件就是源代码。
-\* statechart.mjs 来自图表 media-player-fixed.mmd 保留它，检查它，并将其与图表进行比较。
+\* 每个区域对应一个变量，每个转移标签对应一个动作。
+\* 从实际代码加入守卫条件和变量后，本文件即为权威来源。
+\* statechart.mjs from-chart media-player-fixed.mmd 会保留本文件，执行检查，并与图表比较。
 
 VARIABLES playback, volume
 vars == <<playback, volume>>
 
-\* 区域播放
+\* 播放区域
 playbackStates == {"Buffering", "Paused", "Playing", "Stopped"}
-\* 区域音量
+\* 音量区域
 volumeStates == {"Loud", "Muted", "Normal volume"}
 
 TypeOK ==
@@ -50,7 +50,7 @@ ACallComesIn ==
        \/ (volume = "Loud" /\ volume' = "Muted")
        \/ (volume \notin {"Normal volume", "Loud"} /\ UNCHANGED volume)
 
-\* 轨道结束
+\* 曲目结束
 TheTrackEnds ==
     /\ (playback \in {"Playing"} \/ volume \in {"Loud"})
     /\ \/ (playback = "Playing" /\ playback' = "Stopped")
@@ -73,7 +73,7 @@ YouTurnItUp ==
     /\ \/ (volume = "Normal volume" /\ ~(playback = "Stopped") /\ volume' = "Loud")
     /\ UNCHANGED <<playback>>
 
-\* 你把它关掉
+\* 你调低音量
 YouTurnItDown ==
     /\ \/ (volume = "Loud" /\ volume' = "Normal volume")
     /\ UNCHANGED <<playback>>

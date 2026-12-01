@@ -1,4 +1,4 @@
-// 解析启动参数，准备代理工作目录与会话环境。
+// 检查启动依赖，必要时安装并重新启动当前命令。
 
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,7 +16,7 @@ const installKeyPath = join(
   ".poteto-mode-tools-install-key"
 );
 
-// 计算当前依赖安装状态的缓存标识（currentInstallKey）。
+// 根据依赖清单和锁文件计算安装缓存标识（currentInstallKey）。
 function currentInstallKey(): string {
   return createHash("sha256")
     .update(readFileSync(join(scriptsDirectory, "package.json")))

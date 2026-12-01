@@ -1,20 +1,20 @@
 <a id="typeguard"></a>
-# 类型卫士
+# TypeGuard
 
-TLC达到3个状态2个步骤。该图表绘制了 3 个状态和 2 个箭头。
-TLC 通过出口 76 停止绘图运行，因此图表仅绘制停止前所达到的状态。
+TLC 探索到 3 个状态、2 次转移；图中绘制了 3 个状态和 2 条箭头。
+TLC 绘图运行以退出码 76 停止，因此图中只包含停止前已探索到的状态。
 
 <a id="typeok-breaks"></a>
-## TypeOK 中断
-最短路径有 2 步：
-0. 0
-1. 下一页： 1
-2. 下一页： 2
+## TypeOK 不成立
+最短路径包含 2 次转移：
+0. `0`
+1. `Next: 1`
+2. `Next: 2`
 
 <a id="rules-not-checked"></a>
 ## 尚未检查的规则
-NeedsTypeOK, NoDeadlock
-在检查这些规则之前，TLC 在出口 76 处停止：
+`NeedsTypeOK`、`NoDeadlock`
+TLC 在完成这些规则的检查前以退出码 76 停止：
 ```
 Error: Evaluating invariant NeedsTypeOK failed.
 Attempted to apply tuple

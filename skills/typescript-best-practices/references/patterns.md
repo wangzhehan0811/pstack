@@ -228,7 +228,7 @@ function isCircle(s: Shape): s is Shape & { kind: "circle" } {
 }
 ```
 
-尽可能选择判别式缩小范围。
+尽可能利用判别字段收窄类型。
 
 <a id="exhaustiveness"></a>
 ## 穷尽性检查

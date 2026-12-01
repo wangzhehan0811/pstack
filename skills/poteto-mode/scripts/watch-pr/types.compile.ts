@@ -1,4 +1,4 @@
-// types.compile 模块：提供状态图测试使用的辅助能力。
+// 在编译期验证拉取请求就绪类型的约束。
 
 import { parsePrNumber } from "./types.ts";
 import type {
@@ -66,8 +66,8 @@ const ready = {
 
 void ready;
 
-// PR 179929 的形状。下面的每个断言都是一个简短的陈述，因此
-// 重新格式化不能使指令偏离实际出错的行。
+// 对应 PR 179929 的数据结构。以下每个断言都保持为一条简短语句，
+// 避免重新排版使检查指令偏离实际报错的行。
 const refused = {
   kind: "allowed",
   basis: "rollup",

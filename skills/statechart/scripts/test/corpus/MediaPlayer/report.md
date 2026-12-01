@@ -1,17 +1,17 @@
 <a id="mediaplayer"></a>
-# 媒体播放器
+# MediaPlayer
 
-TLC达到了12个状态和64个步骤。该图表绘制了 7 个状态和 13 个箭头。
-来电的步骤会同时更改播放和音量。
-曲目结束的步骤同时改变播放和音量。
-您按停止的步骤会同时更改播放和音量。
+TLC 探索到 12 个状态、64 次转移；图中绘制了 7 个状态和 13 条箭头。
+转移 `a call comes in` 会同时改变 `Playback` 和 `Volume`。
+转移 `the track ends` 会同时改变 `Playback` 和 `Volume`。
+转移 `you press stop` 会同时改变 `Playback` 和 `Volume`。
 
 <a id="loudwhenstopped-breaks"></a>
-## LoudWhenStopped 中断
-最短路径有 1 步：
-0. 播放停止，音量正常音量
-1. 你把它调大：播放停止，音量大声
+## LoudWhenStopped 不成立
+最短路径包含 1 次转移：
+0. `Playback Stopped, Volume Normal volume`
+1. `you turn it up: Playback Stopped, Volume Loud`
 
 <a id="rules-that-hold"></a>
 ## 通过检查的规则
-TypeOK, NoDeadlock, EventuallyStops
+`TypeOK`、`NoDeadlock`、`EventuallyStops`

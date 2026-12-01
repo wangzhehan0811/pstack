@@ -1,13 +1,13 @@
 ---- MODULE Login ----
 \* 由 chart-to-tla.mjs 从 login.mmd 生成。
-\* 每个区域是一个变量，每个转换标签是一个动作。
-\* 一旦您从实际代码中添加了防护和变量，该文件就是源代码。
-\* statechart.mjs 来自图表 login.mmd 保留它，检查它，并将其与图表进行比较。
+\* 每个区域对应一个变量，每个转移标签对应一个动作。
+\* 从实际代码加入守卫条件和变量后，本文件即为权威来源。
+\* statechart.mjs from-chart login.mmd 会保留本文件，执行检查，并与图表比较。
 
 VARIABLES main
 vars == <<main>>
 
-\* 主要地区
+\* 主区域
 mainStates == {"Locked out", "Reset email sent", "Signed in", "Signed out", "Trying to sign in.Checking first try", "Trying to sign in.Checking last try", "Trying to sign in.Checking second try", "Trying to sign in.Wrong password, 1 try left", "Trying to sign in.Wrong password, 2 tries left"}
 
 TypeOK ==

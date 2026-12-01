@@ -1,18 +1,18 @@
 <a id="usernodeadlock"></a>
-# 用户无死锁
+# UserNoDeadlock
 
-TLC达到4个状态3个步骤。该图表绘制了 4 个状态和 3 个箭头。
+TLC 探索到 4 个状态、3 次转移；图中绘制了 4 个状态和 3 条箭头。
 
 <a id="nodeadlock-breaks"></a>
-## 无死锁中断
-最短路径有 1 步：
-0. 0
-1. 下一页： 1
+## NoDeadlock 不成立
+最短路径包含 1 次转移：
+0. `0`
+1. `Next: 1`
 
 <a id="check_deadlock-breaks"></a>
-## CHECK_DEADLOCK 断裂
-最短路径有 3 步：
-0. 0
-1. 下一页： 1
-2. 下一页： 2
-3. 下一页： 3
+## CHECK_DEADLOCK 不成立
+最短路径包含 3 次转移：
+0. `0`
+1. `Next: 1`
+2. `Next: 2`
+3. `Next: 3`

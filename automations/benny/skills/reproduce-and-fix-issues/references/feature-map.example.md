@@ -1,7 +1,7 @@
 <a id="feature-map-example"></a>
-# 特征图示例
+# 功能映射示例
 
-映射 Benny 可能重现的每个面向用户的功能。在驱动应用程序之前请阅读相关部分。将此地图保留在用户的角度。在运行时发现内部结构和当前代码路径，而不是将它们冻结在这里。
+映射 Benny 可能复现的每个面向用户的功能。在驱动应用程序之前请阅读相关部分。从用户视角描述此映射。在运行时发现内部结构和当前代码路径，而不是将它们冻结在这里。
 
 将此文件复制到`.cursor/automations/benny/`之外，例如复制到`.cursor/benny/feature-map.md`，并将`control.feature_map_path`设置为副本。包刷新不得覆盖它。
 
@@ -9,49 +9,49 @@
 ## 每个功能模板
 
 <a id="feature-name"></a>
-### `<feature name>`
+### `<功能名称>`
 
-`<one-line user-visible purpose>`
+`<用一句话描述用户可见的用途>`
 
 <a id="how-a-user-gets-there"></a>
 #### 用户如何到达那里
 
-- 点击路径：`<screen> -> <menu, tab, or panel> -> <control>`
+- 点击路径：`<界面> -> <菜单、选项卡或面板> -> <控件>`
 - 键盘快捷键：`<快捷键，或填无>`
 
 <a id="how-the-control-adapter-drives-it"></a>
 #### 控制适配器如何驱动它
 
-- `<adapter action>` 与 `<inputs>` 应为 `<visible result>`。
+- 执行 `<适配器操作>` 并传入 `<输入>` 后，应得到 `<可见结果>`。
 - 复位：`<适配器如何恢复初始状态>`。
 
 <a id="stable-selectors"></a>
 #### 稳定的选择器
 
 - `<角色与无障碍名称>`
-- `<ARIA relationship>`
+- `<ARIA 关系>`
 - `<data-component 属性，或按用途命名的 data 属性>`
 
 切勿使用生成的 CSS 或 StyleX 类、动态哈希、子索引或脆弱的 DOM 位置。
 
 <a id="states-to-exercise"></a>
-#### 各国行使
+#### 需要覆盖的状态
 
 - 默认、悬停、焦点可见、活动、禁用
 - 加载，空，错误
 - 选定、打开、展开
-- `<relevant feature-specific variants>`
+- `<该功能特有的相关状态变体>`
 
-马克指出不适用。
+标明哪些状态不适用。
 
 <a id="preconditions-and-setup"></a>
 #### 前提条件和设置
 
-- 授权：`<account state>`
-- 数据：`<fixture>`
-- 权限：`<role>`
+- 身份验证：`<账户状态>`
+- 数据：`<测试数据>`
+- 权限：`<角色>`
 - 标志: `<参数开关，或填无>`
-- 服务：`<required availability>`
+- 服务：`<所需服务及其可用性>`
 
 <a id="evidence-and-cross-check"></a>
 #### 证据和交叉检查
@@ -74,12 +74,12 @@
 <a id="sign-in"></a>
 ### 登录
 
-允许用户输入任务应用程序。
+让用户进入任务应用程序。
 
 <a id="how-a-user-gets-there-1"></a>
 #### 用户如何到达那里
 
-- 打开应用程序并选择 `Sign in`。没有捷径。
+- 打开应用程序并选择 `Sign in`。没有快捷键。
 
 <a id="how-the-control-adapter-drives-it-1"></a>
 #### 控制适配器如何驱动它
@@ -93,7 +93,7 @@
 - 按钮 `Sign in`、文本框 `Email` 和 `Password`、`data-component="sign-in-form"`
 
 <a id="states-to-exercise-1"></a>
-#### 各国行使
+#### 需要覆盖的状态
 
 - 默认、焦点可见、提交、禁用、加载、错误
 
@@ -105,12 +105,12 @@
 <a id="evidence-and-cross-check-1"></a>
 #### 证据和交叉检查
 
-- 通过项目列表记录登陆页面。检查只读会话状态。
+- 录制从落地页到项目列表的全过程。检查只读会话状态。
 
 <a id="gotchas-1"></a>
 #### 陷阱
 
-- 营销页面是错误的表面。缺少的身份验证服务是一个块。
+- 营销页面不是正确的操作界面。身份验证服务不可用会阻塞测试。
 
 <a id="item-list-and-detail"></a>
 ### 项目清单和详细信息
@@ -131,17 +131,17 @@
 <a id="stable-selectors-2"></a>
 #### 稳定的选择器
 
-- 选项卡和列表名为 `Items`，夹具名为行，`data-component="item-detail"`
+- 选项卡和列表名为 `Items`，以测试数据名称标识的行，`data-component="item-detail"`
 
 <a id="states-to-exercise-2"></a>
-#### 各国行使
+#### 需要覆盖的状态
 
-- 加载、清空、错误、选定、打开、展开
+- 加载、空数据、错误、选定、打开、展开
 
 <a id="preconditions-and-setup-2"></a>
 #### 前提条件和设置
 
-- 命名固定项目、读取权限、可用项目服务
+- 有明确名称的测试项目、读取权限、可用项目服务
 
 <a id="evidence-and-cross-check-2"></a>
 #### 证据和交叉检查
@@ -167,22 +167,22 @@
 #### 控制适配器如何驱动它
 
 - `click Edit`、`fill <field>` 和 `click Save` 应更新详细信息。
-- 通过恢复夹具来重置。
+- 通过恢复测试数据来重置。
 
 <a id="stable-selectors-3"></a>
 #### 稳定的选择器
 
-- 按钮 `Edit`、`New item`、`Save`、表单 `Item editor`、标签链接字段
+- 按钮 `Edit`、`New item`、`Save`、表单 `Item editor`、与标签关联的字段
 
 <a id="states-to-exercise-3"></a>
-#### 各国行使
+#### 需要覆盖的状态
 
-- 默认、焦点可见、脏、验证、禁用、保存、错误、成功
+- 默认、焦点可见、有未保存修改、校验中、禁用、保存中、错误、成功
 
 <a id="preconditions-and-setup-3"></a>
 #### 前提条件和设置
 
-- 可编辑夹具、写入权限、可用保存服务
+- 可编辑测试数据、写入权限、可用保存服务
 
 <a id="evidence-and-cross-check-3"></a>
 #### 证据和交叉检查
@@ -202,21 +202,21 @@
 <a id="how-a-user-gets-there-4"></a>
 #### 用户如何到达那里
 
-- 打开配置文件菜单，然后选择 `Settings`。
+- 打开个人资料菜单，然后选择 `Settings`。
 
 <a id="how-the-control-adapter-drives-it-4"></a>
 #### 控制适配器如何驱动它
 
 - `open_menu Profile`、`click Settings` 和 `toggle <preference>` 应更新控件。
-- 通过恢复启动首选项来重置。
+- 通过恢复初始偏好值来重置。
 
 <a id="stable-selectors-4"></a>
 #### 稳定的选择器
 
-- 按钮 `Profile`，菜单项 `Settings`，区域 `Settings`，目的命名的首选项属性
+- 按钮 `Profile`，菜单项 `Settings`，区域 `Settings`，按用途命名的首选项属性
 
 <a id="states-to-exercise-4"></a>
-#### 各国行使
+#### 需要覆盖的状态
 
 - 关闭、打开、选定、焦点可见、禁用、加载、错误
 
@@ -233,17 +233,17 @@
 <a id="gotchas-4"></a>
 #### 陷阱
 
-- 操作系统设置是一个不同的表面。
+- 操作系统设置属于另一个操作界面。
 
 <a id="completeness-checklist"></a>
 ## 完整性检查表
 
-- 每个可复制的面向用户的功能都有一个部分。
+- 每个可复现的面向用户的功能都有一个部分。
 - 每个部分都命名用户路径、适配器操作和重置。
-- 选择器使用角色、名称、ARIA、稳定组件标记或目的命名属性。
+- 选择器使用角色、名称、ARIA、稳定组件标记或按用途命名的属性。
 - 没有选择器使用生成的类或 DOM 位置。
-- 涵盖了相关的交互、加载、清空、错误、选中、展开状态。
-- 身份验证、固定装置、权限、标志和服务都是明确的。
-- 屏幕截图、视频和基础交叉检查要求是明确的。
-- 列出了错误的表面、死胡同和安全环境转换。
+- 涵盖了相关的交互、加载、空数据、错误、选中、展开状态。
+- 身份验证、测试数据、权限、标志和服务都是明确的。
+- 屏幕截图、视频和底层状态交叉检查要求是明确的。
+- 列出了错误的操作界面、无法走通的路径及安全的环境适配方式。
 - 实现细节仍然是运行时发现的。

@@ -1,10 +1,10 @@
 <a id="loginguarded"></a>
-# 登录守护
+# LoginGuarded
 
-TLC达到了8个状态和11个步骤。该图表绘制了 7 个状态和 10 个箭头。
-ThePasswordIsRight 步骤同时更改 Session 和 Tries。
-ThePasswordIsWrong 步骤同时更改 Session 和 Tries。
+TLC 探索到 8 个状态、11 次转移；图中绘制了 7 个状态和 10 条箭头。
+转移 `ThePasswordIsRight` 会同时改变 `Session` 和 `Tries`。
+转移 `ThePasswordIsWrong` 会同时改变 `Session` 和 `Tries`。
 
 <a id="rules-that-hold"></a>
 ## 通过检查的规则
-TypeOK, SignedInWhileLocked, NoDeadlock
+`TypeOK`、`SignedInWhileLocked`、`NoDeadlock`

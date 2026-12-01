@@ -1,15 +1,15 @@
 ---- MODULE LoginParallel ----
 \* 由 chart-to-tla.mjs 从 login-parallel.mmd 生成。
-\* 每个区域是一个变量，每个转换标签是一个动作。
-\* 一旦您从实际代码中添加了防护和变量，该文件就是源代码。
-\* statechart.mjs 来自图表 login-parallel.mmd 保留它，检查它，并将其与图表进行比较。
+\* 每个区域对应一个变量，每个转移标签对应一个动作。
+\* 从实际代码加入守卫条件和变量后，本文件即为权威来源。
+\* statechart.mjs from-chart login-parallel.mmd 会保留本文件，执行检查，并与图表比较。
 
 VARIABLES session, wrongTries
 vars == <<session, wrongTries>>
 
-\* 区域会议
+\* 会话区域
 sessionStates == {"Checking the password", "Signed in", "Signed out"}
-\* 地区 错误尝试
+\* 错误尝试次数区域
 wrongTriesStates == {"1 wrong try", "2 wrong tries", "Locked out", "No wrong tries"}
 
 TypeOK ==

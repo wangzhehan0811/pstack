@@ -1,6 +1,6 @@
 ---- MODULE TwoPhaseFixed ----
-\* Lamport 的两阶段提交：事务管理器仅在每次提交时才提交
-\* 资源管理器已经准备好了。
+\* Lamport 的两阶段提交：事务管理器只有在所有
+\* 资源管理器都准备好后才提交。
 CONSTANT RM
 
 VARIABLES rmState, tmState, tmPrepared, msgs
@@ -68,7 +68,7 @@ TPNext ==
 
 TPSpec == TPInit /\ [][TPNext]_vars
 
-\* 没有资源管理器提交，而另一个资源管理器中止。
+\* 不会出现一个资源管理器提交、另一个却中止的情况。
 TCConsistent ==
   \A r1, r2 \in RM : ~ /\ rmState[r1] = "aborted"
                        /\ rmState[r2] = "committed"

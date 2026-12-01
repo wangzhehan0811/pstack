@@ -1,10 +1,10 @@
 <a id="opening-a-pr"></a>
-### 开设 PR
+### 创建 PR
 
-在所有其他操作手册的末尾引用。
+在其他操作手册末尾调用。
 
-从主干之外的 git 工作树开始工作，并排除不相关的工作。重新调整为小的、可登陆的提交。在提交之前通过 diff 运行 `cursor-team-kit` 中的 `/deslop`。
+在从主干分出的 git 工作树中工作，排除无关改动。通过变基整理为可合并的小提交。提交前，对差异运行 `cursor-team-kit` 的 `/deslop`。
 
-标题：`type(scope): subject`，命名一个携带零钱时的真实符号。正文：一分钟的简报，共 40 行，其中 `##` 标题按顺序排列，删除空标题：`## Why`、`## What changed`、`## Scope`、`## Tradeoffs`（仅拒绝审稿人会询问的替代方案）、`## Blast Radius`、 `## Verification`。
+标题使用 `type(scope): subject`；若变更围绕具体代码符号展开，应在标题中点明。正文是一份一分钟内可读完、不足 40 行的简报，`##` 标题按以下顺序排列，省略空项：`## Why`、`## What changed`、`## Scope`、`## Tradeoffs`（仅列出被否决、且评审者本会追问的备选方案）、`## Blast Radius`、`## Verification`。
 
-按基础分支堆栈后续内容。打开PRs准备好，通过运行PR工具和`draft: false`。如果没有，请在没有 `--draft` 的情况下使用 `gh pr create`，或者在 Origin 的 CLI 解析存储库时使用 `origin pr create --status open`。打开 PR 不会启动PR 跟进。
+按基分支堆叠后续 PR。通过本轮使用的 PR 工具，以 `draft: false` 创建可供评审的 PR。没有该工具时，使用不带 `--draft` 的 `gh pr create`；若 Origin CLI 能解析仓库，则使用 `origin pr create --status open`。创建 PR 不会自动开始 PR 跟进。

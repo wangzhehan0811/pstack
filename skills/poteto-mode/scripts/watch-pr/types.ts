@@ -235,15 +235,14 @@ export type QueryFailure =
       readonly rawValue: string;
     };
 /**
- * `frontier` 命名实际正在等待的最低未合并 PR，并且
- * `pending` 仅为PR 的支票。将每一行的待处理行合并到
- * 底部 PR 的编号错误分配的 upstack 等待到边界。
+ * `frontier` 指向实际正在等待的最底层未合并 PR，
+ * `pending` 仅包含该 PR 的待完成检查。若把各条目的待完成检查
+ * 都汇总到底部 PR 编号下，就会将上层 PR 的等待错误归因到合并边界。
  *
- * 此决定服务于单机和`--stack`模式。故意排队模式
- * 相反，报告其自己的合并边界：当 PR 没有阻塞时，它
- * 发出合并队列等待，忽略 upstack 挂起，因为 upstack
- * 检查不会阻止边境的合并。这是Python观察者的
- * 合同，而不是归因错误。
+ * 该决策用于单 PR 和 `--stack` 模式。队列模式则有意单独报告其合并边界：
+ * 当边界 PR 没有阻塞项时，返回等待合并队列的结果，并忽略上层 PR 的
+ * 待完成检查，因为这些检查不会阻止边界 PR 合并。这符合 Python 监听器的
+ * 行为契约，不是归因错误。
  */
 export interface WaitingDecision {
   readonly kind: "waiting";

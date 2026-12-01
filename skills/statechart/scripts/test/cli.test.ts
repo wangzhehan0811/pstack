@@ -318,7 +318,7 @@ async function assertGone(pid: number) {
       process.kill(pid, 0);
     } catch (error) {
       code = (error as NodeJS.ErrnoException).code;
-      // macOS 为仅由僵尸组成的进程组提供 EPERM，直到它们被收获。
+      // macOS 对仅含僵尸进程的进程组返回 EPERM，直到这些进程被回收。
       if (code !== "EPERM") {
         assert.equal(code, "ESRCH");
         return;

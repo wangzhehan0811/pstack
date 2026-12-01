@@ -467,7 +467,7 @@ describe("context and stack discovery", () => {
   });
 
   it("terminates when an unrelated fork opens main against main", () => {
-    // 绑定子进程，以便此回归报告失败而不是挂起套件。
+    // 限制子进程运行时间，让此回归场景报告失败，而不是挂住整个测试套件。
     const program = `import { orderStack } from ${JSON.stringify(import.meta.dir + "/github.ts")};
       console.log(JSON.stringify(orderStack(${JSON.stringify(context)}, [
         { number: 41, headRefName: "main", baseRefName: "main", isCrossRepository: true },

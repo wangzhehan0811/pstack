@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""为 Codex 赋予 pstack 技能已带有的仅显式标记。
+"""将 pstack 技能已有的“仅允许显式调用”标记提供给 Codex。
 
-Codex 忽略 SKILL.md frontmatter 中的 `disable-model-invocation: true` 并读取
-改为 `agents/openai.yaml`。对于每项带有该标记的技能，都会写到
-`skills/<name>/agents/openai.yaml` 与 `allow_implicit_invocation: false`，所以
-Codex 将该技能从启动提示中删除，但仍按名称运行。
-它会删除为丢失标记或被删除的技能编写的文件。
-未写入的文件将被保留。
+Codex 忽略 SKILL.md frontmatter 中的 `disable-model-invocation: true`，
+而是读取 `agents/openai.yaml`。本脚本为每个带此标记的技能写入
+`skills/<name>/agents/openai.yaml`，设置 `allow_implicit_invocation: false`，
+使 Codex 不将该技能加入启动提示，但仍可按名称调用。
+若技能移除了标记或已被删除，本脚本会删除此前为其生成的文件。
+不是由本脚本生成的文件则保留。
 
 每次同步后从存储库根运行： python3 mirror-assets/codex-policy.py
 使用 --check 时，如果文件丢失或过时，它不会更改任何内容并退出 1。
