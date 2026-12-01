@@ -77,6 +77,10 @@ Codex 忽略 `disable-model-invocation: true` 标记，该标记使大多数 pst
 
 - `no-comments` 在无法核实外部规则（依赖、平台或协议）时，会保留相关注释并标记待审，而不是删除；评审被拒绝也不再中止整个流程。([#14](https://github.com/backnotprop/pstack/issues/14))
 - `watch-pr` 不再将来自分叉的拉取请求添加到监视的堆栈中，因此来自分叉仓库的评审评论不会进入代理的上下文，并且它会在打印之前从审阅路径、作者和评论文本中删除控制字符。来自 [cursor/plugins#1194](https://github.com/cursor/plugins/pull/1194) 的补丁。 ([cursor/plugins#1193](https://github.com/cursor/plugins/issues/1193))
+## 架构与设计资料
+
+[架构与设计说明](docs/explainers/pstack-architecture.md) · [浏览器阅读版](docs/explainers/pstack-architecture.html) · [总体架构图](docs/explainers/assets/pstack-architecture/system.svg) · [Mermaid 源文件](docs/explainers/assets/pstack-architecture/system.mmd)
+
 <!-- mirror:end -->
 
 ---

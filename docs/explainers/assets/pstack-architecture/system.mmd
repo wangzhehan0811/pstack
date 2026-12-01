@@ -1,0 +1,33 @@
+flowchart TB
+    HOST["宿主 Agent<br/>运行在 IDE 或 CLI 中"]
+    subgraph PACKAGE["pstack 声明式工程知识包"]
+        direction LR
+        ROUTE["poteto-mode 与技能库<br/>59 份 Skill · 22 份操作手册"]
+        POLICY["行为与模型约定<br/>24 项原则 · 角色配置 · 子代理说明"]
+        BENNY["Benny 自动化源包<br/>按需安装到 Cursor 目标仓库"]
+    end
+    ROUTE -. "读取与遵循" .-> HOST
+    POLICY -. "约束执行方式" .-> HOST
+    BENNY -. "外部自动化触发" .-> HOST
+    subgraph EXEC["实际执行能力"]
+        direction LR
+        WATCH["watch-pr CLI<br/>PR 状态读取与决策"]
+        STATE["statechart CLI<br/>模型检查与证明编译"]
+        TOOLS["宿主提供的工具<br/>Git · UI · Shell · MCP"]
+    end
+    HOST --> WATCH
+    HOST --> STATE
+    HOST --> TOOLS
+    WATCH --> GH["GitHub<br/>经 gh 读取 PR、检查与讨论"]
+    STATE --> FORMAL["形式化工具链<br/>Java / TLC · Lean / Lake"]
+    TOOLS --> APP["目标代码库与应用<br/>编辑、测试和真实行为验证"]
+    TOOLS --> GH
+    WATCH --> OUT["交付物<br/>代码与 PR · 判定结果 · 图表与报告"]
+    STATE --> OUT
+    APP --> OUT
+    classDef host fill:#17324d,color:#fff,stroke:#17324d
+    classDef declarative fill:#eef3fa,color:#17324d,stroke:#92a9c0
+    classDef tool fill:#e9f4ef,color:#204e3c,stroke:#8bb6a2
+    class HOST host
+    class ROUTE,POLICY,BENNY declarative
+    class WATCH,STATE,TOOLS tool
