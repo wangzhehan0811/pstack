@@ -1,3 +1,5 @@
+// 解析模型检查器导出的 DOT 状态图。
+
 import { type Graph, type State, type Step, type Value, type Vars } from "../ir.ts";
 import { parseValue } from "./value.ts";
 
@@ -40,6 +42,7 @@ export const splitLines = (text: string) =>
 
 export const linesOf = (input: Lines) => (typeof input === "string" ? splitLines(input) : input);
 
+// 解析 DOT 格式的状态与转移（parseDot）。
 export function parseDot(input: Lines): Graph {
   const states = new Map<string, State>();
   const steps = new Map<string, Step>();

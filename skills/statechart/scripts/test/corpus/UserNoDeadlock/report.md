@@ -1,15 +1,18 @@
-# UserNoDeadlock
+<a id="usernodeadlock"></a>
+# 用户无死锁
 
-TLC reached 4 states and 3 steps. The chart draws 4 states and 3 arrows.
+TLC达到4个状态3个步骤。该图表绘制了 4 个状态和 3 个箭头。
 
-## NoDeadlock breaks
-The shortest path has 1 step:
+<a id="nodeadlock-breaks"></a>
+## 无死锁中断
+最短路径有 1 步：
 0. 0
-1. Next: 1
+1. 下一页： 1
 
-## CHECK_DEADLOCK breaks
-The shortest path has 3 steps:
+<a id="check_deadlock-breaks"></a>
+## CHECK_DEADLOCK 断裂
+最短路径有 3 步：
 0. 0
-1. Next: 1
-2. Next: 2
-3. Next: 3
+1. 下一页： 1
+2. 下一页： 2
+3. 下一页： 3

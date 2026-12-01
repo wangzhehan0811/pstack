@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Read-only worktree prune audit. Classifies every git worktree by size, merge
-# state, uncommitted work, remote/PR state, and the most recent chat that
-# operated in it. Emits a table sorted by size with a suggested bucket. Never
-# deletes anything; deletion stays a human-gated step in the playbook.
+# 只读工作树修剪审核。按大小对每个 git 工作树进行分类、合并
+# 状态、未提交的工作、远程/PR 状态以及最近的聊天
+# 在其中进行操作。发出一个按大小排序的表，并带有建议的存储桶。从来没有
+# 删除任何东西；删除仍然是操作手册中的人为控制步骤。
 #
-# Usage: worktree-audit.sh [-b|--base <ref>] [repo-path]
-#   repo-path defaults to the current repo.
-#   -b sets the ref the MERGED column checks against (e.g. origin/integration).
-#   Without it the base is origin/HEAD, then origin/main, then origin/master.
-#   origin/HEAD is the remote's default branch, not necessarily the branch PRs
-#   merge into; pass -b when they differ.
+# 用法：worktree-audit.sh [-b|--base <ref>] [repo-path]
+#   repo-path 默认为当前仓库。
+#   -b 设置 MERGED 列检查的参考（e.g.origin/integration）。
+#   如果没有它，则基础为 origin/HEAD，然后是 origin/main，然后是 origin/master。
+#   origin/HEAD 是远程的默认分支，不一定是分支 PR
+#   合并到；当它们不同时通过-b。
 set -u
 
 base=""
@@ -27,7 +27,7 @@ repo="${1:-$(git rev-parse --show-toplevel 2>/dev/null)}"
 cd "$repo" || exit 1
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "error: not a git repo: $repo" >&2; exit 1; }
 
-# Main worktree is the first entry; everything else is a candidate.
+# 主工作树是第一个条目；其他一切都是候选人。
 main_wt=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')
 
 if [ -z "$base" ]; then
@@ -38,26 +38,26 @@ if [ -z "$base" ]; then
 	echo "warn: no -b given; MERGED checks against $base" >&2
 fi
 
-# The base drives the merge check. The fetch is best-effort (stale is fine for
-# a first pass) and runs before the check, since -b may name a branch not
-# fetched yet. The explicit refspec creates it even in a single-branch clone.
+# 基础驱动合并检查。获取是最好的推理级别（过时的就可以了
+# 第一遍）并在检查之前运行，因为 -b 可能会命名一个分支而不是
+# 还没取来。即使在单分支克隆中，显式的 refspec 也会创建它。
 case "$base" in
 origin/*) git fetch origin "+refs/heads/${base#origin/}:refs/remotes/$base" --quiet 2>/dev/null \
 	|| echo "warn: could not fetch $base; merged column may be stale" >&2 ;;
 esac
 git rev-parse --verify --quiet "$base^{commit}" >/dev/null 2>&1 || { echo "error: base ref not found: $base" >&2; exit 1; }
 
-# GNU coreutils (Linux, Homebrew gnubin) reads `stat -f` as file system status
-# and `date -r` as a file, so pick the stat and date flags once.
+# GNU coreutils（Linux、Homebrew gnubin）读取 `stat -f` 作为文件系统状态
+# 和 `date -r` 作为文件，因此选择一次统计和日期标志。
 if stat -c %Y / >/dev/null 2>&1; then
 	stat_fmt=(-c '%Y %n'); fmt_day() { date -d "@$1" '+%Y-%m-%d'; }
 else
 	stat_fmt=(-f '%m %N'); fmt_day() { date -r "$1" '+%Y-%m-%d'; }
 fi
 
-# PR state by branch, fetched once as [{number, state, head}] with a lowercase
-# state. Origin when its CLI can read this repo's PRs, otherwise gh. Empty when
-# neither can.
+# PR 按分支状态，以小写形式 [{number, state, head}] 获取一次
+# 状态。当其 CLI 可以读取此存储库的 PR 时为原点，否则 gh。空时
+# 也不能。
 prs=$(mktemp)
 if command -v origin >/dev/null 2>&1 \
 	&& raw=$(origin pr list --author "@me" --state all --limit 1000 \
@@ -69,8 +69,8 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Chat transcript dirs for a path, per harness: Cursor, Claude Code, Pi.
-# Codex and OpenCode don't group sessions by project, so they aren't searched.
+# 每个运行环境的路径的聊天记录目录：Cursor、Claude Code、Pi。
+# Codex 和 OpenCode 不按项目对会话进行分组，因此不会搜索它们。
 slash_slug() { printf '%s' "$1" | sed 's#^/##; s#/#-#g'; }
 claude_slug() { printf '%s' "$1" | sed 's#[^A-Za-z0-9]#-#g'; }
 transcript_dirs() {
@@ -93,11 +93,11 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	head_ts=$(git -C "$wt" log -1 --format='%ct' HEAD 2>/dev/null || echo 0)
 	age=$([ "$head_ts" -gt 0 ] 2>/dev/null && echo "$(( (now - head_ts) / 86400 ))d" || echo "?")
 
-	# Squash-merged branches are not ancestors of the base, so PR state is the
-	# real signal; merge-base only catches fast-forward/rebase merges.
+	# 挤压合并的分支不是基础分支的祖先，因此 PR 状态是
+	# 真实信号； merge-base 仅捕获快进/变基合并。
 	git merge-base --is-ancestor "$head" "$base" 2>/dev/null && merged=YES || merged=no
 
-	# Distinguish real WIP (tracked edits) from disposable untracked scratch.
+	# 区分真实的 WIP（跟踪编辑）和一次性未跟踪的草稿。
 	porcelain=$(git -C "$wt" status --porcelain 2>/dev/null)
 	if [ -z "$porcelain" ]; then dirty=clean
 	elif printf '%s\n' "$porcelain" | grep -qv '^??'; then
@@ -116,9 +116,9 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 		'.[] | select(.head==$b) | "#\(.number)/\(.state)"' "$prs" 2>/dev/null | head -1)
 	[ -z "$pr" ] && pr="-"
 
-	# Most recent chat whose transcript operated in this worktree. Match path
-	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
-	# Search the main repo's transcript dirs and the worktree's own.
+	# 最近的聊天记录在此工作树中运行。匹配路径
+	# 后跟“/”或引号，因此 glint-482 与 glint-482-r37 不匹配。
+	# 搜索主存储库的转录目录和工作树自己的目录。
 	last="-"; last_ts=0
 	dirs=$( { transcript_dirs "$main_wt"; transcript_dirs "$wt"; } | sort -u)
 	if [ -n "$dirs" ]; then

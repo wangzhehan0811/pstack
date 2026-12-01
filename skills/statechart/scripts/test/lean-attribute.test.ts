@@ -1,3 +1,5 @@
+// 验证 lean-attribute 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
@@ -314,6 +316,7 @@ type GenNode = {
   children: GenNode[];
 };
 
+// 生成证明树测试数据（genTree）。
 function genTree(branching: number[]): { root: GenNode; allIds: number[] } {
   let nextId = 1;
   const allIds = [0];

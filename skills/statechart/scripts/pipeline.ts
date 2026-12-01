@@ -1,3 +1,5 @@
+// 按依赖顺序组织解析、分析与输出阶段。
+
 import { mermaidLines } from "./backends/mermaid.ts";
 import { plainText } from "./backends/plain-text.ts";
 import { report } from "./backends/report.ts";
@@ -21,6 +23,7 @@ import { bugs, drawOrder, walk } from "./passes/reach.ts";
 import { regionsLie } from "./passes/region-check.ts";
 import { drawRegions } from "./passes/regions.ts";
 
+// 按分组拆分状态图处理结果（inParts）。
 function* inParts(lines: string[]) {
   let start = 0;
   let size = 0;
@@ -37,6 +40,7 @@ function* inParts(lines: string[]) {
 const shortestFirst = (a: { path: unknown[] }, b: { path: unknown[] }) =>
   a.path.length - b.path.length;
 
+// 将模型检查结果投影为展示结构（project）。
 export function project(graph: Graph, walked: Walk, view: View, found: Bug[]) {
   const { order, rank } = drawOrder(walked);
   const draw = (answers: Answers) => {
@@ -54,6 +58,7 @@ export function project(graph: Graph, walked: Walk, view: View, found: Bug[]) {
   };
 }
 
+// 执行状态图编译与报告生成流程（compile）。
 export function compile(result: CheckResult, view: CheckedView) {
   const walked = walk(result.graph);
   const found = [...(result.paths ?? bugs(result.graph, walked))].sort(shortestFirst);

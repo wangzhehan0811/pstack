@@ -1,3 +1,5 @@
+// 验证 plain-tlc 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { agrees, skip } from "./tlc.ts";

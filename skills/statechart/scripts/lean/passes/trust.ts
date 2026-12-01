@@ -1,3 +1,5 @@
+// 追踪公理、未完成证明和其他信任依赖。
+
 import {
   byText,
   type Doubt,
@@ -9,6 +11,7 @@ import {
   type Trust,
 } from "../ir.ts";
 
+// 去除重复的信任风险记录（dedupeDoubts）。
 function dedupeDoubts(items: Iterable<Doubt>): Doubt[] {
   const seen = new Map<string, Doubt>();
   for (const item of items) {
@@ -18,6 +21,7 @@ function dedupeDoubts(items: Iterable<Doubt>): Doubt[] {
   return [...seen.entries()].sort(([a], [b]) => byText(a, b)).map(([, d]) => d);
 }
 
+// 读取节点自身的信任风险（ownDoubtsOf）。
 function ownDoubtsOf(lemma: Lemma): Doubt[] {
   const out: Doubt[] = [];
   for (const s of lemma.sorries) {
@@ -40,6 +44,7 @@ function ownDoubtsOf(lemma: Lemma): Doubt[] {
   return dedupeDoubts(out);
 }
 
+// 分析证明的公理依赖与信任边界（analyzeTrust）。
 export function analyzeTrust(graph: LemmaGraph): Trust {
   const own = new Map<string, Doubt[]>();
   for (const [name, lemma] of graph.lemmas) own.set(name, ownDoubtsOf(lemma));

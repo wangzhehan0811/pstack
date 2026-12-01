@@ -1,3 +1,5 @@
+// labels 模块：提供状态图测试使用的辅助能力。
+
 import { inspect } from "node:util";
 import { drawnEdges, mermaid as chartText } from "../backends/mermaid.ts";
 import { checkView } from "../frontends/view.ts";
@@ -251,6 +253,7 @@ type Groups =
 type Case = Shape &
   Groups & { n: number; labels: string[]; actions: number[]; steps: number[][]; title?: number };
 
+// 生成测试输入（generate）。
 function generate(r: Random): Case {
   const labels: string[] = [];
   const slot = () => labels.push(label(r)) - 1;
@@ -297,6 +300,7 @@ type RawView = {
   title?: string;
 };
 
+// 构建测试输入或预期结构（build）。
 function build(c: Case, labels: string[]) {
   const states = new Map<string, State>();
   for (let i = 0; i < c.n; i++)
@@ -381,6 +385,7 @@ type Want = {
   title: string | undefined;
 };
 
+// 生成预期测试结果（expected）。
 function expected(chart: Chart): Want {
   const nodes = new Map<string, Node>();
   const edges: string[][] = [];
@@ -446,6 +451,7 @@ const edgeKeys = (edges: string[][], withLabels: boolean) => {
   return keys.sort().join("\n");
 };
 
+// 读取 Mermaid 解析结果（readMermaid）。
 async function readMermaid(text: string, want: Want, { mermaid, html }: Tools, problems: string[]) {
   let data;
   try {
@@ -514,6 +520,7 @@ async function readMermaid(text: string, want: Want, { mermaid, html }: Tools, p
       );
 }
 
+// 读取 Pele 渲染结果（readPele）。
 function readPele(text: string, want: Want, render: Render, problems: string[]) {
   let svg: string;
   try {
@@ -566,6 +573,7 @@ function readPele(text: string, want: Want, render: Render, problems: string[]) 
 
 type Checked = { refused?: true; text?: string; problems: string[] };
 
+// 执行输入校验或模型结果检查（check）。
 async function check(c: Case, labels: string[], tools: Tools): Promise<Checked> {
   const { graph, view } = build(c, labels);
   let refuse = false;
@@ -601,6 +609,7 @@ async function check(c: Case, labels: string[], tools: Tools): Promise<Checked> 
 
 const kind = (problem: string) => problem.slice(0, problem.indexOf(":"));
 
+// 执行随机输入验证（fuzz）。
 export async function fuzz({
   seed,
   charts,

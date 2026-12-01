@@ -1,3 +1,5 @@
+// 为状态与转移生成稳定标签。
+
 import {
   type Answers,
   type Bug,
@@ -53,6 +55,7 @@ const stepOf = (view: View) => (action: string, from: Vars, to: Vars) => {
   );
 };
 
+// 报告反例路径中缺少标签的转移（unlabeled）。
 function unlabeled(
   action: string,
   before: Vars,
@@ -66,6 +69,7 @@ function unlabeled(
   );
 }
 
+// 调用用户视图获取状态形状与转移标签（ask）。
 export function ask(graph: Graph, { states: tla, nameOf, from, to }: Walk, view: View): Answers {
   const n = nameOf.length;
   const m = from.length;
@@ -96,6 +100,7 @@ export function ask(graph: Graph, { states: tla, nameOf, from, to }: Walk, view:
   return { names, shapes, labels, group };
 }
 
+// 将并行区域转换为父状态表示（asParents）。
 export function asParents(
   { states: tla }: Walk,
   { names, shapes, labels, group }: Answers,
@@ -109,6 +114,7 @@ export function asParents(
   return { names: [""], shapes: parents, labels, group };
 }
 
+// 为状态图生成标签与分组（labelGraph）。
 export function labelGraph(
   graph: Graph,
   { index, from, to, action }: Walk,
@@ -233,6 +239,7 @@ export function labelGraph(
 
 type Told<Id> = { rule: Rule; start: Id; path: { action: string; state: Id }[]; loop?: number };
 
+// 将状态路径转换为可读的反例故事（tell）。
 function tell<Id, B extends Told<Id>>(
   states: ReadonlyMap<Id, { vars: Vars }>,
   found: B[],

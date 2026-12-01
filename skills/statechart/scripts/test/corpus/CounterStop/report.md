@@ -1,6 +1,8 @@
-# CounterStop
+<a id="counterstop"></a>
+# 柜台停车
 
-TLC reached 3 states and 2 steps. The chart draws 3 states and 2 arrows.
+TLC达到3个状态2个步骤。该图表绘制了 3 个状态和 2 个箭头。
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 TypeOK, NoDeadlock

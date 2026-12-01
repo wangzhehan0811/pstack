@@ -1,12 +1,13 @@
-### Worktree and simulator cleanup
+<a id="worktree-and-simulator-cleanup"></a>
+### 工作树和模拟器清理
 
-1. Snapshot and audit. Record `df -h /`, then run `scripts/worktree-audit.sh [-b <pr-base-ref>] [repo-path]` (principle-build-the-lever). Without `-b` it checks `MERGED` against `origin/HEAD`, so pass `-b origin/<branch>` when PRs target another branch. It reads paths from `git worktree list`, never hand-typed, since a hand-typed `myrepo-worktrees/x` misses one that lives at `.cursor/worktrees/myrepo/x` (principle-encode-lessons-in-structure). It classifies each worktree by size, age, merge state, uncommitted work, PR state, and the newest chat that touched it, then suggests a bucket. The transcript scan is slow, so background it.
-2. The bucket is advice, not permission. The pinned and active chats are the real artifact (principle-prove-it-works). Get that set from the user or sidebar and cross-check every candidate. The lever has marked `safe` a worktree the user had pinned, so the pinned set wins.
-3. Verify usage before deleting. For every `verify-recent-chat` row, or anything you doubt, fan subagents out to read the transcripts and report whether the chat is pinned or ongoing and which worktrees it touches (principle-guard-the-context-window, transcripts are bulk). A pinned chat spawns arena and repro trees into sibling worktrees via background subagents, and those are in use even when their names never hit the sidebar. Pick each subagent's reasoning level for the job, per the Subagents section.
-4. Pause on irreversible loss. `wip:N` is N tracked uncommitted edits. Show the diff and get a decision first, since removing a clean worktree is recoverable from its branch but uncommitted work is gone. `scratch:N` is untracked throwaway, safe to drop, but name the files. Per Autonomy, clean and merged and not-in-use proceeds. `wip` and in-use pause.
-5. Prune the confirmed set. Per path, `git worktree remove --force <path>`. If the dir survives on ignored build artifacts, `rm -rf` it, then `git worktree prune`. Branch refs survive, so no commits are lost. Confirm with `df -h /` and re-list.
-6. Simulators and other reclaimers. Simulators are usually the next-biggest win. `xcrun simctl --set testing delete all` (XCTestDevices clones), `xcrun simctl delete unavailable`, and `xcrun simctl runtime list` then `runtime delete <id>` for old runtimes. More when needed: Xcode `DerivedData` and `iOS DeviceSupport`, `~/Library/Application Support/Cursor` (`state.vscdb.backup`, and `snapshots/roots/<root>` where a `<root>` named for a folder you opened as a workspace balloons), package caches (pnpm, uv, brew, yarn). Clear only caches the user has not said to keep.
+1. 快照和审核。记录 `df -h /`，然后运行 ​​`scripts/worktree-audit.sh [-b <pr-base-ref>] [repo-path]`（原理构建杠杆）。如果没有 `-b`，它会检查 `MERGED` 与 `origin/HEAD`，因此当 PR 瞄准另一个分支时传递 `-b origin/<branch>`。它从 `git worktree list` 读取路径，从不手动输入，因为手动输入的 `myrepo-worktrees/x` 会错过位于 `.cursor/worktrees/myrepo/x` 的路径（结构中的原理编码课程）。它按大小、年龄、合并状态、未提交的工作、PR 状态以及触及它的最新聊天对每个工作树进行分类，然后建议一个存储桶。成绩单扫描速度很慢，因此请背景扫描。
+2. 该桶是建议，而不是许可。固定的和活跃的聊天才是真正的产物（原理证明它有效）。从用户或侧边栏获取该集合并交叉检查每个候选项。该控制杆已将 `safe` 标记为用户已固定的工作树，因此固定的集合获胜。
+3. 删除前验证使用情况。对于每个 `verify-recent-chat` 行或任何您怀疑的内容，扇出子代理来读取记录并报告聊天是固定的还是正在进行的以及它涉及哪些工作树（原则-保护-上下文-窗口，记录是批量的）。固定的聊天通过后台子代理将竞技场和复现树生成到同级工作树中，即使它们的名字从未出现在侧边栏上，它们也会被使用。根据子代理部分，选择作业的每个子代理的推理级别。
+4. 因不可挽回的损失而暂停。 `wip:N` 是 N 个跟踪的未提交编辑。首先显示差异并做出决定，因为删除干净的工作树可以从其分支中恢复，但未提交的工作已经消失。 `scratch:N` 是未跟踪的一次性文件，可以安全丢弃，但请命名文件。根据 Autonomy 的规定，清理、合并和未使用的收益。 `wip` 和使用中暂停。
+5. 修剪确认的集合。每个路径，`git worktree remove --force <path>`。如果该目录在忽略的构建产物上仍然存在，则为 `rm -rf`，然后为 `git worktree prune`。分支引用仍然存在，因此不会丢失任何提交。与`df -h /`确认并重新列出。
+6. 模拟器和其他回收机。模拟器通常是第二大胜利。 `xcrun simctl --set testing delete all`（XCTestDevices 克隆）、`xcrun simctl delete unavailable` 和 `xcrun simctl runtime list`，然后是旧运行时的 `runtime delete <id>`。需要时提供更多：Xcode `DerivedData` 和 `iOS DeviceSupport`、`~/Library/Application Support/Cursor`（`state.vscdb.backup` 和 `snapshots/roots/<root>`，其中 `<root>` 以您作为工作区气球打开的文件夹命名）、包缓存（pnpm、uv、brew、yarn）。仅清除用户未表示要保留的缓存。
 
-This is the one playbook that deletes user state with no code review to catch a slip, so the gates above are the review.
+这是一本在没有代码审查的情况下删除用户状态的操作手册，所以上面的门是审查。
 
-**Reply:** `df -h /` before and after with space reclaimed, the worktrees pruned, and a one-line reason for each held back (in-use by which chat, or uncommitted work).
+**回复：** `df -h /` 之前和之后，空间回收，工作树修剪，以及每个保留的一行原因（正在使用哪个聊天，或未提交的工作）。

@@ -9,3 +9,4 @@ Next == Up \/ Back
 Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
 ReachesThree == <>(x = 3)
 ====
+\* CounterLoop 测试规格：供状态图或证明分析工具验证对应场景。

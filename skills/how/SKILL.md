@@ -1,21 +1,24 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
+description: "用于“X 是如何工作的”、更改某些内容之前的代码演练以及放置/所有权/分层问题（“这个应该放在哪里”、“哪个包拥有这个”、“这是正确的层吗”）。解释子系统架构、运行时流程、入门心理模型。用“为什么”作为动力。"
 disable-model-invocation: true
 ---
 
-# How
+<a id="how"></a>
+# 如何实现
 
-Explore the codebase to answer "how does X work?" questions.
+探索代码库来回答“X 是如何工作的？”问题。
 
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
+如果范围不明确，请说明您的解释并进行探索。用户可以重定向。
 
-## 1. Explain
+<a id="1-explain"></a>
+## 1. 解释
 
-Spawn one read-only general-purpose subagent that explores and explains in one pass: `Task` with `subagent_type: generalPurpose` and `readonly: true` in Cursor, `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. If your harness has no subagent tool, as in Pi without an extension, do the exploring and writing yourself. Give it the user's question and this brief:
+启动一个只读通用子代理，一次完成探索与解释：在 Cursor 中使用带有 `subagent_type: generalPurpose` 和 `readonly: true` 的 `Task`；在 Claude Code 中使用 `Agent`（`subagent_type: general-purpose`）；在 OpenCode 中使用 `task`（`subagent_type: general`）；在 Codex 中使用 `spawn_agent`。如果当前运行环境没有子代理工具，例如未安装扩展的 Pi，就自行完成探索和撰写。向子代理提供用户问题和以下任务说明：
 
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
+> 您正在为一位高级工程师撰写架构解释。探索代码库并编写一个解释，以便不熟悉该领域的高级工程师可以阅读并得出可靠的心智模型。他们应该充分了解该架构，以便能够自信地开始使用它工作。您对代码库具有只读访问权限。
 
-## 2. Present
+<a id="2-present"></a>
+## 2. 礼物
 
-Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+显示子代理的输出。为了清晰起见或对话中的上下文进行少量编辑就可以了。不要实质性地重写它。

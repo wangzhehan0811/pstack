@@ -1,20 +1,23 @@
-# Bugbot triage
+<a id="bugbot-triage"></a>
+# Bugbot 问题分流
 
-Use this reference when the Babysit playbook (`../playbooks/babysit.md`) handles Bugbot or review-automation comments. The goal is not to ignore Bugbot by default. The goal is to stop treating every comment as a required code change.
+当 Babysit 操作手册 (`../playbooks/babysit.md`) 处理 Bugbot 或审查自动化注释时，请使用此参考。我们的目标不是默认忽略 Bugbot。目标是停止将每个注释视为必需的代码更改。
 
-## Decision rubric
+<a id="decision-rubric"></a>
+## 决策标题
 
-Classify each Bugbot thread before acting:
+在执行操作之前对每个 Bugbot 线程进行分类：
 
-- `fix`: The comment identifies a plausible correctness, security, privacy, data loss, auth, billing, migration, idempotency, race, or shipped-behavior issue. Fix it in the lowest owning PR, then reply with the commit SHA and resolve the thread.
-- `dismiss`: The comment matches a documented low-risk noisy pattern, and the current code/context proves the concern does not need a code change. Reply with a short reason and resolve the thread.
-- `ask`: The comment is novel, high-severity, security/privacy/data-related, or ambiguous. Ask the user instead of guessing.
+- `fix`：该评论指出了可能的正确性、安全性、隐私、数据丢失、身份验证、计费、迁移、幂等性、种族或交付行为问题。在最低拥有 PR 中修复它，然后回复提交 SHA 并解析线程。
+- `dismiss`：该注释与记录的低风险噪声模式匹配，并且当前代码/上下文证明该问题不需要更改代码。回复一个简短的原因并解决该问题。
+- `ask`：该评论新颖、严重性高、与安全/隐私/数据相关或不明确。询问用户而不是猜测。
 
-When in doubt, ask. Skipping a noisy code-quality comment is cheap; skipping a real data or security bug is not.
+如有疑问，请询问。跳过嘈杂的代码质量注释的成本很低；跳过真实的数据或安全错误则不然。
 
-## Learned pattern format
+<a id="learned-pattern-format"></a>
+## 学习的模式格式
 
-Add future patterns in this shape:
+在此形状中添加未来的图案：
 
 ```markdown
 ### <short pattern name>
@@ -26,117 +29,130 @@ Add future patterns in this shape:
 - Source: <PR/comment URL or short historical note>
 ```
 
-Use `candidate` for one or two examples. Use `recurring` after multiple real dismissals. Use `strong` only when the pattern is narrow, repeatedly verified, and low-risk.
+使用 `candidate` 作为一两个示例。多次真实解雇后使用`recurring`。仅当形态较窄、经过反复验证且风险较低时才使用 `strong`。
 
-## Recurring skip candidates
+<a id="recurring-skip-candidates"></a>
+## 重复跳过候选者
 
-### Intentional UI or design-system visual changes
+<a id="intentional-ui-or-design-system-visual-changes"></a>
+### 故意的 UI 或设计系统视觉变化
 
-- Confidence: candidate
-- Skip when: The PR description, screenshots, design review, or nearby code makes the visual change explicit, and the Bugbot comment is only restating that a shared visual default changed.
-- Do not skip when: The comment points to accessibility, focus visibility, keyboard navigation, color contrast, or a component API contract that the PR did not intentionally change.
-- Example signal: Comments about focus outlines, button sizes, spacing, or shared component visual defaults where the owner replies "intentional" or "intended".
+- 信心：候选项
+- 跳过时间：PR 描述、屏幕截图、设计审查或附近的代码使视觉更改变得明确，并且 Bugbot 评论仅重申共享视觉默认值已更改。
+- 以下情况不可跳过：评论涉及无障碍、焦点可见性、键盘导航、颜色对比度，或本次 PR 并未有意修改的组件 API 约定。
+- 示例信号：有关焦点轮廓、按钮大小、间距或共享组件视觉默认值的评论，其中所有者回复“有意的”或“有意的”。
 
-### Upstack or stack-local usage Bugbot cannot see
+<a id="upstack-or-stack-local-usage-bugbot-cannot-see"></a>
+### Upstack 或 stack-local 使用情况 Bugbot 无法看到
 
-- Confidence: candidate
-- Skip when: Bugbot flags an export, component, helper, or file as unused, and the active forge's PR list and diffs, upper-stack diffs, or PR context show it is used by a later PR in the stack.
-- Do not skip when: The current PR is not part of a stack, the symbol is public API, or the supposed upstack use cannot be verified.
-- Example signal: "Exported component is never used" with a human reply like "used upstack".
+- 信心：候选项
+- 跳过时间：Bugbot 将导出、组件、帮助程序或文件标记为未使用，并且活动伪造的 PR 列表和差异、上层差异或 PR 上下文显示它被堆栈中稍后的 PR 使用。
+- 在以下情况下不要跳过：当前 PR 不是堆栈的一部分，符号是公共 API，或者无法验证假定的 upstack 使用。
+- 示例信号：“导出的组件从未使用过”，并带有诸如“used upstack”之类的人工回复。
 
-### Temporary duplication during parallel implementation
+<a id="temporary-duplication-during-parallel-implementation"></a>
+### 并行实施期间的临时重复
 
-- Confidence: candidate
-- Skip when: The PR intentionally duplicates a small amount of code to keep a new path parallel to an old path that is being deleted, replaced, or proven out.
-- Do not skip when: The duplicated code changes security, billing, data access, API behavior, or a long-lived shared abstraction would clearly reduce risk.
-- Example signal: "Significant duplication" or "duplicated validation logic" where the owner explains the old path will be deleted or the duplicate logic is intentionally local.
+- 信心：候选项
+- 跳过时间：PR 故意复制少量代码，以使新路径与正在删除、替换或证明的旧路径平行。
+- 不要跳过以下情况：重复的代码会更改安全性、计费、数据访问、API 行为，或者长期共享抽象会明显降低风险。
+- 示例信号：“大量重复”或“重复的验证逻辑”，其中所有者解释说旧路径将被删除，或者重复逻辑是有意本地化的。
 
-### Existing framework or component invariant covers the warning
+<a id="existing-framework-or-component-invariant-covers-the-warning"></a>
+### 现有框架或组件不变式涵盖了警告
 
-- Confidence: candidate
-- Skip when: The concern is already guaranteed by a shared component, framework contract, type invariant, or single source of truth visible in the current diff or nearby code.
-- Do not skip when: The invariant is assumed but not enforced, depends on timing, or crosses async/state boundaries where values can diverge.
-- Example signal: Comments about missing max-height on an inner popover when the shared popover enforces viewport bounds, or nullable values where the local checked value and passed value share the same source.
+- 信心：候选项
+- 跳过时间：当前差异或附近代码中可见的共享组件、框架契约、类型不变或单一事实来源已经保证了关注点。
+- 在以下情况下不要跳过：假定不变式但不强制执行、取决于时间或跨越值可能发散的异步/状态边界。
+- 示例信号：当共享弹出窗口强制视口边界时，有关内部弹出窗口缺少最大高度的注释，或者本地检查值和传递值共享相同源的可为空值。
 
-### Owner-declared follow-up or deferred cleanup
+<a id="owner-declared-follow-up-or-deferred-cleanup"></a>
+### 业主声明的后续或推迟清理
 
-- Confidence: candidate
-- Skip when: The PR owner explicitly says the issue is a known follow-up, the behavior is not made worse by the current PR, and the comment is not about a high-risk area.
-- Do not skip when: The agent is acting without owner input, the issue is medium/high severity product behavior, or deferring would merge a new regression.
-- Example signal: "I'll worry about that later" or "we'll delete this eventually".
+- 信心：候选项
+- 跳过时间：PR 所有者明确表示该问题是已知的后续问题，当前的 PR 不会使该行为变得更糟，并且该评论不是关于高风险区域。
+- 不要跳过以下情况：代理在没有所有者输入的情况下执行操作，问题是中/高严重性产品行为，或者推迟将合并新的回归。
+- 示例信号：“我稍后会担心这个”或“我们最终会删除它”。
 
-### Self-withdrawn or explicit false-positive rule comments
+<a id="self-withdrawn-or-explicit-false-positive-rule-comments"></a>
+### 自我撤回或明确的误报规则评论
 
-- Confidence: recurring
-- Skip when: The comment body or a later Bugbot reply explicitly says the finding is withdrawn, compliant, or a false positive, and the agent can verify the relevant rule locally.
-- Do not skip when: The only evidence is a human saying "false positive" on a high-risk issue without explanation.
-- Example signal: A file-naming rule comment whose body says the file is already compliant.
+- 置信度：重复出现
+- 跳过时间：评论正文或稍后的 Bugbot 回复明确表示调查结果已撤回、合规或误报，代理可以在本地验证相关规则。
+- 不要跳过以下时间：唯一的证据是人类在没有解释的情况下对高风险问题说“误报”。
+- 信号示例：文件命名规则注释，其正文表明该文件已合规。
 
-## Ask by default
+<a id="ask-by-default"></a>
+## 默认询问
 
-Do not auto-skip these categories, even if a previous PR dismissed something similar:
+即使以前的 PR 忽略了类似的内容，也不要自动跳过这些类别：
 
-- Security, privacy, auth, billing, data retention, training-data, and permission-boundary findings.
-- High-severity findings.
-- Migration, schema, idempotency, concurrency, and cross-system behavior findings.
-- Comments where the suggested fix is small and clearly reduces risk without changing product intent.
+- 安全、隐私、身份验证、计费、数据保留、培训数据和权限边界发现。
+- 高严重性的发现。
+- 迁移、模式、幂等性、并发性和跨系统行为发现。
+- 评论中建议的修复很小，并且在不改变产品意图的情况下明显降低了风险。
 
-Historical data showed humans sometimes dismiss security/data-flow comments. Treat those as owner judgment calls, not team-wide skip rules.
+历史数据显示，人类有时会忽视安全/数据流评论。将这些视为所有者的判断，而不是团队范围内的跳过规则。
 
-## Candidate learnings from recent babysits
+<a id="candidate-learnings-from-recent-babysits"></a>
+## 候选项从最近的PR 跟进中学到的东西
 
-Append new candidate learnings here during or after babysitting when they look team-useful but not yet mature. Prefer promoting recurring candidates into the section above once several PRs confirm the pattern.
+当候选项看起来对团队有用但尚未成熟时，在照顾期间或之后将新的候选项学习内容添加到此处。一旦几个 PR 确认了该模式，最好将重复候选项提升到上述部分。
 
-### Manual reimplementations of native browser behavior
+<a id="manual-reimplementations-of-native-browser-behavior"></a>
+### 手动重新实现本机浏览器行为
 
-- Confidence: candidate
-- Skip when: Practically never. When a diff replaces native browser behavior with a manual equivalent (native sticky → JS-positioned clones, native scroll targeting → forwarded wheel/touch events, paint-order occlusion → masks/clip-path), Bugbot's logic-bug findings against that code have been consistently legitimate.
-- Do not skip when: The finding concerns event-forwarding gaps (wheel deltaMode, touch pans, scroll-chaining at edges, tap slop), mask/clip hit-testing divergence, or observer-vs-React state timing races in such code. Default to fix.
-- Example signal: "masks do not affect hit-testing", "overlay blocks wheel scroll", "ignores deltaMode", "runs in the IntersectionObserver callback before React applies state".
-- Source: one sticky-occlusion PR: six Bugbot passes, roughly eighteen findings, every one fixed rather than dismissed.
+- 信心：候选项
+- 何时跳过：几乎从不。当 diff 用手动等效项替换本机浏览器行为时（本机粘性 → JS 定位克隆、本机滚动目标 → 转发滚轮/触摸事件、绘制顺序遮挡 → 遮罩/剪辑路径），Bugbot 针对该代码的逻辑错误发现始终是合法的。
+- 不要跳过以下情况：该发现涉及事件转发间隙（滚轮 deltaMode、触摸平移、边缘滚动链、点击倾斜）、掩码/剪辑命中测试分歧或此类代码中的观察者与 React 状态计时竞赛。默认修复。
+- 信号示例：“掩码不影响命中测试”、“覆盖块滚轮滚动”、“忽略 deltaMode”、“在 React 应用状态之前在 IntersectionObserver 回调中运行”。
+- 来源：一项粘性遮挡 PR：六次 Bugbot 通行证，大约十八个发现，每一项都已修复而不是被忽略。
 
-### Contract-test drift claims are cheaply verifiable — run the test first
+<a id="contract-test-drift-claims-are-cheaply-verifiable--run-the-test-first"></a>
+### 合同测试漂移声明可以廉价地验证——首先运行测试
 
-- Confidence: candidate
-- Skip when: Never skip the verification itself; it costs one command. When a PR
-  ships a contract test that pins protocol or documentation prose (regexes over
-  a SKILL.md, snapshot of doc wording), and Bugbot claims "the test no longer
-  matches the doc" (or vice versa), run that test on the PR tip before
-  classifying. A red run confirms the claim empirically; a green run is a
-  concrete disproof for the dismissal reply.
-- Do not skip when: n/a — this is a verification shortcut, not a dismissal
-  pattern. Note that repeat-pass lean-dismiss heuristics would misfire here:
-  prose-pinning tests drift precisely BECAUSE earlier fix rounds edit the prose.
-- Example signal: "Contract test omits the pre-fix wait" on a PR whose earlier
-  fix commits reworded the pinned passage; the test run on the tip failed on
-  exactly the cited assertion.
-- Source: one prose-pinning PR with eight Bugbot passes; the claim was real on
-  pass 7 despite every earlier pass being fixed-and-resolved.
+- 信心：候选项
+- Skip when：永远不要跳过验证本身；它需要一个命令。当 PR
+  发布一个合同测试，该测试固定协议或文档文字表达（正则表达式
+  SKILL.md，文档措辞的快照），Bugbot 声称“测试不再
+  与文档匹配”（反之亦然），之前在 PR 提示上运行该测试
+  分类。红色运行从经验上证实了这一说法；绿色跑步是
+  对解雇答复的具体反驳。
+- 在以下情况下不要跳过：不适用 - 这是验证快捷方式，而不是解雇
+  模式。请注意，重复传递Lean解雇启发法在这里会失败：
+  文字表达固定测试精确漂移 BECAUSE 早期修复轮次编辑文字表达。
+- 示例信号：某个 PR 收到“约定测试缺少修复前的等待过程”的反馈，而它此前的
+  修复提交重新措辞固定的段落；尖端上的测试运行失败
+  正是引用的断言。
+- 来源：一篇文字表达固定的 PR，包含 8 个 Bugbot 通行证；该声明是真实的
+  尽管之前的每个通道都已修复并解决，但仍然通过了第 7 通道。
 
-### Stale security-review finding already fixed later in the same PR
+<a id="stale-security-review-finding-already-fixed-later-in-the-same-pr"></a>
+### 过时的安全审查发现稍后已在同一个 PR 中修复
 
-- Confidence: candidate
-- Skip when: An agentic security review (or similar) claims a missing authz/validation call, and the current PR tip clearly includes that exact gate (with tests), typically added in a later hardening commit after the review ran.
-- Do not skip when: The cited helper is a no-op for the principal under discussion, the check runs after the side effect it guards, or coverage for the claimed principal is missing.
-- Example signal: A HIGH "missing authorization check" finding while the exact guard is already called before the side effect on the tip.
-- Source: one webhook-endpoint PR whose hardening commit postdated the review run.
+- 信心：候选项
+- 跳过时间：代理安全审查（或类似）声称缺少授权/验证调用，并且当前的 PR 提示明确包含该确切的门（带有测试），通常在审查运行后添加到稍后的强化提交中。
+- 不要在以下情况下跳过：引用的帮助程序对于正在讨论的主体来说是无操作的，检查在它所保护的副作用之后运行，或者所声明的主体的覆盖范围缺失。
+- 示例信号：HIGH“缺少授权检查”发现，而在尖端上的副作用之前已经调用了精确的防护。
+- 来源：一个 Webhook 端点 PR，其强化提交晚于审核运行。
 
-### Widening a deliberately narrow error condition would mask the real error
+<a id="widening-a-deliberately-narrow-error-condition-would-mask-the-real-error"></a>
+### 故意扩大错误条件会掩盖真正的错误
 
-- Confidence: candidate
-- Skip when: The finding asks to broaden a narrow error condition (a specific
-  `errno`, error code, or status class) into a catch-all, and that narrowness
-  encodes a real distinction. The canonical shape is a dependency fallback
-  gated on `ENOENT`: "binary is not installed" is a different situation from
-  "the command ran and failed". Retrying on any non-zero exit would re-run a
-  legitimate failure (not found, expired auth, network) against the fallback
-  and then report the fallback's error, hiding the true one.
-- Do not skip when: The narrow condition misses a case in the SAME category
-  (another "binary unusable" errno such as `EACCES`, another transport-level
-  failure), the unhandled path loses data or leaves partial state, or the retry
-  is idempotent AND the original error is still surfaced.
-- Example signal: "only retries when X fails with ENOENT … never tries the
-  fallback even when a working Y exists", pointing at code whose fallback
-  exists for a missing dependency rather than a failed operation.
-- Source: one CLI-rename PR whose fallback existed for a missing binary rather
-  than a failed command.
+- 信心：候选项
+- 跳过时间：该发现要求扩大一个收窄的错误条件（一个特定的错误条件）
+  `errno`、错误代码或状态类）变为包罗万象，并且收窄
+  编码了真正的区别。规范形状是依赖回退
+  `ENOENT` 上的门控：“二进制未安装”与以下情况不同
+  “命令运行但失败”。重试任何非零退出将重新运行
+  针对回退的合法失败（未找到、身份验证过期、网络）
+  然后报告后备的错误，隐藏真正的错误。
+- 以下情况请勿跳过：收窄条件遗漏了 SAME 类别中的案例
+  （另一个“二进制不可用”错误，例如 `EACCES`，另一个传输级
+  失败），未处理的路径丢失数据或留下部分状态，或重试
+  是幂等的 AND 原来的错误仍然出现。
+- 信号示例：“仅当 X 因 ENOENT 失败时才重试……从不尝试
+  即使存在有效的 Y 也可以回退”，指向其回退的代码
+  存在是因为缺少依赖项而不是失败的操作。
+- 来源：一个 CLI-重命名 PR，其后备方案存在于缺失的二进制文件中
+  比失败的命令。

@@ -1,3 +1,5 @@
+// 管理外部工具执行、输入输出和结果收集。
+
 import { Buffer } from "node:buffer";
 import { type ChildProcess, execFile, type ExecFileException, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -40,6 +42,7 @@ import {
 import { addPast, deadEnds, finder, lasso, mark } from "./passes/annotate.ts";
 import { pathGraph } from "./passes/paths.ts";
 
+// 逐行读取输入文件（fileLines）。
 export function* fileLines(file: string) {
   const fd = fs.openSync(file, "r");
   try {
@@ -125,6 +128,7 @@ const joined = (files: string[]): Output => {
 
 const utf8 = new TextDecoder("utf-8", { ignoreBOM: true });
 
+// 逐行收集子进程输出（outputLines）。
 function* outputLines(output: Output) {
   let rest: Uint8Array = new Uint8Array(0);
   for (const part of output) {
@@ -183,6 +187,7 @@ const runToFiles = (
     });
   });
 
+// 定位 TLC 模型检查器（findTlc）。
 async function findTlc(cwd: string) {
   const { TLA2TOOLS, JAVA } = process.env;
   if (TLA2TOOLS) return { jar: TLA2TOOLS, java: JAVA || "java" };
@@ -263,6 +268,7 @@ const brokenRule = (rules: Rule[], broke: Break) => {
   return undefined;
 };
 
+// 提取唯一匹配的检查结果（only）。
 function* only(marks: Iterable<Mark>, rules: Set<string>) {
   for (const { values, broken } of marks) {
     const kept: string[] = [];
@@ -271,6 +277,7 @@ function* only(marks: Iterable<Mark>, rules: Set<string>) {
   }
 }
 
+// 执行输入校验或模型结果检查（check）。
 export async function check(specFile: string, configFile: string): Promise<CheckResult> {
   const cfg = readConfig({ file: configFile, text: fs.readFileSync(configFile, "utf8") });
   const checks = readChecks({ configFile, config: cfg });

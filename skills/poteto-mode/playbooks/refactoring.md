@@ -1,16 +1,17 @@
-### Refactoring
+<a id="refactoring"></a>
+### 重构
 
-**You own the contract. The structure changes. The behavior does not.** Distinct from Feature, which adds behavior, and Bug fix, which corrects it.
+**您拥有合同。结构发生变化。该行为没有。** 与添加行为的功能和纠正行为的错误修复不同。
 
-If the cleanup reveals a missing feature or a real bug, split it out and ship the structural change first against the pinned contract. A redesign is allowed, but name it and route to Feature. Large or cross-cutting structural work belongs to the **figure-it-out** skill. This playbook is the focused-to-medium change.
+如果清理工作发现了缺失的功能或真正的错误，请将其拆分并首先针对固定合同进行结构更改。允许重新设计，但命名并路由到功能。大型或跨领域结构工作属于 **figure-it-out** 技能。本操作手册是从焦点到媒介的转变。
 
-1. Pin the behavior contract first. Trace the affected subsystem to learn the contract, then write a characterization test, snapshot, or equivalence harness that captures current behavior before any structure moves. If the area has no coverage, write the pin before touching structure. Type check and lint are not a pin.
-2. Name the structure the code is missing per **principle-model-the-domain**. Boring code stays when the shape is already clear and local. The reshape must delete branches or invalid states, not add indirection.
-3. Name the target shape. State what the module layout, types, and call graph should be if built today (**principle-foundational-thinking**, **principle-redesign-from-first-principles**). If the target crosses a function boundary, run the **architect** skill for the shape before the move.
-4. Subtract before you add. Delete dead code, collapse one-caller wrappers, drop redundant validators, and remove orphan references before introducing the new shape (**principle-subtract-before-you-add**). The smallest change that reaches the target shape ships (**principle-laziness-protocol**). A speculative cleanup that "might help" gets reverted.
-5. Move in small behavior-preserving steps, each keeping the pin green. For API reshapes, migrate every caller and delete the old API in the same wave (**principle-migrate-callers-then-delete-legacy-apis**). No compatibility shims, no parallel old-and-new paths. Spot-check every rename against the actual files. Renames silently miss usages in strings, prose, and back-references. Delegate the mechanical edits to a subagent using your configured refactoring model (default `claude-opus-5-5-xhigh-fast`) with a specific scope (file paths, the names being moved, the behavior to hold). Pick each subagent's reasoning level for the job, per the Subagents section.
-6. Prove behavior is unchanged on the real artifact, not "it compiles" (**principle-prove-it-works**). For larger reshapes, run an equivalence check: a script that diffs old-vs-new outputs, a recorded baseline replayed against the new code, or a smoke run on the matching surface via the relevant control skill.
-7. Confirm the change is worth keeping. The success measure is reduced reader load (**principle-minimize-reader-load**). If the diff does not lower reader load somewhere, revert it.
-8. Rebase into small ordered commits. A subtraction commit, then the reshape, then any follow-on cleanup. Shape them with the **sequence-verifiable-units** principle skill, so each behavior-preserving slice stays green before the next. Run **Opening a PR**.
+1. 首先固定行为契约。跟踪受影响的子系统以了解契约，然后编写特征测试、快照或等效运行环境，以在任何结构移动之前捕获当前行为。如果该区域没有覆盖，请在接触结构之前写入引脚。类型检查和 lint 不是 pin。
+2. 说出 **principle-model-the-domain** 中缺少的代码的结构。当形状已经清晰且局部时，无聊的代码就会保留。重塑必须删除分支或无效状态，而不是添加间接。
+3. 命名目标形状。说明如果今天构建的话，模块布局、类型和调用图应该是什么（**principle-foundational-thinking**、**principle-redesign-from-first-principles**）。如果目标跨越函数边界，请在移动之前对形状运行 **architect** 技能。
+4. 先减后加。在引入新形状 (**principle-subtract-before-you-add**) 之前删除死代码、折叠单调用者包装器、删除冗余验证器并删除孤立引用。达到目标形状的最小变化船舶（**principle-laziness-protocol**）。 “可能有帮助”的推测性清理被恢复。
+5. 采取小的行为保护步骤，每一步都保持绿色。对于 API 重塑，迁移每个调用者并删除同一轮 (**principle-migrate-callers-then-delete-legacy-apis**) 中的旧 API。没有兼容性垫片，没有并行的新旧路径。根据实际文件抽查每个重命名。重命名悄悄地错过了字符串、文字表达和反向引用中的用法。使用配置的重构模型（默认 `claude-opus-5-5-xhigh-fast`）将机械编辑委派给具有特定范围（文件路径、要移动的名称、要保留的行为）的子代理。根据子代理部分，选择作业的每个子代理的推理级别。
+6. 证明真实产物上的行为没有变化，而不是“它编译”(**principle-prove-it-works**)。对于较大的重塑，运行等效性检查：区分旧输出与新输出的脚本、针对新代码重放的记录基线，或通过相关控制技能在匹配表面上运行烟雾。
+7. 确认更改值得保留。成功的措施是减少读者负载（**principle-minimize-reader-load**）。如果差异不能降低某处的读者负载，则将其恢复。
+8. 重新调整为小型有序提交。减法提交，然后重塑，然后进行任何后续清理。使用**序列可验证单元**原则技能来塑造它们，因此每个行为保留切片在下一个之前都保持绿色。运行**打开 PR**。
 
-**Reply:** the structure that changed, the pin you held it against, the equivalence proof, the reader-load delta, what shipped and what got reverted. No new behavior.
+**回复：** 改变的结构、你持有它的引脚、等效性证明、读者负载增量、交付的内容和恢复的内容。没有新的行为。

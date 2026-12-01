@@ -1,3 +1,5 @@
+// 将检查结果输出为纯文本。
+
 import { EC, LEVEL, type Message, PART, type Part } from "../ir.ts";
 
 const PREFIX: { [level: number]: string } = {
@@ -12,6 +14,7 @@ const DAY = 86_400_000;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+// 将运行时长格式化为可读文本（runtime）。
 export function runtime(ms: number) {
   const t = new Date(ms > DAY ? ms - DAY : ms);
   const [hh, mm, ss] = [t.getUTCHours(), t.getUTCMinutes(), t.getUTCSeconds()].map(pad);
@@ -37,6 +40,7 @@ const render = (m: Message): string =>
   (m.beforeMarker ?? "") +
   firstLine(m, m.body.map((part) => (typeof part === "string" ? part : render(part))).join("\n"));
 
+// 按顺序输出检查器消息并合并进度信息（printed）。
 function* printed(parts: Iterable<Part>): Generator<string> {
   let warned = false;
   let progress: Message | undefined;
@@ -59,6 +63,7 @@ function* printed(parts: Iterable<Part>): Generator<string> {
   if (progress?.body.length) yield render(progress);
 }
 
+// 生成检查结果的纯文本输出（plainText）。
 export function* plainText(parts: Iterable<Part>): Generator<string> {
   let chunk = "";
   for (const line of printed(parts)) {

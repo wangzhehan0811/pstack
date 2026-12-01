@@ -1,3 +1,5 @@
+// 管理外部工具执行、输入输出和结果收集。
+
 import { type ChildProcess, spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -27,6 +29,7 @@ type RunChildInput = {
   signal: AbortSignal | undefined;
 };
 
+// 启动子进程并收集执行结果（runChild）。
 function runChild(input: RunChildInput): Promise<SpawnResult> {
   return new Promise<SpawnResult>((resolve) => {
     if (input.signal?.aborted) {
@@ -102,6 +105,7 @@ type PackageRoot = {
   toolchainFile: string | undefined;
 };
 
+// 查找 Lean 项目包的根目录（findPackageRoot）。
 export function findPackageRoot(leanFile: string): PackageRoot {
   const start = path.dirname(path.resolve(leanFile));
   let cur = start;
@@ -127,21 +131,25 @@ type Toolchain = {
   env: NodeJS.ProcessEnv;
 };
 
+// 生成当前平台的可执行文件名（binName）。
 function binName(name: string): string {
   return process.platform === "win32" ? `${name}.exe` : name;
 }
 
+// 将工具目录加入子进程搜索路径（withBinDir）。
 function withBinDir(binDir: string, baseEnv: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   const sep = process.platform === "win32" ? ";" : ":";
   const prev = baseEnv.PATH ?? "";
   return { ...baseEnv, PATH: prev ? `${binDir}${sep}${prev}` : binDir };
 }
 
+// 解析 Lean 版本命令的输出（parseLeanVersionOutput）。
 function parseLeanVersionOutput(text: string): string | undefined {
   const m = text.match(/version\s+(\d+\.\d+\.\d+(?:-[A-Za-z0-9._-]+)?)/);
   return m ? `v${m[1]}` : undefined;
 }
 
+// 核验 Lean 版本是否符合要求（verifyLeanVersion）。
 async function verifyLeanVersion(input: {
   lean: string;
   env: NodeJS.ProcessEnv;
@@ -170,6 +178,7 @@ async function verifyLeanVersion(input: {
   }
 }
 
+// 定位可用的 Lean 工具链（resolveToolchain）。
 async function resolveToolchain(input: {
   pkgDir: string;
   pinnedVersion: string | undefined;
@@ -287,6 +296,7 @@ async function resolveToolchain(input: {
   );
 }
 
+// 准备无项目配置时的基础环境（bareSetup）。
 function bareSetup(filePath: string): string {
   const stem = path.basename(filePath, path.extname(filePath));
   return JSON.stringify({
@@ -299,6 +309,7 @@ function bareSetup(filePath: string): string {
   });
 }
 
+// 批量提取 Lean 声明与证明事实（extractFactsBatch）。
 export async function extractFactsBatch(input: {
   file: string;
   theorems: readonly string[];
@@ -373,6 +384,7 @@ export async function extractFactsBatch(input: {
   }
 }
 
+// 提取单个目标的证明事实（extractFacts）。
 export async function extractFacts(input: {
   file: string;
   theorem: string;

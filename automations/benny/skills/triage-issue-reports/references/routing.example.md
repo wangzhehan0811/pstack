@@ -1,8 +1,9 @@
-# Routing map example
+<a id="routing-map-example"></a>
+# 路由图示例
 
-Copy this file outside `.cursor/automations/benny/`, for example to `.cursor/benny/routing.md`, and replace every placeholder. Point `routing.map_path` at the copy. Pack refreshes must not overwrite it.
+将此文件复制到 `.cursor/automations/benny/` 外部，例如复制到 `.cursor/benny/routing.md`，并替换每个占位符。将 `routing.map_path` 指向副本。包刷新不得覆盖它。
 
-The triage skill treats this as data. A route needs evidence from the report or cause trace. A keyword match alone is not enough.
+问题分流技能将其视为数据。路线需要来自报告或原因追踪的证据。仅关键字匹配是不够的。
 
 ```yaml
 routes:
@@ -51,11 +52,12 @@ ping_policy:
     - "unverified-owner"
 ```
 
-## Rules
+<a id="rules"></a>
+## 规则
 
-- Leave `fallback.destination` empty unless one team accepts all unmatched reports.
-- Use stable product areas, code paths, and error signatures.
-- Do not include private data in a public copy.
-- Do not paste raw user or channel IDs into an example that will be published.
-- Keep feature-owner pings off until the target team agrees to them.
-- A reroute tells the reporter where to go. The automation never cross-posts.
+- 将 `fallback.destination` 留空，除非一支团队接受所有不匹配的报告。
+- 使用稳定的产品区域、代码路径和错误签名。
+- 不要在公共副本中包含私人数据。
+- 请勿将原始用户或频道 ID 粘贴到将发布的示例中。
+- 在目标团队同意之前，保持功能所有者 ping 关闭。
+- 路线变更告诉记者该去哪里。自动化永远不会交叉发布。

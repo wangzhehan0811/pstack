@@ -1,66 +1,72 @@
-# Set up pstack
+<a id="set-up-pstack"></a>
+# 设置 pstack
 
-In this page you install the plugin, pick which models pstack uses, and run your first task. Setup is one command plus a short conversation.
+在此页面中，您安装插件，选择 pstack 使用的型号，然后运行您的第一个任务。设置是一个命令加上一段简短的对话。
 
-## Install the plugin
+<a id="install-the-plugin"></a>
+## 安装插件
 
-In a Cursor chat, run:
+在 Cursor 聊天中，运行：
 
 ```text
 /add-plugin pstack
 ```
 
-Cursor confirms the plugin is installed.
+Cursor 确认插件已安装。
 
-In Claude Code, run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. Claude Code prefixes plugin commands, so each command in this guide takes a `pstack:` prefix there, such as `/pstack:setup-pstack`, which writes its model rule to `~/.claude/rules/pstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
+在 Claude Code 中，运行 `/plugin marketplace add cursor/plugins`，然后运行 `/plugin install pstack@cursor-plugins`。 Claude Code 为插件命令添加前缀，因此本指南中的每个命令都带有 `pstack:` 前缀，例如 `/pstack:setup-pstack`，它将其模型规则写入 `~/.claude/rules/pstack-models.md`。 [Claude Code 适配器](../harness/claude-code.md) 涵盖了其他差异。
 
-## Pick your models
+<a id="pick-your-models"></a>
+## 选择您的型号
 
-Run:
+运行：
 
 ```text
 /setup-pstack
 ```
 
-[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.cursor/rules/pstack-models.mdc`, a small rule every pstack skill reads.
+[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) 检测您有权访问的模型，要求推理预算，向您展示每个角色（代码代表、判断、审查小组），并询问您想要什么。回答问题。它写着`~/.cursor/rules/pstack-models.mdc`，这是每个pstack技能都会读到的小规则。
 
-The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus 5.5 at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
+默认值与 `large` 预算相同。代码、文字表达和判断在 Opus 5.5 的 `xhigh` 推理上运行，审查小组和集群工作人员在 `high` 上运行。没有角色运行在 `xhigh` 之上。在审查面板之外，Fable 5.2 仅在您为任务命名时或在同一概要的两次 Opus 5.5 运行未通过检查后运行。 `medium` 将每个角色降低一级，而 `small` 将其降低两级，并且两者都花费更少的代币。
 
-You only override what you care about. A role with no line in the rule keeps the skill's default. To restore a default, delete that role's line. A rerun of `/setup-pstack` keeps any role whose model differs from the default. When a default changes, a rule written before the change still pins the old default until you run `/setup-pstack` again. That run replaces the old defaults it recognizes, tells you which, and keeps your other choices. To drop a pin it does not recognize, delete that role's line or the file first.
+你只会忽略你所关心的事情。规则中没有行的角色保留技能的默认值。要恢复默认值，请删除该角色的行。重新运行 `/setup-pstack` 会保留其模型与默认值不同的任何角色。当默认值更改时，更改之前写入的规则仍会固定旧的默认值，直到您再次运行 `/setup-pstack`。该运行会替换它识别的旧默认值，告诉您哪些默认值，并保留您的其他选择。要删除它无法识别的引脚，请先删除该角色的行或文件。
 
-You might be wondering what happens if you use Auto. Set a role to `inherit-parent` or `auto` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. Both values mean the same thing, and neither is a model slug. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/swarm` worker unless a race names a model for each arm.
+您可能想知道如果使用“自动”会发生什么。将角色设置为 `inherit-parent` 或 `auto`，并且 pstack 忽略子代理 `model` 字段，因此子代理继承您的父聊天模型。这两个值的含义相同，而且都不是模型标识。对于面板角色，该值是一个列表，每个条目运行一个子代理，因此列表长度设置面板大小。安装程序还配置 `swarm workers`，这是每个 `/swarm` 工作人员的默认模型，除非比赛为每个手臂指定了模型。
 
-## Accept the verification offers, or don't
+<a id="accept-the-verification-offers-or-dont"></a>
+## 接受或不接受验证提议
 
-At the end of setup, `/setup-pstack` looks for a way to prove app behavior in your project, either a `verify-*` skill or an existing harness. If it finds neither, it offers once to generate one with [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md).
+在设置结束时，`/setup-pstack` 会寻找一种方法来证明项目中的应用程序行为，无论是 `verify-*` 技能还是现有的运行环境。如果两者都没有找到，它会提供一次使用 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) 生成一个。
 
-Say yes and it writes `.cursor/skills/verify-<app>/`, a project-local skill that teaches agents to drive your app the way a user does. It proves the skill works once before handing it over. Say no and setup moves on. You can run `/create-verification-skill` yourself any time. [Verify and ship](./06-verify-and-ship.md#create-a-project-verification-skill) covers it in depth.
+如果说“是”，它就会写入 `.cursor/skills/verify-<app>/`，这是一项项目本地技能，可教会代理以用户的方式驱动您的应用程序。在移交之前证明该技能有效一次。说不，设置就会继续。您可以随时自行运行 `/create-verification-skill`。 [验证并交付](./06-verify-and-ship.md#create-a-project-verification-skill) 对此进行了深入介绍。
 
-If you're new to pstack, say yes. An agent that can check its own work keeps going until the check passes. An agent that can't hands every result back to you to check by hand. Of everything in this guide, the verification skill pays off the most.
+如果您是 pstack 的新手，请说“是”。可以检查自己工作的代理会继续进行，直到检查通过。代理无法将所有结果返回给您进行手工检查。在本指南的所有内容中，验证技能的回报最大。
 
-Then setup offers once to generate a formal verification skill with [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md), unless the project already has one. Tests check the cases someone thought to write. A formal verification skill checks one key property of your code, such as "a job never runs twice at once", in every case within a stated scope. Say yes when your code has concurrency, retries, a state machine, or a parser, where a bug is costly and tests rarely reach the case that breaks. Otherwise say no, and run it later if that changes. [Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) covers it.
+然后安装程序提供一次使用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) 生成正式验证技能，除非项目已经有一个。测试检查某人想要编写的案例。正式验证技能会检查代码的一个关键属性，例如“一个作业永远不会同时运行两次”，在每种情况下都在规定的范围内。当您的代码具有并发性、重试、状态机或解析器时，请说“是”，其中错误的成本很高，并且测试很少达到崩溃的情况。否则说“不”，如果情况发生变化，稍后再运行它。 [验证并交付](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) 涵盖了它。
 
-After setup, start a new chat. The model rule applies to new sessions.
+设置完成后，开始新的聊天。模型规则适用于新会话。
 
-## Keep the cost in check
+<a id="keep-the-cost-in-check"></a>
+## 控制成本
 
-pstack spends extra tokens on subagents and review panels. That's the price of the rigor. To spend fewer:
+pstack 在子代理和审查小组上花费额外的代币。这就是严谨的代价。减少花费：
 
-- Rerun `/setup-pstack` and pick a smaller reasoning budget or cheaper models. A strong model in the main chat with cheaper, faster models in the code roles is a good split.
-- Set a role to `auto` or `inherit-parent` so it runs on the chat's own model.
-- Shorten a panel list. Each entry runs one subagent.
-- Save `/poteto-mode` for work that needs rigor. A small, obvious edit doesn't.
+- 重新运行 `/setup-pstack` 并选择较小的推理预算或更便宜的模型。主聊天中的强大模型与代码角色中更便宜、更快的模型是一个很好的划分。
+- 将角色设置为 `auto` 或 `inherit-parent`，以便它在聊天自己的模型上运行。
+- 缩短面板列表。每个条目运行一个子代理。
+- 将 `/poteto-mode` 留给需要严谨的工作。一个小的、明显的编辑则不会。
 
-## Run your first task
+<a id="run-your-first-task"></a>
+## 运行你的第一个任务
 
-Pick something real but small, and describe it the way you'd describe it to a colleague:
+选择一些真实但很小的东西，并像向同事描述它一样描述它：
 
 ```text
-/poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.
+/poteto-mode 在此命令中添加 --json 标志。文本输出保持字节相同。验证两者。
 ```
 
-Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
+观看待办事项列表。它的第一项是复制到的匹配操作手册的步骤，即该提示的功能操作手册。
 
-From here you can type normal follow-ups. To keep `/poteto-mode` on for the whole chat, pick it from the `/` menu with Option+Enter (Mac) or Alt+Enter (Windows) instead of Enter. That makes it a [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which stays in context on every turn until you exit it. Custom Modes are available in the Agents Window and the CLI. Plain Enter attaches the skill to one message, and it fades as the chat moves on.
+从这里您可以输入正常的后续内容。要在整个聊天过程中保持 `/poteto-mode` 处于打开状态，请使用 Option+Enter (Mac) 或 Alt+Enter (Windows)（而不是 Enter）从 `/` 菜单中选择它。这使得它成为[自定义模式](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode)，每回合都会保持在上下文中，直到您退出它。自定义模式可在代理窗口和 CLI 中使用。普通 Enter 会将技能附加到一条消息中，并随着聊天的进行而消失。
 
-Next: [Route work through `/poteto-mode`](./02-poteto-mode.md).
+下一步：[通过 `/poteto-mode` 路由工作](./02-poteto-mode.md)。

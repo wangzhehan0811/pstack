@@ -1,3 +1,5 @@
+// 解析检查器消息并归类执行结果。
+
 import type { Message, Part } from "../ir.ts";
 import { linesOf, parseState } from "./dot.ts";
 
@@ -6,11 +8,13 @@ const END = /^@!@!@ENDMSG \d+ @!@!@$/;
 
 const isCutMarker = (lastLine: string) => lastLine.startsWith("@!@!@");
 
+// 提取需要展示的消息片段（cutMessage）。
 function cutMessage(open: Message[]) {
   for (let i = open.length - 1; i > 0 && !open[i].body.length; i--) open[i - 1].body.pop();
   return open[0]?.body.length ? open[0] : undefined;
 }
 
+// 解析模型检查器的结构化消息（readMessages）。
 export function* readMessages(tlcOut: string | Iterable<string>): Generator<Part> {
   const lines = linesOf(tlcOut)[Symbol.iterator]();
   const open: Message[] = [];

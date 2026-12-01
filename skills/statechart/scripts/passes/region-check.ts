@@ -1,3 +1,5 @@
+// 检查区域划分与实际状态转移的一致性。
+
 import {
   append,
   type Arrow,
@@ -12,6 +14,7 @@ import {
 type Move = { from: string[]; text: string; to: string[] };
 type Enabled = { i: number; a: Arrow };
 
+// 检查并行区域图是否引入模型中不存在的行为（regionsLie）。
 export function regionsLie(
   regions: Region[],
   { names, keys, sorted, drawnLabels, together }: Labels,

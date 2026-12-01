@@ -1,14 +1,15 @@
 ---
 name: principle-explain-the-number
-description: "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think."
+description: "在测量之前以及在信任、报告或对测量的数字采取行动之前应用：加速、回归、吞吐量、延迟或评估结果。找出限制它的因素，并排除它衡量的不是你认为的工作的其他因素。"
 disable-model-invocation: true
 ---
 
-# Explain the Number
+<a id="explain-the-number"></a>
+# 解释测量数字
 
-- **Write the decision before you run.** Name the result that would change it, and the noise floor. Stop when the run-to-run spread is larger than the effect.
-- **Ask "why not double?"** Name the resource or code path that bounds the result, from a profile or counters taken during a run. A guess from reading the code is not a limiter.
-- **List what else the number could be measuring** (errors, skipped or cached work, code that never ran, an untuned side, noise, a piece too small to matter) and rule out each one with evidence.
-- **Keep the run count, the spread, and the limiter with the number.**
+- **在运行之前写下决定。** 说出会改变它的结果以及本底噪声。当运行间差异大于效果时停止。
+- **问“为什么不加倍？”** 根据运行期间获取的配置文件或计数器，命名限制结果的资源或代码路径。阅读代码的猜测并不是限制因素。
+- **列出该数字还可以测量哪些内容**（错误、跳过或缓存的工作、从未运行的代码、未调整的一面、噪音、太小而无关紧要的部分）并用证据排除每一个。
+- **保留运行计数、分布和限制器以及数字。**
 
-For a performance number, run the [benchmark-checklist](../benchmark-checklist/SKILL.md) skill. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.
+要获取性能数字，请运行 [基准检查清单](../benchmark-checklist/SKILL.md) 技能。对于评估结果，询问是否每次运行都完成了任务，试验和模型之间的差距是否成立，以及场景是否重要。

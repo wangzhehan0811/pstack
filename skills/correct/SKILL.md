@@ -1,32 +1,37 @@
 ---
 name: correct
-description: "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for /correct."
+description: "找出特工在这个仓库中不断重复的错误，并让每一个错误都变得不可能。首先尝试架构，然后键入，然后是错误名称修复的 lint，然后是测试，最后编写文档。证明每次检查都因过去的真实错误而失败。每次操作员纠正您时，请重复此操作。用于/正确。"
 disable-model-invocation: true
 ---
 
-# Correct
+<a id="correct"></a>
+# 系统纠错
 
-The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
+操作员在此存储库中不断纠正代理的相同错误。更改存储库，以便下一个代理无法创建它们。
 
-Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
+假设每个贡献者都是一个代理，它只看到它打开的文件，复制最近的示例，并采用最短的编译路径。设计存储库，以便从一个文件看来正确的更改也适用于整个存储库。
 
-## Find the mistake classes
+<a id="find-the-mistake-classes"></a>
+## 查找错误类别
 
-First, read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
+首先，阅读最近的提交、恢复、审查评论、代理指令文件以及解释解决方法的评论。将错误分组。一旦发生两次，一个类就算数。
 
-## Fix each class at the highest level that works
+<a id="fix-each-class-at-the-highest-level-that-works"></a>
+## 将每个类别修复为有效的最高级别
 
-1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
-2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
-3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
-4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
+1. **通过架构消除它。** 为每个状态指定一个所有者，为每个任务指定一种受支持的方式。隐藏内部结构，以免错误的导入失败。用一种事实来源取代手动同步的列表。删除代理将复制的旧方法和死代码。
+2. **使用类型强制执行，以便无法写入错误状态。** 如果错误代码仍然可以编译，请添加 lint 或 CI 检查，其错误会指定要使用的文件、类型或函数。如果该模式已经很常见，则仅当更改增加更多时才会失败。
+3. **测试行为。**修复或删除当它检查的行为中断时仍然通过的任何测试，或者当仅内部发生变化时失败的测试。
+4. **最后编写文档或代理规则，仅用于判断调用。**当代理跳过它们时，不会出现任何失败。
 
-## Fix and prove
+<a id="fix-and-prove"></a>
+## 修复并证明
 
-Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
+然后现在修复最频繁的类，每个类提交一个。证明每次新检查都因过去的真实错误而失败。在本地和 CI 中运行相同的命令。异常会出现在违规线路上，并附有原因、到期日期和人员的批准。
 
-## Keep the rule table
+<a id="keep-the-rule-table"></a>
+## 保留规则表
 
-Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
+最后，在代理指令文件中保留一个表，将每个规则与强制执行的规则配对。当操作员纠正您时，修正错误并添加规则。如果规则已经存在并且没有任何强制执行，那就是重复，因此请在同一更改中将其修复在最高级别。一旦错误不可能发生，就放弃规则。
 
-**Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
+**回复：** 每个类别都有其证据、您选择的级别以及为什么更高级别不起作用。

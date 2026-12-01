@@ -1,3 +1,5 @@
+// 检查反例循环与图中可用转移是否一致。
+
 import {
   append,
   type Arrow,
@@ -12,6 +14,7 @@ import {
   type Walk,
 } from "../ir.ts";
 
+// 检查反例循环与图中转移是否一致（loopCheck）。
 export function loopCheck(
   { regions, loops }: Chart,
   { names, keys, drawnLabels, sorted }: Labels,

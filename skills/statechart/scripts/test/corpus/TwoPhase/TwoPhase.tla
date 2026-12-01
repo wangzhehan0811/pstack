@@ -1,6 +1,6 @@
 ---- MODULE TwoPhase ----
-\* Lamport's two-phase commit, with one seeded bug: the transaction manager
-\* commits as soon as any resource manager has prepared, not all of them.
+\* Lamport 的两阶段提交，有一个种子错误：事务管理器
+\* 一旦任何资源管理器（而不是全部）准备好，就会立即提交。
 CONSTANT RM
 
 VARIABLES rmState, tmState, tmPrepared, msgs
@@ -68,8 +68,9 @@ TPNext ==
 
 TPSpec == TPInit /\ [][TPNext]_vars
 
-\* No resource manager commits while another aborts.
+\* 没有资源管理器提交，而另一个资源管理器中止。
 TCConsistent ==
   \A r1, r2 \in RM : ~ /\ rmState[r1] = "aborted"
                        /\ rmState[r2] = "committed"
 ====
+\* TwoPhase 测试规格：供状态图或证明分析工具验证对应场景。

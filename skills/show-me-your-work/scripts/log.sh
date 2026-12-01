@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Append a well-formed row to a show-me-your-work decision log (TSV).
-# Usage: log.sh <logfile> <phase> <decision> <why> <evidence> <result>
+# 将格式良好的行附加到“展示您的工作”决策日志 (TSV)。
+# 用法： log.sh <logfile> <phase> <decision> <why> <evidence> <result>
 set -euo pipefail
 
 if [ "$#" -ne 6 ]; then
@@ -16,19 +16,19 @@ if [ -n "$logdir" ] && [ "$logdir" != "." ] && [ ! -d "$logdir" ]; then
 	mkdir -p "$logdir"
 fi
 
-# Use `>>` here, never `>`. A network mount can fail this test for a log
-# that exists. Then the cost is one stray header line, not the rows.
+# 此处使用 `>>`，切勿使用 `>`。网络安装可能会导致日志测试失败
+# 存在的。那么成本就是一个杂散的标题行，而不是行。
 if [ ! -s "$logfile" ]; then
 	printf 'ts\tphase\tdecision\twhy\tevidence\tresult\n' >> "$logfile"
 fi
 
 ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-# Strip tabs/newlines/CR so cells stay on one line, and prefix any cell
-# whose first char a spreadsheet would parse as a formula (=, +, -, @)
-# with a single quote. The skill expects this log to be read in
-# spreadsheets, so attacker-controlled evidence (PR titles, filenames,
-# generated text) must not become formula execution when a reviewer
-# opens the file.
+# 去掉制表符/换行符/CR，使单元格保留在一行上，并为任何单元格添加前缀
+# 电子表格会将其第一个字符解析为公式（=、+、-、@）
+# 用单引号。该技能期望读入此日志
+# 电子表格，因此攻击者控制的证据（PR 标题、文件名、
+# 当审阅者时，生成的文本）不得成为公式执行
+# 打开文件。
 clean() {
 	local v
 	v=$(printf '%s' "$1" | tr '\t\n\r' '   ')

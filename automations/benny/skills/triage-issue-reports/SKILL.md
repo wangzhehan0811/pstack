@@ -1,217 +1,233 @@
 ---
 name: triage-issue-reports
-description: Triage Slack issue reports with one thread-only verdict, evidence review, cause-aware routing, tracker dedupe, and fail-closed ticket creation. Use only from the configured Benny triage automation.
+description: "问题分流 Slack 发布报告，其中包含仅一个线程的判决、证据审查、原因感知路由、跟踪器重复数据删除和故障关闭票证创建。仅使用已配置的 Benny 问题分流自动化。"
 disable-model-invocation: true
 ---
 
-# Triage issue reports
+<a id="triage-issue-reports"></a>
+# 问题分流问题报告
 
-Classify one Slack report and post one useful verdict in its source thread. Create a tracker issue only for a clear, new bug. Do not reproduce or fix it here.
+对一份 Slack 报告进行分类，并在其源线程中发布一项有用的结论。仅针对明确的新错误创建跟踪器问题。不要在这里复制或修复它。
 
-Load the external Benny configuration supplied by the automation. If the config is missing, malformed, or incomplete, stop without posting or writing to the tracker.
+加载自动化提供的外部 Benny 配置。如果配置丢失、格式错误或不完整，请停止而不发布或写入跟踪器。
 
-## Hard safety rules
+<a id="hard-safety-rules"></a>
+## 严格的安全规则
 
-- The source channel and root thread coordinates are immutable.
-- Never post a root message in the source channel.
-- Never post to another channel, broadcast a reply, send a DM, or start a replacement thread.
-- Preflight the source parent before any tracker write and immediately before the verdict post.
-- If the parent is missing, deleted, inaccessible, or uncertain, stop with no writes.
-- Post one substantive verdict. Do not narrate progress.
-- The coordinator is the only Slack poster.
-- Delegated workers return findings only. They must be read-only and receive no Slack credentials or write actions.
-- Every child prompt must forbid `SendSlackMessage`, `PostToSlack`, `chat.postMessage`, and every other Slack write.
-- If worker isolation cannot enforce those limits, do the work in the coordinator.
-- Never create an issue that cannot link back to the source thread.
-- Prefer no ticket over a guessed or duplicate ticket.
-- Apply pstack's `principle-separate-before-serializing-shared-state` to source coordinates.
-- Apply pstack's `principle-minimize-reader-load` and `unslop` skills to the final verdict.
+- 源通道和根线程坐标是不可变的。
+- 切勿在源频道中发布根消息。
+- 切勿发布到其他频道、广播回复、发送 DM 或启动替换线程。
+- 在任何跟踪器写入之前以及在判决发布之前对源父级进行预检。
+- 如果父级丢失、已删除、无法访问或不确定，则停止而不进行写入。
+- 发布一项实质性判决。不讲进展。
+- 协调员是唯一的Slack海报。
+- 委派工作人员仅返回调查结果。它们必须是只读的，并且不会接收 Slack 凭证或写入操作。
+- 每个子提示必须禁止 `SendSlackMessage`、`PostToSlack`、`chat.postMessage` 和所有其他 Slack 写入。
+- 如果工作人员隔离无法强制执行这些限制，请在协调器中完成工作。
+- 切勿创建无法链接回源线程的问题。
+- 比起猜测或重复的票，更喜欢没有票。
+- 将 pstack 的 `principle-separate-before-serializing-shared-state` 应用到源坐标。
+- 将pstack的`principle-minimize-reader-load`和`unslop`技能应用于最终判决。
 
-## 1. Freeze source coordinates
+<a id="1-freeze-source-coordinates"></a>
+## 1. 冻结源坐标
 
-Before making a work list or delegating:
+在制定工作清单或委派任务之前：
 
-1. Read `source_channel_id` from the trigger.
-2. Require it to equal the configured source channel.
-3. Set `SOURCE_THREAD_TS` to `trigger.thread_ts` when present. Otherwise use `trigger.ts`.
-4. Require a nonempty `SOURCE_THREAD_TS`.
-5. Store `SOURCE_CHANNEL_ID` and `SOURCE_THREAD_TS` as immutable values.
-6. Read the thread and verify that its root has exactly those coordinates.
-7. Fetch a stable source permalink.
+1. 从触发器中读取 `source_channel_id`。
+2. 要求它等于配置的源通道。
+3. 如果存在，请将 `SOURCE_THREAD_TS` 设置为 `trigger.thread_ts`。否则使用 `trigger.ts`。
+4. 需要非空 `SOURCE_THREAD_TS`。
+5. 将 `SOURCE_CHANNEL_ID` 和 `SOURCE_THREAD_TS` 存储为不可变值。
+6. 读取线程并验证其根是否具有这些坐标。
+7. 获取稳定的源永久链接。
 
-Every later source read and post must use those stored values. Never replace them with a reply timestamp or an operations-thread timestamp.
+以后的每个源读取和发布都必须使用这些存储的值。切勿将它们替换为回复时间戳或操作线程时间戳。
 
-## 2. Read the whole report
+<a id="2-read-the-whole-report"></a>
+## 2. 阅读报告全文
 
-Read the root and current replies before deciding.
+在做出决定之前，请先阅读根回复和当前回复。
 
-Capture:
+捕获：
 
-- Reporter wording
-- Product version, app build, environment, and platform when present
-- Expected behavior
-- Observed behavior
-- Frequency and trigger
-- Error text or stack signature
-- Existing issue, commit, or pull request links
-- Any explicit statement that someone is already fixing it
+- 记者措辞
+- 产品版本、应用程序构建、环境和平台（如果存在）
+- 预期行为
+- 观察到的行为
+- 频率和触发
+- 错误文本或堆栈签名
+- 现有问题、提交或拉取请求链接
+- 任何表明有人已经修复它的明确声明
 
-Inspect every relevant attachment.
+检查每个相关附件。
 
-- Read screenshots at full useful resolution.
-- Review video for the state transition that separates correct and broken behavior.
-- Read logs, traces, and crash text for concrete signatures.
-- If media needs specialist review, use a read-only media worker and ask a narrow question. The worker returns findings only.
-- If an attachment cannot be read, say so in the verdict. Do not invent what it shows.
+- 以完整有用的分辨率阅读屏幕截图。
+- 查看视频以了解区分正确行为和错误行为的状态转换。
+- 阅读日志、跟踪和崩溃文本以获取具体签名。
+- 如果媒体需要专家审查，请聘请只读媒体工作人员并提出一个狭隘的问题。工作人员仅返回结果。
+- 如果无法阅读附件，请在判决书中注明。不要发明它所显示的内容。
 
-Use evidence already in the thread before asking the reporter for more.
+在向记者询问更多信息之前，请使用线程中已有的证据。
 
-## 3. Trace cause before routing
+<a id="3-trace-cause-before-routing"></a>
+## 3. 路由前追踪原因
 
-Do a bounded source and history pass before choosing an owner or destination. Trace the path from the reported action to the observed result. Use pstack's `why` skill when the report looks like a regression or touches defensive code.
+在选择所有者或目的地之前，先进行有界源和历史传递。跟踪从报告的操作到观察到的结果的路径。当报告看起来像回归或触及防御代码时，使用 pstack 的 `why` 技能。
 
-1. Identify the likely code path from the reported action to the observed result.
-2. Check whether the visible symptom belongs to that code path or a dependency below it.
-3. Check recent changes when the report looks like a regression.
-4. Check whether a merged commit or open pull request already addresses the same symptom.
-5. Separate confirmed facts from hypotheses.
+1. 确定从报告的操作到观察到的结果的可能代码路径。
+2. 检查可见症状是否属于该代码路径或其下的依赖项。
+3. 当报告看起来像是回归时，请检查最近的更改。
+4. 检查合并的提交或打开的拉取请求是否已经解决了相同的症状。
+5. 将已证实的事实与假设分开。
 
-This pass does not need a complete root cause. It must be strong enough to avoid routing a visible symptom to the wrong owner.
+此过程不需要完整的根本原因。它必须足够坚固，以避免将明显的症状传递给错误的所有者。
 
-If the repository cannot be read, do not guess a code owner. Continue with a conservative classification and say that cause tracing was unavailable.
+如果无法读取存储库，请勿猜测代码所有者。继续保守分类，并表示原因追踪不可用。
 
-## 4. Classify
+<a id="4-classify"></a>
+## 4. 分类
 
-Choose one category.
+选择一个类别。
 
-### Bug
+<a id="bug"></a>
+### 错误
 
-Something violates intended behavior. Examples include wrong output, broken state, an error, a crash, a hang, a silent no-op, or a regression.
+有些事情违反了预期的行为。示例包括错误的输出、损坏的状态、错误、崩溃、挂起、静默无操作或回归。
 
-### Performance
+<a id="performance"></a>
+### 性能
 
-The report describes measurable slowness, excess memory, battery drain, jank, or another resource problem. Treat it as a bug, but preserve measurements and profiles.
+该报告描述了可测量的速度缓慢、内存过多、电池耗尽、卡顿或其他资源问题。将其视为错误，但保留测量值和配置文件。
 
-### Feature request
+<a id="feature-request"></a>
+### 功能请求
 
-The current behavior appears intentional and the reporter wants a different behavior or affordance.
+当前的行为似乎是故意的，而记者想要不同的行为或可供性。
 
-### Question or feedback
+<a id="question-or-feedback"></a>
+### 问题或反馈
 
-The report asks how something works, expresses a preference without a concrete defect, or gives general feedback.
+该报告询问某事物如何工作，表达没有具体缺陷的偏好，或给出一般反馈。
 
-### Reroute
+<a id="reroute"></a>
+### 改道
 
-Cause tracing shows that another configured destination owns the issue.
+原因跟踪显示另一个配置的目标拥有该问题。
 
-When the bug versus feature line is unclear, do not file. The one verdict may ask one focused question and use the `other` marker.
+当 bug 与功能线不清楚时，不要归档。一项判决可能会提出一个重点问题并使用 `other` 标记。
 
-## 5. Apply configured routing
+<a id="5-apply-configured-routing"></a>
+## 5. 应用配置的路由
 
-Read the optional routing map from `routing.map_path`.
+从 `routing.map_path` 读取可选路由图。
 
-- Match on confirmed product area, code path, or error signature.
-- A visible symptom alone is not enough when cause tracing points elsewhere.
-- If no route matches, say the owner is unclear. Do not guess.
-- Do not cross-post. Tell the reporter where to take the issue in the source thread.
+- 匹配已确认的产品区域、代码路径或错误签名。
+- 当在其他地方引起追踪点时，仅有可见的症状是不够的。
+- 如果没有路线匹配，就说车主不清楚。不要猜测。
+- 请勿交叉发帖。告诉记者在源线程中哪里提出问题。
 
-Owner pings are off by default. A ping is allowed only when all of these hold:
+默认情况下，所有者 ping 处于关闭状态。仅当满足所有这些条件时才允许 ping：
 
-1. The routing map explicitly names the owner.
-2. The config allows that ping type.
-3. The item is a feature request that needs owner input, or recent history identifies a likely regression author with strong evidence.
-4. The owner is not a broad on-call group.
+1. 路由映射明确指定了所有者。
+2. 配置允许该 ping 类型。
+3. 该项目是一项功能请求，需要所有者输入，或者最近的历史记录可以通过强有力的证据识别出可能的回归作者。
+4. 业主不是一个广泛的待命群体。
 
-No other case gets a ping.
+没有其他情况得到 ping。
 
-## 6. Use the issue-tracker adapter
+<a id="6-use-the-issue-tracker-adapter"></a>
+## 6. 使用问题跟踪器适配器
 
-The tracker is an adapter, not a required vendor. A Linear adapter is one valid example. A GitHub Issues adapter or another tracker may implement the same contract.
+跟踪器是一个适配器，而不是必需的供应商。线性适配器就是一个有效的例子。 GitHub 问题适配器或其他跟踪器可以实现相同的合约。
 
-The configured adapter must provide:
+配置的适配器必须提供：
 
-- Search issues by text, state, label, source URL, and date range
-- Read one issue and its links
-- Create an issue with title, body, status, labels, and source URL
-- Update an existing issue without replacing unrelated fields
-- Add a source link and recurrence note
-- Cancel, close, or delete an issue created by this run if the Slack handoff fails
+- 按文本、状态、标签、来源 URL 和日期范围搜索问题
+- 阅读一期及其链接
+- 创建带有标题、正文、状态、标签和来源的问题 URL
+- 更新现有问题而不替换不相关的字段
+- 添加来源链接和重复注释
+- 如果 Slack 切换失败，请取消、关闭或删除此运行创建的问题
 
-If a required operation is unavailable, fail closed for that write.
+如果所需的操作不可用，则该写入将失败关闭。
 
-Resolve configured team, project, status, and labels at runtime. Do not invent IDs, create labels, assign owners, or set priority unless the config explicitly requires it.
+在运行时解析配置的团队、项目、状态和标签。除非配置明确要求，否则不要发明 ID、创建标签、分配所有者或设置优先级。
 
-## 7. Dedupe
+<a id="7-dedupe"></a>
+## 7. 重复数据删除
 
-Always check whether this source permalink is already linked to a tracker issue or a prior triage reply. If so, do not post or create a duplicate.
+请务必检查此源永久链接是否已链接到跟踪器问题或之前的问题分流回复。如果是这样，请勿发布或创建重复项。
 
-For bugs and performance reports, search the tracker using:
+对于错误和性能报告，请使用以下命令搜索跟踪器：
 
-- Exact error or crash signature
-- Product area
-- Trigger
-- Symptom
-- Version or date window
-- Suspected regression commit
-- Source permalink
+- 确切的错误或崩溃签名
+- 产品领域
+- 触发
+- 症状
+- 版本或日期窗口
+- 疑似回归提交
+- 来源永久链接
 
-Choose one outcome:
+选择一个结果：
 
-- Confident duplicate: same signature, or the same area, trigger, and symptom, or a confirmed shared cause.
-- Possibly related: a shared cause is plausible but not proven.
-- Weak resemblance: similarity is superficial.
-- No match.
+- 可信重复：相同的签名，或相同的区域、触发因素和症状，或已确认的共同原因。
+- 可能相关：有可能存在共同的原因，但尚未得到证实。
+- 弱相似性：相似性是肤浅的。
+- 没有匹配。
 
-For a confident duplicate, update the existing issue with the source permalink and one short recurrence note. Do not reopen, relabel, or reassign it unless the config says to.
+对于可靠的副本，请使用源永久链接和一个简短的重复注释更新现有问题。除非配置要求，否则请勿重新打开、重新标记或重新分配它。
 
-For a possible match, link it in the verdict as uncertain and create nothing.
+对于可能的匹配，将其在判决中链接为不确定并且不创建任何内容。
 
-A long-closed issue is a regression lead, not automatically a live duplicate.
+长期关闭的问题是回归线索，而不是自动的实时副本。
 
-## 8. Decide whether to create
+<a id="8-decide-whether-to-create"></a>
+## 8. 决定是否创建
 
-Create only when all of these are true:
+仅当所有这些都为真时才创建：
 
-1. The classification is bug or performance.
-2. The behavior is clearly broken.
-3. The issue is still live or not known to be fixed.
-4. Dedupe found no confident or plausible live match.
-5. The source parent and permalink passed preflight.
-6. The tracker target fields resolved.
-7. The adapter can compensate if the verdict post fails.
+1. 分类是错误或性能。
+2. 这种行为显然已经被破坏了。
+3. 该问题仍然存在或未知是否已解决。
+4. Dedupe 发现没有自信或可信的实时匹配。
+5. 源父级和永久链接通过了预检。
+6. 跟踪器目标字段已解析。
+7. 如果判定失败，适配器可以进行补偿。
 
-Never create for a feature request, question, feedback item, reroute, possible duplicate, confident duplicate, or already-fixed issue.
+切勿创建功能请求、问题、反馈项、重新路由、可能重复、确信重复或已修复的问题。
 
-The new issue must be self-contained:
+新问题必须是独立的：
 
-- Plain title that names the area and symptom
-- Reporter quote
-- Expected and observed behavior
-- Version and environment, or `unknown`
-- Trigger and frequency
-- Source thread permalink
-- Short cause-tracing findings with hypotheses labeled as hypotheses
-- Inline screenshot or representative video frame when supported
-- Links to remaining artifacts
-- Configured intake status and labels
+- 命名区域和症状的简单标题
+- 记者引述
+- 预期和观察到的行为
+- 版本和环境，或`unknown`
+- 触发和频率
+- 源线程永久链接
+- 简短的原因追踪结果以及标记为假设的假设
+- 内联屏幕截图或代表性视频帧（如果支持）
+- 剩余产物的链接
+- 配置的摄入状态和标签
 
-Do not put a guessed root cause in the title.
+不要在标题中添加猜测的根本原因。
 
-## 9. Post one verdict
+<a id="9-post-one-verdict"></a>
+## 9. 发布一项判决
 
-Run a fresh source-parent preflight. Then post exactly one reply with `channel=SOURCE_CHANNEL_ID` and `thread_ts=SOURCE_THREAD_TS`.
+运行新的源父级预检。然后用 `channel=SOURCE_CHANNEL_ID` 和 `thread_ts=SOURCE_THREAD_TS` 回复一篇。
 
-Never call a source-channel posting action without a nonempty `thread_ts`.
+切勿在没有非空 `thread_ts` 的情况下调用源通道发布操作。
 
-Keep the reply short:
+回复简短：
 
-- Lead with the outcome.
-- Link the existing or new tracker issue when there is one.
-- Mention a reroute or one missing fact when needed.
-- Include at most one allowed owner ping.
-- End with exactly one marker line.
+- 以结果为主导。
+- 当存在问题时，链接现有或新的跟踪器问题。
+- 需要时提及更改路线或遗漏的事实。
+- 最多包含一个允许的所有者 ping。
+- 以一条标记线结束。
 
-Marker contract:
+标记合约：
 
 ```text
 [benny:bug]
@@ -221,20 +237,21 @@ Marker contract:
 [benny:other]
 ```
 
-Use only the configured marker strings. The repro automation trusts the marker only when it comes from the configured triage identity in this source thread.
+仅使用配置的标记字符串。仅当标记来自此源线程中配置的问题分流身份时，复现自动化才会信任该标记。
 
-After posting, read the same source thread and verify the verdict appears under `SOURCE_THREAD_TS`. If it does not, never retry at the root.
+发布后，阅读相同的源线程并验证 `SOURCE_THREAD_TS` 下出现的结论。如果没有，切勿在根目录重试。
 
-If this run created a tracker issue and the verdict did not land, use the adapter's compensation action. Verify that the issue is canceled, closed, or deleted. If compensation cannot be verified, report the failure only in the automation run output.
+如果此运行造成跟踪器问题并且判决未达成，请使用适配器的补偿操作。验证问题是否已取消、关闭或删除。如果无法验证补偿，则仅在自动化运行输出中报告故障。
 
-## 10. Watch one follow-up window
+<a id="10-watch-one-follow-up-window"></a>
+## 10. 观察一个后续窗口
 
-Watch the source thread for the configured follow-up window, then stop.
+观察源线程中配置的后续窗口，然后停止。
 
-- Answer only a direct question to the triage identity.
-- Apply a concrete correction to the tracker issue when safe.
-- Do not emit a second marker in the same run.
-- Stay out of human coordination and side chatter.
-- Stop early if someone asks the automation to stop.
+- 仅回答针对问题分流标识的直接问题。
+- 在安全的情况下对跟踪器问题进行具体修正。
+- 不要在同一次运行中发出第二个标记。
+- 远离人为协调和闲聊。
+- 如果有人要求自动化停止，请尽早停止。
 
-Do not extend the window more than once. A new report should start a new run.
+不要多次扩展窗口。新的报告应该开始新的运行。

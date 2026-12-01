@@ -1,3 +1,5 @@
+// 验证 policy 模块的公开行为、边界条件与回归场景。
+
 import { describe, expect, it } from "bun:test";
 import { WatcherQueryError } from "./github.ts";
 import {

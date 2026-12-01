@@ -1,39 +1,41 @@
 ---
 name: setup-benny
-description: Configure Benny and prepare its triage and repro automations. Use when installing Benny or changing its Slack, tracker, repository, routing, control, model, or budget settings.
+description: "配置 Benny 并准备其问题分流和复现自动化。安装 Benny 或更改其 Slack、跟踪器、存储库、路由、控制、模型或预算设置时使用。"
 disable-model-invocation: true
 ---
 
-# Set up Benny
+<a id="set-up-benny"></a>
+# 设置 Benny
 
-Benny ships as a dormant automation pack inside pstack. The plugin manifest exposes only pstack's normal skill root; this file and the two operational files are not slash skills.
+Benny 作为 pstack 内的休眠自动化包交付。插件清单仅公开 pstack 的普通技能根；这个文件和两个操作文件都不是斜线技能。
 
-The human enters setup by pointing Cursor at the pack's `FOR_AGENTS.md`. The bootstrap flow copies the whole pack into the target repository, then reads this file directly at `.cursor/automations/benny/skills/setup-benny/SKILL.md`.
+人类通过将 Cursor 指向包的 `FOR_AGENTS.md` 来进入设置。引导流程将整个包复制到目标存储库中，然后直接在 `.cursor/automations/benny/skills/setup-benny/SKILL.md` 处读取该文件。
 
-Benny needs external configuration and two live Cursor automations.
+Benny 需要外部配置和两个实时 Cursor 自动化。
 
-Do not create or update an automation until the user explicitly asks. Never put a secret value in plugin files, prompts, or committed configuration.
+在用户明确要求之前，不要创建或更新自动化。切勿在插件文件、提示或提交的配置中放置秘密值。
 
-## 1. Copy the pack and enable shared pstack skills
+<a id="1-copy-the-pack-and-enable-shared-pstack-skills"></a>
+## 1.复制包并启用共享pstack技能
 
-Do this before asking for Benny configuration and before invoking the built-in `/automate` skill.
+在请求 Benny 配置和调用内置 `/automate` 技能之前执行此操作。
 
-Ask which repository will run the automations. The source pack is the directory containing `FOR_AGENTS.md`. The destination is `<target-repository>/.cursor/automations/benny/`.
+询问哪个存储库将运行自动化。源码包是包含`FOR_AGENTS.md`的目录。目的地是 `<target-repository>/.cursor/automations/benny/`。
 
-Merge the entire source pack into the destination:
+将整个源包合并到目标中：
 
-1. Create the destination when it is absent.
-2. Copy every source file to the same relative path.
-3. Preserve destination-only files. Never delete unrelated files during install or refresh.
-4. Keep user-owned configuration, feature maps, and routing maps outside the destination. Never overwrite them.
-5. When an existing source-managed file differs, inspect the diff and merge without discarding local edits. If ownership is ambiguous, stop and ask before replacing it.
-6. Verify that the destination contains `FOR_AGENTS.md`, this setup file, both operational files, their references, and the templates.
+1. 当目的地不存在时创建该目的地。
+2. 将每个源文件复制到相同的相对路径。
+3. 保留仅目标文件。切勿在安装或刷新过程中删除不相关的文件。
+4. 将用户拥有的配置、功能映射和路由映射保留在目标之外。切勿覆盖它们。
+5. 当现有的源管理文件不同时，检查差异并合并，而不丢弃本地编辑。如果所有权不明确，请在更换之前停下来询问。
+6. 验证目标是否包含 `FOR_AGENTS.md`、此安装文件、两个操作文件、它们的引用和模板。
 
-If this file is already being read from the target destination, treat the copy as complete and run the same verification before continuing.
+如果已从目标目的地读取此文件，请将副本视为完整并在继续之前运行相同的验证。
 
-Add pstack to the target repository's `.cursor/settings.json`. If the file or `.cursor` directory does not exist, create it.
+将 pstack 添加到目标存储库的 `.cursor/settings.json`。如果该文件或 `.cursor` 目录不存在，请创建它。
 
-Merge this entry into the existing JSON or JSONC:
+将此条目合并到现有的 JSON 或 JSONC 中：
 
 ```json
 {
@@ -43,9 +45,9 @@ Merge this entry into the existing JSON or JSONC:
 }
 ```
 
-Preserve every unrelated top-level setting and every other plugin entry. If `plugins.pstack` already exists, change only its `enabled` value. Preserve comments and valid JSONC syntax when the file uses JSONC. Validate the file after editing it.
+保留每个不相关的顶级设置和每个其他插件条目。如果 `plugins.pstack` 已存在，则仅更改其 `enabled` 值。当文件使用 JSONC 时，保留注释和有效的 JSONC 语法。编辑文件后验证该文件。
 
-Reload the target project or start a fresh agent rooted there. Verify that these shared pstack skills resolve from project scope:
+重新加载目标项目或启动一个扎根在那里的新代理。验证这些共享 pstack 技能是否从项目范围中解析：
 
 - `why`
 - `tdd`
@@ -57,209 +59,219 @@ Reload the target project or start a fresh agent rooted there. Verify that these
 - `principle-fix-root-causes`
 - `principle-prove-it-works`
 
-Do not count a skill loaded from the current session or a user-scoped plugin. The check must show that a fresh agent in the target repository receives pstack through project settings.
+不计算从当前会话或用户范围的插件加载的技能。检查必须显示目标存储库中的新代理通过项目设置接收 pstack。
 
-If project-scoped plugin installation is unavailable or any shared dependency does not resolve, stop and explain the failure.
+如果项目范围的插件安装不可用或任何共享依赖项未解决，请停止并解释失败。
 
-The Benny files are read directly from `.cursor/automations/benny/`. Do not add that directory to a plugin manifest or expect its `SKILL.md` files to appear in the slash-skill list.
+Benny 文件直接从 `.cursor/automations/benny/` 读取。不要将该目录添加到插件清单中，也不要期望其 `SKILL.md` 文件出现在斜线技能列表中。
 
-Tell the user that `.cursor/settings.json`, `.cursor/automations/benny/`, and any referenced secret-free configuration must be committed before either automation is enabled. Do not commit them unless the user asks.
+告诉用户在启用任一自动化之前必须提交 `.cursor/settings.json`、`.cursor/automations/benny/` 和任何引用的免密配置。除非用户要求，否则不要提交它们。
 
-Once this check passes, live automation prompts may read the committed operational files by their stable repository-relative paths. They must not embed a plugin cache path or copy the file contents.
+一旦通过此检查，实时自动化提示可能会通过其稳定的存储库相对路径读取已提交的操作文件。他们不得嵌入插件缓存路径或复制文件内容。
 
-## 2. Adapt the configuration
+<a id="2-adapt-the-configuration"></a>
+## 2. 调整配置
 
-Open these copied examples:
+打开这些复制的示例：
 
 - `../../templates/configuration.example.yaml`
 - `../reproduce-and-fix-issues/references/feature-map.example.md`
 
-Create user-owned copies outside `.cursor/automations/benny/`. These are configuration files, not pack files. Example locations:
+在 `.cursor/automations/benny/` 外部创建用户拥有的副本。这些是配置文件，而不是包文件。位置示例：
 
-- Project config, such as `.cursor/benny/configuration.yaml`
-- Project feature map, such as `.cursor/benny/feature-map.md`
-- Project routing map, such as `.cursor/benny/routing.md`
-- User config, such as `~/.config/benny/configuration.yaml`
-- User feature map, such as `~/.config/benny/feature-map.md`
+- 项目配置，例如`.cursor/benny/configuration.yaml`
+- 项目特征图，如`.cursor/benny/feature-map.md`
+- 项目路由图，如`.cursor/benny/routing.md`
+- 用户配置，例如`~/.config/benny/configuration.yaml`
+- 用户特征图，如`~/.config/benny/feature-map.md`
 
-Fill one feature-map section for every user-facing feature the automation may reproduce. Keep it at the user point of view. Do not freeze implementation details or current code paths in the map.
+为自动化可能重现的每个面向用户的功能填充一个功能图部分。保持从用户的角度来看。不要冻结映射中的实现细节或当前代码路径。
 
-Do not edit the copied examples. Pack refreshes may update source-managed files after conflict review, but they must never touch the user-owned copies.
+请勿编辑复制的示例。包刷新可能会在冲突审查后更新源管理的文件，但绝不能触及用户拥有的副本。
 
-Prefer committed, secret-free files in the target repository when a fresh automation checkout must read them. Otherwise paraphrase the required values into the live prompt. Reference a repository file only after the built-in `/automate` skill confirms that the file is committed in the repository where the automation runs.
+当新的自动化签出必须读取目标存储库中已提交的、无秘密的文件时，首选这些文件。否则，将所需的值解释到实时提示中。仅当内置 `/automate` 技能确认文件已提交到运行自动化的存储库中后，才引用存储库文件。
 
-Use stable repository-relative paths for committed pack and configuration files. Never reference the plugin source directory or a plugin cache path from a live automation.
+对提交的包和配置文件使用稳定的存储库相对路径。切勿从实时自动化中引用插件源目录或插件缓存路径。
 
-## 3. Fill the required choices
+<a id="3-fill-the-required-choices"></a>
+## 3. 填写所需选项
 
-Ask for or confirm:
+询问或确认：
 
-- Source Slack channel ID
-- Optional operations or status channel ID
-- Repository URL and default branch
-- Triage identity or Slack user ID
-- Issue tracker type, team, project, labels, and intake status
-- Tracker adapter skill or MCP actions
-- Optional routing map path
-- Required control skill name
-- Required user-facing feature-map path
-- Status emoji strings
-- Pull request URL format
-- Polling and effort budgets
-- Model slug for triage, repro, code work, and media review
+- 来源 Slack 通道 ID
+- 可选操作或状态通道 ID
+- 存储库 URL 和默认分支
+- 问题分流身份或 Slack 用户 ID
+- 问题跟踪器类型、团队、项目、标签和接收状态
+- 跟踪器适配器技能或 MCP 操作
+- 可选路由映射路径
+- 所需控制技能名称
+- 所需的面向用户的特征图路径
+- 状态表情符号字符串
+- 拉取请求 URL 格式
+- 民意调查和推理级别预算
+- 问题分流、复现、代码工作和媒体评论的模型标识
 
-Use only model slugs shown as available in the user's Cursor model picker or supported model list. Do not guess a slug and do not carry over a private default.
+仅使用用户 Cursor 型号选择器或支持的型号列表中显示的可用型号标识。不要猜测标识，也不要保留私人默认信息。
 
-The source channel, triage identity, repository, tracker adapter, control skill, and feature map must be explicit. Fail setup if any required value stays ambiguous.
+源通道、问题分流身份、存储库、跟踪器适配器、控制技能和特征图必须是明确的。如果任何所需值不明确，则设置失败。
 
-Use pstack's `unslop` skill on the final automation names, descriptions, and prompt shims before saving them.
+在保存最终自动化名称、描述和提示垫片之前，使用 pstack 的 `unslop` 技能。
 
-## 4. Check integration capabilities
+<a id="4-check-integration-capabilities"></a>
+## 4. 检查集成能力
 
-The triage automation needs:
+问题分流自动化需要：
 
-- Read access to the configured source Slack channel and its threads
-- Thread-reply access in that channel
-- Attachment metadata and file download access when reports include media
-- Search, read, create, and update access through the configured issue-tracker adapter
+- 对配置的源 Slack 通道及其线程的读访问
+- 该频道中的线程回复访问
+- 报告包含媒体时的附件元数据和文件下载访问权限
+- 通过配置的问题跟踪器适配器搜索、读取、创建和更新访问权限
 
-The repro automation needs:
+复现自动化需要：
 
-- Read access to the source thread
-- Thread-reply access in the source channel
-- Optional post and edit access in the configured operations channel
-- Repository read and history access
-- A pull request action that can open a draft pull request
-- The configured control-adapter skill
+- 对源线程的读访问
+- 源通道中的线程回复访问
+- 在配置的操作频道中可选的发布和编辑访问权限
+- 存储库读取和历史访问
+- 可以打开草稿拉取请求的拉取请求操作
+- 配置的控制适配器技能
 
-Prefer configured Cursor Slack actions for reads and posts. The optional `BENNY_SLACK_BOT_TOKEN` may fill a narrow gap such as editing one operations status message or downloading an attachment. Store the value in a secret manager or environment, not in YAML.
+优先选择配置 Cursor Slack 读取和发布操作。可选的 `BENNY_SLACK_BOT_TOKEN` 可以填补收窄的空白，例如编辑一条操作状态消息或下载附件。将值存储在秘密管理器或环境中，而不是 YAML 中。
 
-Do not use undocumented integration endpoints.
+不要使用未记录的集成端点。
 
-## 5. Prepare the routing map
+<a id="5-prepare-the-routing-map"></a>
+## 5. 准备路由图
 
-If the user wants reroutes or owner pings:
+如果用户想要重新路由或所有者 ping：
 
-1. Copy `../triage-issue-reports/references/routing.example.md` outside `.cursor/automations/benny/`.
-2. Replace every placeholder with public or organization-local values.
-3. Keep owner pings off by default.
-4. Allow a ping only for a configured feature owner or a confirmed likely regression author.
+1. 将 `../triage-issue-reports/references/routing.example.md` 复制到 `.cursor/automations/benny/` 之外。
+2. 将每个占位符替换为公共或组织本地值。
+3. 默认情况下保持所有者 ping 关闭。
+4. 仅允许已配置的功能所有者或已确认的可能回归作者进行 ping。
 
-If no routing map is configured, triage may classify a report but must not guess a destination or owner.
+如果没有配置路由映射，问题分流可以对报告进行分类，但不能猜测目的地或所有者。
 
-## 6. Verify the control adapter
+<a id="6-verify-the-control-adapter"></a>
+## 6. 验证控制适配器
 
-Read `../reproduce-and-fix-issues/references/control-adapter.md` and the user's completed feature map.
+读取`../reproduce-and-fix-issues/references/control-adapter.md`和用户完成的特征图。
 
-Confirm that the named skill can:
+确认指定的技能可以：
 
-- Bring up the target app
-- Navigate every mapped feature through the real UI
-- Exercise mapped states through declared adapter actions
-- Inspect state without forcing the result
-- Capture screenshots
-- Start and stop a recording
-- Clean up its processes and temporary data
+- 调出目标应用程序
+- 通过真实的 UI 导航每个映射特征
+- 通过声明的适配器操作来执行映射状态
+- 检查状态而不强制结果
+- 捕获屏幕截图
+- 开始和停止录音
+- 清理其进程和临时数据
 
-If any capability is missing, leave the repro automation disabled. It must fail closed rather than claim a reproduction it did not perform.
+如果缺少任何功能，请禁用复现自动化。它必须失败关闭，而不是声称它未执行的复制。
 
-## 7. Prepare the live automations
+<a id="7-prepare-the-live-automations"></a>
+## 7. 准备实时自动化
 
-Ask whether this is first-time creation or configuration of existing automations.
+询问这是首次创建还是现有自动化的配置。
 
-Read `../../FOR_AGENTS.md` from the copied pack as the primary user-intent source for either path. Use it to understand the two triggers, tools, instructions, outcomes, and shared rules.
+从复制的包中读取 `../../FOR_AGENTS.md` 作为任一路径的主要用户意图源。用它来理解两个触发器、工具、说明、结果和共享规则。
 
-### First-time creation
+<a id="first-time-creation"></a>
+### 初次创作
 
-Create one automation at a time.
+一次创建一个自动化。
 
-For each automation:
+对于每个自动化：
 
-1. Read the matching copied prompt template as secondary internal source material.
-2. Turn `FOR_AGENTS.md`, the finished Benny configuration, and the template intent into a complete natural-language request.
-3. Tell the live prompt to read and follow its exact committed operational file under `.cursor/automations/benny/`.
-4. Use the stable repository-relative path, not a plugin source or cache path. Do not copy the operational file contents into the live prompt.
-5. Read and follow the built-in `automate` skill.
-6. Let `automate` discover Slack channels, the repository, and connected integrations.
-7. Let `automate` confirm that the copied pack and any referenced configuration files are committed in the same repository where the automation will run.
-8. Let `automate` show its draft table, obtain approval, ask readiness, and open the Automations editor.
-9. Finish the editor handoff for this automation before starting the next one.
+1. 阅读匹配的复制提示模板作为辅助内部源材料。
+2. 将 `FOR_AGENTS.md`、完成的 Benny 配置和模板意图转换为完整的自然语言请求。
+3. 告诉实时提示读取并遵循 `.cursor/automations/benny/` 下其确切提交的操作文件。
+4. 使用稳定的存储库相对路径，而不是插件源或缓存路径。不要将操作文件内容复制到实时提示中。
+5. 阅读并遵循内置的 `automate` 技能。
+6. 让 `automate` 发现 Slack 通道、存储库和连接的集成。
+7. 让 `automate` 确认复制的包和任何引用的配置文件已提交到将运行自动化的同一存储库中。
+8. 让 `automate` 显示其草稿表，获得批准，询问准备情况，然后打开自动化编辑器。
+9. 在开始下一个自动化之前，完成此自动化的编辑器交接。
 
-Give `automate` this complete triage intent, filled from configuration:
+给 `automate` 这个完整的问题分流意图，从配置中填充：
 
-- Name `benny-triage`.
-- Read and follow `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md` for every run.
-- Trigger on each new top-level report in the configured source Slack channel.
-- Read the triggering thread and reply only inside it.
-- Use the configured issue-tracker integration.
-- Classify, inspect evidence, trace cause, dedupe, and create only clear new bugs.
-- End one thread-only verdict with the configured `[benny:bug]`, `[benny:performance]`, or `[benny:other]` marker and optional tracker URL.
-- Never post a source-channel root message.
+- 名称 `benny-triage`。
+- 每次运行时请阅读并遵循 `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md`。
+- 在配置的源 Slack 通道中触发每个新的顶级报告。
+- 阅读触发线程并仅在其中回复。
+- 使用配置的问题跟踪器集成。
+- 分类、检查证据、追踪原因、删除重复数据并仅创建明确的新错误。
+- 使用配置的 `[benny:bug]`、`[benny:performance]` 或 `[benny:other]` 标记和可选跟踪器 URL 结束仅线程判决。
+- 切勿发布源通道根消息。
 
-After the triage editor handoff is complete, give `automate` this complete repro and fix intent:
+问题分流编辑器交接完成后，给 `automate` 完整的复现和修复意图：
 
-- Name `benny-reproduce`.
-- Read and follow `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md` for every run.
-- Trigger on the same new top-level reports in the configured source Slack channel.
-- Use the configured repository and default branch.
-- Read the source thread and reply only inside it.
-- Include pull request creation and the configured tracker, control-adapter, and feature-map requirements. Paraphrase mapped user paths and states unless `automate` confirms an eligible committed file in the same repository.
-- Wait for a trusted triage marker before acting.
-- Reproduce the exact symptom twice through the mapped real UI and capture evidence.
-- Verify an existing fix without authoring over it.
-- Attempt an optional bounded fix only after confirmed repro, then open a draft pull request when proof and checks pass.
-- Never post a source-channel root message.
+- 名称 `benny-reproduce`。
+- 每次运行时请阅读并遵循 `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`。
+- 在配置的源 Slack 通道中触发相同的新顶级报告。
+- 使用配置的存储库和默认分支。
+- 阅读源线程并仅在其中回复。
+- 包括拉取请求创建和配置的跟踪器、控制适配器和功能映射要求。解释映射的用户路径和状态，除非 `automate` 确认同一存储库中的合格提交文件。
+- 等待可信的问题分流标记后再采取行动。
+- 通过映射的真实UI 再现精确症状两次并捕获证据。
+- 验证现有修复，无需对其进行创作。
+- 仅在确认复现后尝试可选的有界修复，然后在证明和检查通过后打开草稿拉取请求。
+- 切勿发布源通道根消息。
 
-Do not duplicate `automate`'s Slack, repository, integration, completeness, authentication, draft-review, approval, readiness, or editor-handoff work.
+请勿重复 `automate` 的 Slack、存储库、集成、完整性、身份验证、草稿审查、批准、准备或编辑移交工作。
 
-### Existing automations
+<a id="existing-automations"></a>
+### 现有的自动化
 
-The built-in `automate` skill is creation-only. Do not use it to search for, inspect, or update existing automations.
+内置的 `automate` 技能仅限于创造。请勿使用它来搜索、检查或更新现有的自动化。
 
-Finish configuration, routing, control-adapter, and feature-map validation. Then give the user this concise editor checklist.
+完成配置、路由、控制适配器和功能图验证。然后向用户提供这个简洁的编辑器清单。
 
-For the existing triage automation, update:
+对于现有的问题分流自动化，更新：
 
-- Name and description
-- Direct instruction to read `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md`
-- New top-level Slack report trigger and source channel
-- Slack thread read and reply capabilities
-- Issue-tracker integration
-- Paraphrased triage instructions, thread-only rule, and Benny verdict markers
+- 名称和描述
+- 直接指令读取`.cursor/automations/benny/skills/triage-issue-reports/SKILL.md`
+- 新的顶级Slack报告触发器和源通道
+- Slack 线程读取和回复功能
+- 问题跟踪器集成
+- 释义问题分流指令、仅线程规则和 Benny 判决标记
 
-For the existing repro automation, update:
+对于现有的复现自动化，更新：
 
-- Name and description
-- Direct instruction to read `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`
-- Matching Slack trigger and source channel
-- Repository and default branch
-- Slack thread read and reply capabilities
-- Pull request action
-- Tracker, control-adapter, and feature-map requirements
-- Paraphrased marker wait, evidence, verification, and bounded-fix instructions
+- 名称和描述
+- 直接指令读取`.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`
+- 匹配 Slack 触发和源通道
+- 存储库和默认分支
+- Slack 线程读取和回复功能
+- 拉取请求操作
+- 跟踪器、控制适配器和功能图要求
+- 释义标记等待、证据、验证和有界修复指令
 
-Ask the user to update each existing automation directly in its Automations editor. Do not create replacements or duplicates.
+要求用户直接在其自动化编辑器中更新每个现有自动化。请勿创建替代品或重复品。
 
-### Creation boundary
+<a id="creation-boundary"></a>
+### 创作边界
 
-Never call a direct automation backend service or backend automation tool. Never use a browser URL that carries draft fields. Never build or open a Cursor protocol deep link. For new automations, the only finish path is the built-in `automate` skill's reviewed Automations editor handoff.
+切勿直接调用自动化后端服务或后端自动化工具。切勿使用带有草稿字段的浏览器 URL。切勿构建或打开 Cursor 协议深层链接。对于新的自动化，唯一的完成路径是内置 `automate` 技能的经过审查的自动化编辑器移交。
 
-Do not enable either automation until the thread-safety test passes after the editor save.
+在编辑器保存后线程安全测试通过之前，请勿启用任一自动化。
 
-## 8. Test thread safety
+<a id="8-test-thread-safety"></a>
+## 8.测试线程安全
 
-Use a test channel or a harmless test report.
+使用测试通道或无害的测试报告。
 
-Before testing, confirm that the target repository's `.cursor/settings.json`, `.cursor/automations/benny/`, and every referenced secret-free configuration file are committed on the branch used by the automation checkout. Confirm that both live prompts point at their exact committed operational files. If any check fails, stop. Tell the user that the automation cannot be enabled yet.
+在测试之前，请确认目标存储库的 `.cursor/settings.json`、`.cursor/automations/benny/` 以及每个引用的免密配置文件都已提交到自动签出所使用的分支上。确认两个实时提示都指向其确切的已提交操作文件。如果任何检查失败，请停止。告诉用户尚无法启用自动化。
 
-Verify:
+验证：
 
-1. Triage stores the root `thread_ts` and posts exactly one verdict as a reply.
-2. The verdict contains one configured marker.
-3. Repro accepts the marker only from the configured triage identity.
-4. Repro keeps the same immutable source coordinates.
-5. No source-channel root message appears.
-6. A delegated worker cannot use any Slack write action.
-7. Missing coordinates, a deleted parent, or a failed preflight produces no post and no tracker issue.
+1. 问题分流存储根 `thread_ts` 并发布一个判决作为回复。
+2. 该判决包含一个已配置的标记。
+3. 复现仅接受来自配置的问题分流身份的标记。
+4. 复现保持相同的不可变源坐标。
+5. 不出现源通道根消息。
+6. 委派工作人员无法使用任何 Slack 写入操作。
+7. 缺少坐标、删除父级或失败的预检不会产生任何发布和跟踪器问题。
 
-Enable normal traffic only after all seven checks pass.
+仅在所有七项检查均通过后才启用正常流量。

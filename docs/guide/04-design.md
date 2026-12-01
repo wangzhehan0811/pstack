@@ -1,28 +1,31 @@
-# Design before you write code
+<a id="design-before-you-write-code"></a>
+# 在编写代码之前进行设计
 
-One attempt at a hard design locks in the first shape the model thought of. `/architect` settles types and boundaries before implementation. `/arena` runs several attempts at the same brief and merges the best parts. `/interrogate` has other models try to break the result. When the job is coverage rather than design synthesis, `/swarm` fans out slices or races and aggregates their results.
+硬设计的一次尝试锁定了模型想到的第一个形状。 `/architect` 在实施前确定类型和边界。 `/arena` 对同一个概要进行了多次尝试，并合并了最好的部分。 `/interrogate`有其他型号尝试打破结果。当工作是覆盖而不是设计综合时，`/swarm` 会扇出切片或竞赛并汇总其结果。
 
-The two most common design mistakes are taking the agent's first design and polishing a plan that no code has tested. This page fixes both. You plan through code. Prototypes answer the open questions, a README or tutorial sets the target, and the written plan comes last.
+两个最常见的设计错误是采用代理的第一个设计并完善没有代码测试过的计划。此页面修复了这两个问题。您通过代码进行计划。原型回答开放性问题，README 或教程设定目标，最后是书面计划。
 
-![Three robots draft competing bridge models at their own tables under /architect, /arena, and /interrogate panels, while a judge robot with a clipboard inspects skeptically.](./images/design.jpg)
+![三个机器人在 /architect、/arena 和 /interrogate 面板下各自的桌子上起草竞争的桥梁模型，而一个拿着剪贴板的法官机器人则怀疑地检查。](./images/design.jpg)
 
-## Settle the shape with `/architect`
-
-```text
-/architect design the import pipeline before writing any code. i care most about how callers use it.
-```
-
-[`/architect`](../../skills/architect/SKILL.md) traces every system the change touches first. Then it sketches two different shapes, each with types, signatures, and module boundaries, and picks the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. For a large or contested design, it runs `/arena` instead of sketching alone. If you want to see the design before any code, say so in the prompt.
-
-The design isn't sacred once code starts. If the same workaround keeps coming back, `/architect` redesigns instead of patching around it.
-
-## Fan out attempts with `/arena`
+<a id="settle-the-shape-with-architect"></a>
+## 用`/architect`确定形状
 
 ```text
-/arena take my prompt to the arena verbatim. i want to compare their proposals with yours.
+/architect 在编写任何代码之前设计导入管道。我最关心来电者如何使用它。
 ```
 
-[`/arena`](../../skills/arena/SKILL.md) is the general tool underneath. N subagents attempt the same design or code brief in parallel, each writing to its own worktree or directory. A read-only judge from a different model vendor scores every candidate against a rubric. When no model from another vendor can run, the coordinator skips the judge and picks the base itself. The coordinator reads each candidate end to end, picks a base, grafts in the best ideas from the losers, and verifies the result.
+[`/architect`](../../skills/architect/SKILL.md) 跟踪更改首先触及的每个系统。然后，它勾勒出两种不同的形状，每种形状都有类型、签名和模块边界，并选择其中每个状态都有一个所有者、每个任务都有一种方法来完成、并且调用者需要了解最少的形状。对于大型或有争议的设计，它运行 `/arena` 而不是单独绘制草图。如果您想在任何代码之前查看设计，请在提示中说明。
+
+一旦代码开始，设计就不再神圣。如果相同的解决方法不断出现，`/architect` 会重新设计而不是修补它。
+
+<a id="fan-out-attempts-with-arena"></a>
+## 并行分派尝试与 `/arena`
+
+```text
+/arena 将我的提示逐字带到竞技场。我想将他们的建议与你的建议进行比较。
+```
+
+[`/arena`](../../skills/arena/SKILL.md)是下面的通用工具。 N 个子代理并行尝试相同的设计或代码概要，每个子代理写入自己的工作树或目录。来自不同模型供应商的只读评委根据评分标准对每个候选项进行评分。当其他供应商的模型无法运行时，协调员会跳过判断并自行选择基地。协调员从头到尾地阅读每个候选项，选择一个基础，移植失败者的最佳想法，并验证结果。
 
 ```mermaid
 flowchart LR
@@ -38,90 +41,96 @@ flowchart LR
     H --> I[Verify]
 ```
 
-The panel comes from your [`/setup-pstack`](../../skills/setup-pstack/SKILL.md) configuration, and you can adjust it per task. Ask for more candidates when the decision matters, fewer when it doesn't:
+该面板来自您的 [`/setup-pstack`](../../skills/setup-pstack/SKILL.md) 配置，您可以根据任务进行调整。当决定很重要时，要求更多的候选项，当决定不重要时，要求更少的候选项：
 
 ```text
-/arena this, 5 candidates. the cache key format is expensive to change later.
+/arena 这个，5个候选。以后更改缓存密钥格式的成本很高。
 ```
 
-## Cover slices and races with `/swarm`
+<a id="cover-slices-and-races-with-swarm"></a>
+## 用 `/swarm` 覆盖切片和种族
 
 ```text
-/swarm check every package under packages/ against its check.sh. one worker per package. one report.
+/swarm 对照 check.sh 检查 packages/ 下的每个包。每个包裹一名工人。一份报告。
 ```
 
-[`/swarm`](../../skills/swarm/SKILL.md) fans N workers across independent slices, coverage matrices, gauntlet lanes, exploration partitions, or declared race arms. Each worker gets its own scope and check, then reports `PASS`, `ISSUES`, or `BLOCKED`. The parent waits for the workers and returns one compact report with any gaps or dropouts.
+[`/swarm`](../../skills/swarm/SKILL.md) 在独立切片、覆盖矩阵、挑战通道、探索分区或声明的种族分支中粉丝 N 个工作人员。每个工作人员都有自己的范围和检查，然后报告 `PASS`、`ISSUES` 或 `BLOCKED`。家长等待工作人员并返回一份包含任何空白或遗漏的紧凑报告。
 
-Reach for it when parallelism buys coverage or lets independent checks race. `/arena` gives every worker the same design or code brief, then picks a base and grafts the best parts. `/swarm` covers slices or runs a race with a selection rule declared up front. It does not use the base-selection and grafting ceremony.
+当并行性购买覆盖范围或让独立检查竞争时，就可以使用它。 `/arena` 为每个工人提供相同的设计或代码简介，然后选择一个基础并嫁接最好的部件。 `/swarm` 覆盖切片或进行比赛，并预先声明选择规则。它不采用选基和嫁接仪式。
 
-## Break it with `/interrogate`
+<a id="break-it-with-interrogate"></a>
+## 用`/interrogate`打破它
 
 ```text
-/interrogate the whole branch, but skeptically. no nitpicks unless it's an actual bug or regression.
+/interrogate 整个分支，但持怀疑态度。没有挑剔，除非它是一个实际的错误或回归。
 ```
 
-[`/interrogate`](../../skills/interrogate/SKILL.md) gives the change and its intent to adversaries on the configured models, and each tries to break it with a run against the real code. Adversaries find different failures. A finding survives only when rerunning its command shows a failure that breaks the intent. The report lists every verified finding with the adversaries that found it, then what each adversary dropped and why, and applies nothing.
+[`/interrogate`](../../skills/interrogate/SKILL.md) 在配置的模型上向对手提供更改及其意图，每个人都尝试通过运行真实代码来破坏它。对手会发现不同的失败。仅当重新运行命令显示出破坏意图的失败时，发现才会保留。该报告列出了每项经过验证的发现以及发现它的对手，然后列出了每个对手丢弃的内容及其原因，但没有任何应用。
 
-Read the Dropped list too. You can override the verdict.
+也请阅读已删除的列表。您可以推翻判决。
 
-## Prototype instead of debating
+<a id="prototype-instead-of-debating"></a>
+## 用原型代替争论
 
-Never take the first design. Ask for a few, and pick from evidence you can see:
+永远不要采用第一个设计。询问一些，然后从你能看到的证据中挑选：
 
 ```text
-/poteto-mode prototype a few options for the new dropdown menu. take screenshots or videos for me to compare.
+/poteto-mode 原型了新下拉菜单的几个选项。截图或者视频给我比较一下。
 ```
 
-The [Prototype playbook](../../skills/poteto-mode/playbooks/prototype.md) builds throwaway sketches in a scratch directory, puts the variants behind one switcher, drives each one, and captures screenshots or timings. It also works for behavior and algorithms, not just UI. Prototypes are planning with code. They let the agent answer its own open questions by running something instead of asking you, and they leave room for an option you wouldn't have thought of.
+[Prototype 操作手册](../../skills/poteto-mode/playbooks/prototype.md) 在临时目录中构建一次性草图，将变体放在一个切换器后面，驱动每个切换器，并捕获屏幕截图或计时。它也适用于行为和算法，而不仅仅是 UI。原型正在用代码进行规划。他们让代理通过运行一些东西来回答自己的开放性问题，而不是询问你，并且他们为你没有想到的选项留下了空间。
 
-The same idea scales up to a real design. Pair `/architect` with prototypes and keep a review gate:
+同样的想法可以扩展到实际的设计中。将 `/architect` 与原型配对并保留审查门：
 
 ```text
-/poteto-mode we need rate limiting for external webhooks. /architect it first, and answer open questions with prototypes. let me review before proceeding.
+/poteto-mode 我们需要对外部 webhook 进行速率限制。 /architect 首先，并用原型回答开放性问题。让我在继续之前回顾一下。
 ```
 
-Don't spend adversaries on an abstract plan. `/interrogate` drops every finding a run does not prove, so a plan with no code behind it gives them little to break. Let prototypes settle the questions, then review what got built.
+不要让对手制定一个抽象的计划。 `/interrogate` 会放弃运行无法证明的所有发现，因此背后没有代码的计划几乎不会破坏它们。让原型解决问题，然后回顾构建的内容。
 
-## Write the README first for shared code
+<a id="write-the-readme-first-for-shared-code"></a>
+## 共享代码先写README
 
-For a package or API that other code will use, start with the doc a user would read:
+对于其他代码将使用的包或 API，请从用户将阅读的文档开始：
 
 ```text
-/poteto-mode write a tutorial for how i would use the new config package first. then /teach me why it beats the current one.
+/poteto-mode 首先编写一个关于如何使用新配置包的教程。那么 /teach 我为什么它胜过当前的。
 ```
 
-Writing the tutorial first forces the caller's view. You describe the API to a hypothetical user and work back to the implementation. The doc also becomes a concrete target the agent checks its own work against. Name [`/technical-writing`](../../skills/technical-writing/SKILL.md) when the doc itself matters, so a tutorial stays a tutorial instead of drifting into reference and explanation at once.
+首先编写教程会强制调用者的观点。您向假设的用户描述 API，然后返回实施。该文档也成为代理检查其自身工作的具体目标。当文档本身很重要时，命名为 [`/technical-writing`](../../skills/technical-writing/SKILL.md)，因此教程仍然是教程，而不是立即陷入参考和解释。
 
-## Plan after the design settles
+<a id="plan-after-the-design-settles"></a>
+## 设计确定后进行规划
 
-pstack has no planning skill, on purpose. When you do want a written plan, ask for it once the design is settled:
+pstack 没有计划能力，是故意的。如果您确实需要书面计划，请在设计确定后索取：
 
 ```text
-/poteto-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.
+/poteto-mode 将此设计转化为计划。小可验证PRs，每个都有自己的验证步骤。
 ```
 
-The [Multi-phase plan playbook](../../skills/poteto-mode/playbooks/multi-phase-plan.md) settles any remaining open questions by prototype, then writes one section per PR, each ending in proof that the change works. A passing test suite alone doesn't count as that proof. The plan is the deliverable. The playbook doesn't implement it, and execution starts only when you say go.
+[多阶段计划操作手册](../../skills/poteto-mode/playbooks/multi-phase-plan.md) 通过原型解决所有剩余的开放问题，然后为每个 PR 编写一个部分，每个部分都以证明更改有效的证据结尾。仅通过测试套件并不能算作证明。计划就是可交付成果。操作手册没有实现它，只有当你说go时才开始执行。
 
-For a migration, state the bar in the prompt:
+对于迁移，请在提示中注明该栏：
 
 ```text
-/poteto-mode plan the migration of our ui library to the new styling system. small verifiable PRs, each with visual regression checks. the result must match the original exactly, bugs included.
+/poteto-mode 计划将我们的 ui 库迁移到新的样式系统。小型可验证 PRs，每个都带有视觉回归检查。结果必须与原始结果完全匹配，包括错误。
 ```
 
-"bugs included" keeps the migration from quietly fixing things on the way, which would make the old and new output impossible to compare. For a project that spans many days, you can commit the plan to the repo for a while so other agents see the work in progress. Delete it when the work lands.
+“包含错误”使迁移无法在途中悄悄修复问题，这将使新旧输出无法进行比较。对于跨越多天的项目，您可以将计划提交到存储库一段时间，以便其他代理看到正在进行的工作。当作品落地时将其删除。
 
-## How much design work does a task deserve?
+<a id="how-much-design-work-does-a-task-deserve"></a>
+## 一项任务需要多少设计工作？
 
-You might be wondering whether every change needs this. No. Most changes need none of it. A rough ladder:
+您可能想知道是否每个更改都需要这样做。不。大多数改变都不需要它。粗糙的梯子：
 
-- A small, finished change you're unsure about needs `/interrogate` alone.
-- A change that crosses function boundaries or moves ownership earns `/architect`, which brings `/arena` with it when the design is large or contested.
-- A standalone decision where independent attempts would help, like naming, formats, or an algorithm, is `/arena` directly.
-- A coverage matrix, set of parallel checks, or race with declared arms is `/swarm`.
-- An open question you could answer by running something, like a layout, a timing, or an approach, gets a prototype, not a debate.
-- A contested design that's expensive to reverse gets `/architect`, then `/interrogate` before shipping.
-- Work that spans several PRs gets a plan, written after the design settles.
+- 您不确定是否需要 `/interrogate` 完成一个小的、已完成的更改。
+- 跨越功能边界或移动所有权的变更可以获得 `/architect`，当设计规模较大或有争议时，这会带来 `/arena`。
+- 独立尝试会有所帮助的独立决策（如命名、格式或算法）直接是 `/arena`。
+- 覆盖矩阵、一组并行检查或已声明武器的竞赛是 `/swarm`。
+- 一个开放的问题，你可以通过运行一些东西来回答，比如布局、时间安排或方法，得到一个原型，而不是一场辩论。
+- 一个有争议的设计，如果反转的成本很高，那么在交付前会得到 `/architect`，然后是 `/interrogate`。
+- 跨越多个 PR 的工作会得到一个计划，在设计确定后编写。
 
-`/poteto-mode` already applies this ladder. Boundary-crossing work triggers `/architect` on its own, so you reach for these directly mainly when you want more or less scrutiny than the default.
+`/poteto-mode` 已应用此梯子。跨界工作会自行触发 `/architect`，因此，主要是当您想要比默认情况更多或更少的审查时，您可以直接接触这些内容。
 
-Next: [Build and clean the change](./05-build-and-clean.md).
+下一步：[构建并清理更改](./05-build-and-clean.md)。

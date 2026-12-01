@@ -1,42 +1,47 @@
 ---
 name: tdd
-description: "Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
+description: "仅当用户明确要求 TDD、失败测试或回归测试、OR（当 bug 具有明显廉价的本地测试目标时）才使用。当测试路径不明确、昂贵、集成繁重或未请求时跳过。"
 disable-model-invocation: true
 ---
 
-# TDD Bug Fix
+<a id="tdd-bug-fix"></a>
+# TDD 错误修复
 
-When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.
+当使用清晰、廉价的测试路径修复错误时，请在更改生产代码之前使损坏的行为可执行。目标是集中回归测试，在修复之前失败并在修复之后通过。
 
-Do not force a test when it would be impractical. If the available test would require broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn, skip adding a new test and use the closest useful verification instead.
+当测试不切实际时，不要强制进行测试。如果可用的测试需要广泛的运行环境设置、脆弱的模拟、缓慢的端到端基础设施、仅生产状态、模糊的再现步骤或大量不相关的夹具改动，请跳过添加新测试并使用最接近的有用验证。
 
-## Workflow
+<a id="workflow"></a>
+## 工作流程
 
-1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
-2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
-3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation.
-4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
-5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
-6. **Rerun the regression test.** Confirm the test now passes.
+1. **了解错误。** 识别预期行为、当前行为、受影响的路径和最小的可观察复制。
+2. **选择最窄的可执行检查。**优先选择已用于该代码路径的最接近的单元、组件、集成或回归测试。如果没有明显的实际测试路径，请勿仅仅为了满足工作流程而从头开始创建测试路径。
+3. **首先编写失败的测试。** 添加能够捕获错误的最小的重点测试。测试应该编码预期的行为，而不是镜像当前的实现。
+4. **修复之前运行新测试。**确认它因预期原因而失败。如果由于不相关的原因而通过或失败，请在编辑实现之前更正测试或再现。
+5. **修复错误。** 进行最小的生产更改，以满足预期行为，同时保留附近的合同。
+6. **重新运行回归测试。** 确认测试现已通过。
 
-## If a Failing Test Is Impractical
+<a id="if-a-failing-test-is-impractical"></a>
+## 如果失败的测试不切实际
 
-Use the closest executable regression check instead: a targeted script, manual reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
+请改用最接近的可执行回归检查：目标脚本、手动复制命令、浏览器自动化、快照比较、日志断言或重点集成检查。
 
-Prefer no new test over a bad test. A bad test is one that mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, or would be deleted immediately after proving the fix.
+宁可不要新的测试，也不愿接受糟糕的测试。糟糕的测试主要是测试模拟，对当前实现细节进行编码，取决于时间或不相关的全局状态，需要昂贵的基础设施来进行小修复，或者在证明修复后立即删除。
 
-## Guardrails
+<a id="guardrails"></a>
+## 执行边界
 
-- Do not change tests merely to match a wrong implementation.
-- Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
-- Keep the regression test focused on the bug. Avoid broad fixture churn or unrelated coverage expansion.
-- If the bug is flaky, make the test deterministic where possible and document the signal being locked down.
-- If the bug exposes a broader class of failures, first land the focused regression path, then consider additional sibling coverage.
+- 不要仅仅为了匹配错误的实现而更改测试。
+- 不要削弱现有的断言，除非预期行为确实发生了变化并且原因很明确。
+- 将回归测试的重点放在错误上。避免大范围的灯具流失或不相关的覆盖范围扩大。
+- 如果错误是不稳定的，请尽可能使测试具有确定性，并记录被锁定的信号。
+- 如果错误暴露了更广泛的故障类别，请首先确定重点回归路径，然后考虑其他同级覆盖范围。
 
-## Final Response
+<a id="final-response"></a>
+## 最终回应
 
-Report the evidence, not just the outcome:
+报告证据，而不仅仅是结果：
 
-- Name the failing-before test or executable check and the failure it produced.
-- Name the passing-after test run and any nearby validation performed.
-- If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.
+- 命名失败前测试或可执行检查及其产生的失败。
+- 命名经过的测试运行和任何附近执行的验证。
+- 如果无法证明失败前的证据，请说明原因并描述所使用的最接近的回归检查。

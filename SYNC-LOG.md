@@ -1,51 +1,52 @@
-# Sync log
+<a id="sync-log"></a>
+# 同步日志
 
-Each check against [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack), newest first. A check with no upstream change gets an entry too.
+每次检查 [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack)，最新的在前。没有上游更改的检查也会获得一个条目。
 
-| Date | Upstream | Result |
+|日期 |上游|结果 |
 |---|---|---|
-| 2026-11-30 | 0.15.50 @ `eb55343` | Synced. Upstream tightened the /statechart skill prose (SKILL.md and references/render.md, wording only). Clean merge; statechart still matches upstream apart from its Codex file; README unchanged; 59 skills found; codex-policy check clean. No new issues; #25 and #18 unchanged. |
-| 2026-11-30 | 0.15.49 @ `4d5593e` | No upstream change since yesterday. No new issues or PRs. #25 has had no reply for 10 days; #18 is still a draft. Watched upstream PRs unchanged. |
-| 2026-11-29 | 0.15.49 @ `4d5593e` | Synced. `/statechart` can now also check a Lean 4 proof and draw its lemmas and proof tree as Mermaid charts. Upstream added a Lean pipeline under `scripts/lean/` and a test corpus, and updated statechart's SKILL.md, render.md, poteto-help, the guide and the README. Clean merge with no Cursor-only wording. statechart still matches upstream except its Codex file, and it still calls no other skill, so the README is unchanged. The skills CLI finds 59 skills. statechart tests: 339 pass and 17 fail. The new failures are Lean versions of the same import-graph and `fast-check` failures this Mac already had, not caused by the merge. No new issues or PRs. #25 has had no reply for nine days since we asked for a smaller version. #18 is still a draft. |
-| 2026-11-28 | 0.15.48 | No change in pstack. Upstream repo head `b7b93c3`, the same as yesterday. No new issues or PRs. #27 is answered and closed with no follow-up. #25 has had no reply for eight days since we asked for a smaller version. #18 is still a draft. The upstream PRs we watch are all still open. |
-| 2026-11-27 | 0.15.48 | No change in pstack. Upstream repo head `b7b93c3`. New issue #27 (airclear) asks which skill made the animated README header. Answered it (no skill: Claude Code wrote the SVG by hand with CSS keyframes) and closed it. #25 has had no reply for seven days since we asked for a smaller version. #18 is still a draft. The upstream PRs we watch are all still open. |
-| 2026-11-25 | 0.15.48 | No change in pstack. Upstream repo head `41e4009`. No new issues or PRs. #25 has had no reply for five days since we asked for a smaller version. #18 is still a draft (no activity since 2026-11-11). The upstream PRs we watch are all still open. |
-| 2026-11-24 | 0.15.48 | No change in pstack. Upstream repo head `ca782ed`. No new issues or PRs. #25 has had no reply for four days since we asked for a smaller version. #18 is still a draft. The upstream PRs we watch are all still open. |
-| 2026-11-23 | 0.15.48 | Second check today. No change in pstack. Upstream repo head `96af3b7`, the same as the last sync. No new issues or PRs. #25 has no reply since we asked for a smaller version. #18 is still a draft. The upstream PRs we watch are all still open. |
-| 2026-11-23 | 0.15.48 @ `9e278fe` | Synced 0.15.47 and 0.15.48. New skill `reframe` teaches the expert words for what you're building, then rewrites your description with them. It's also added to poteto-help and the poteto-mode guide. Clean merge with no Cursor-only wording. Added `reframe` to the README's standalone list (it calls no other skill), and `codex-policy.py` gave it its Codex file (58 explicit-only skills now). The skills CLI finds 59 skills. No new issues or PRs. #25 has no reply since we asked for a smaller version. #18 is still a draft. |
-| 2026-11-23 | 0.15.46 | No change in pstack. Upstream repo head `7a58391`. New issue #26 (SamuelZ12): Codex ignores `disable-model-invocation: true`, so all 57 explicit-only skills land in Codex's startup prompt. It asks the mirror to add `agents/openai.yaml` with `allow_implicit_invocation: false` to those skills. Carried it: `mirror-assets/codex-policy.py` writes the file for all 57 marked skills, and it's now a sync step in MIRROR.md and a line in the README mirror section. Checked in Codex 0.165: a skill with the file leaves the startup prompt, and one without it stays. #25 has no reply since we asked for a smaller version. #18 is still a draft. |
-| 2026-11-20 | 0.15.46 | Second check today. No change in pstack. Upstream repo head `aaeb0ea`. No new issues or PRs. #25 has no reply or new commits since we asked for a smaller version. #18 is still a draft. Upstream cursor/plugins#1194 (the source of the #24 fix) is still open. |
-| 2026-11-20 | 0.15.46 @ `0b46ec3` | Synced 0.15.45 and 0.15.46. The Gemini panel seat now runs at `gemini-4-neon-xhigh` (arena, poteto-mode, setup-pstack, Claude Code harness doc). Upstream fixed statechart on Windows (cursor/plugins#1292), so the mirror dropped its own #17 patch and took upstream's files as-is. Removed the #17 line from the README fixes list. The rest of the README mirror section is unchanged. statechart tests: the same 10 failures as before, all from this Mac's setup. Upstream's new Windows line-end test passes. Merged #24 as a community fix (watch-pr fork and control-character fix, Cursor's open cursor/plugins#1194 applied unchanged, 56 tests pass) and added its README line. Asked #25 (Devin support) for a smaller version: `docs/harness/devin.md` plus one line in the poteto-mode Harness section. #18 is still a draft. |
-| 2026-11-19 | 0.15.44 @ `e58dd04` | Synced. Upstream moved the Gemini panel seat from Gemini 4 Carbon to Gemini 4 Neon in arena, poteto-mode, setup-pstack, the README and the Claude Code harness doc. Took the new model names and setup-pstack's new step that replaces old Gemini panel entries, written as "settings file" like the rest of the mirror. README mirror section unchanged. No new issues or PRs here. #18 is still a draft. New upstream PR cursor/plugins#1287 fixes the CRLF part of #17. The mirror already carries that fix. |
-| 2026-11-18 | 0.15.43 | Second check today. No change in pstack. Upstream repo head `35a9094`. No new issues or PRs. #18 is still a draft. #17 has no new replies. Upstream PRs cursor/plugins#1147, #1151, #848 and #1234 are still open. |
-| 2026-11-18 | 0.15.43 | No change in pstack. Upstream repo head `93b916d`. New PR #23 adds four new skills (bet-* and bookie), waiting on a decision. Its author opened and closed #21 and #22 themselves. #18 is still a draft. #17 has no new replies. |
-| 2026-11-17 | 0.15.43 @ `e1cc031` | Synced. Shorter skill texts, a new `worker.md` for agents that poteto-mode starts, and Opus-first routing capped at xhigh. Upstream deleted the Orchestrate playbook, `check-plan`, and the architect and reflect reference files, so the mirror dropped its edits to them. Kept the #14 and #17 fixes. Updated the README install table: `why` and `architect` no longer need `how`. |
-| 2026-11-16 | 0.15.42 | No change in pstack. Upstream repo head `b63c29f`. #18 is still a draft. #17 has no new replies. cursor/plugins#1147 is still open. |
-| 2026-11-15 | 0.15.42 @ `bf0c7cd` | Synced. New default models (Fable 5.2, Opus 5.5, Gemini 4 Carbon). `how` and `why` are now one file each. Statechart reports SANY errors better. Upstream now gives any unknown model prefix its own family, so the mirror's `gpt-*` line from #19 was dropped in favor of upstream's. Kept the #14 and #17 fixes. 10 statechart tests fail on this Mac, the same on pure upstream. |
-| 2026-11-14 | 0.15.36 | No change in pstack. Upstream repo head `3dbd22f`. Closed PR #20, and its author reopened it upstream as cursor/plugins#1234. #18 is still a draft. #17 has no new replies. cursor/plugins#1147 is still open. |
-| 2026-11-13 | 0.15.36 | No change in pstack. Upstream repo head `3dbd22f`. New PR #20 (`unslop` style rules), waiting on a decision. #18 is still a draft. #17 has no new replies. cursor/plugins#1147 is still open. |
-| 2026-11-11 | 0.15.36 | No change in pstack. Upstream repo head `5866df5`. New issue #19 (Arena has no GPT model family) and new draft PR #18 (`watch-pr` waits while GitHub computes merge readiness), both waiting on a decision. #17 has no new replies. cursor/plugins#1147 is still open. |
-| 2026-11-10 | 0.15.36 | No change in pstack. Upstream repo head `de8ee15`. #17 has no new replies. cursor/plugins#1147 is still open. |
-| 2026-11-09 | 0.15.36 | No change in pstack. Upstream repo head `236e548`. #17 has no new replies. cursor/plugins#1147 is still open. Separately, the sponsor cards now use the new glass Plannotator icon (0b239bb). |
-| 2026-11-08 | 0.15.36 | No change in pstack. Upstream repo head `6b03002`, the same as the last check. #17 has no new replies. cursor/plugins#1147 is still open. |
-| 2026-11-07 | 0.15.36 | No change in pstack. Upstream repo head `6b03002`. #17 has no new replies. cursor/plugins#1147 is still open. |
-| 2026-11-06 | 0.15.36 | No change in pstack. Upstream repo head `2776ddd`. #17 has no reply from the reporter. cursor/plugins#1147 is still open. |
-| 2026-11-05 | 0.15.36 | No change in pstack. Upstream repo head `2776ddd`. Fixed a gap in the #17 patch: the last line of each chunk kept its `\r`. cursor/plugins#1147 is still open. |
-| 2026-11-04 | 0.15.36 | Second check: no change in pstack. Upstream repo head `bb68f23`. Carrying the #17 Windows patch (06572d2), and #17 stays open for items 4 and 5. cursor/plugins#1147 and #1151 are still open. |
-| 2026-11-04 | 0.15.36 | No change in pstack. Upstream repo head `bb68f23`. New issue #17: statechart fails on Windows. Upstream tracks it in cursor/plugins#1170, with fix PR #1147 open. |
-| 2026-11-03 | 0.15.36 | No change in pstack. Upstream repo head `ae5650f`. |
-| 2026-11-02 | 0.15.36 | No change in pstack. Upstream repo head `ae5650f`. |
-| 2026-11-01 | 0.15.36 | No change in pstack. Upstream repo head `ae5650f`. |
-| 2026-10-31 | 0.15.36 | No change in pstack. Upstream repo head `4dd1d05`. |
-| 2026-10-29 | 0.15.36 | No change in pstack. Pulled the README edits made on GitHub. |
-| 2026-10-28 | 0.15.36 @ `0f77cd5` | Synced. Upstream deleted the orch scripts and made Orchestrate agentic, so the `--base` fix from #15 was dropped. Interrogate now runs through Arena. |
-| 2026-10-27 | 0.15.34 @ `519d36a` | Synced. Statechart rewritten as a TypeScript compiler. |
-| 2026-10-25 | 0.15.32 | No change in pstack. |
-| 2026-10-24 | 0.15.32 | No change in pstack. |
-| 2026-10-23 | 0.15.32 @ `e73df47` | Synced. |
-| 2026-10-19 | 0.15.28 @ `d457567` | Synced. |
-| 2026-10-15 | 0.15.25 @ `e5136d8` | Synced. |
-| 2026-10-13 | 0.15.23 @ `837067b` | Synced. |
-| 2026-10-12 | 0.15.20 @ `1b6d44f` | Synced. |
-| 2026-10-07 | 0.15.15 @ `ccb5507` | Synced. |
-| 2026-10-04 | 0.15.9 @ `e43c7ee` | Synced. |
+| 2026-11-30 | 0.15.50 @ `eb55343` |已同步。上游收紧了 /statechart 技能文字表达（SKILL.md 和 references/render.md，仅措辞）。干净合并；除了 Codex 文件之外，状态图仍然与上游匹配； README不变；找到 59 项技能； Codex-policy 检查干净。无新问题； #25 和 #18 不变。 |
+| 2026-11-30 | 0.15.49 @ `4d5593e` |自昨天以来上游没有变化。没有新问题或 PR。 #25 已经10天没有回复了； #18 仍然是草案。观察上游 PR 不变。 |
+| 2026年11月29日 | 0.15.49 @ `4d5593e` |已同步。 `/statechart` 现在还可以检查 Lean 4 证明并将其引理和证明树绘制为 Mermaid 图表。 Upstream在`scripts/lean/`下添加了Lean管道和测试语料库，并更新了状态图的SKILL.md、render.md、poteto-帮助、指南和README。干净的合并，没有仅 Cursor 的措辞。 statechart除了Codex文件之外仍然匹配上游，并且它仍然不调用其他技能，因此README没有改变。技能 CLI 找到 59 个技能。状态图测试：339 次通过，17 次失败。新的故障是同一导入图的 Lean 版本，以及该 Mac 已有的 `fast-check` 故障，不是由合并引起的。没有新问题或 PR。自从我们要求缩小版本以来，#25 已经九天没有回复了。 #18 仍然是草案。 |
+| 2026-11-28 | 48.0.15 | pstack 没有变化。上游回购头`b7b93c3`，与昨天相同。没有新问题或 PR。 #27 已得到答复并关闭，没有后续行动。自从我们要求缩小版本以来，#25 已经八天没有回复了。 #18 仍然是草案。我们观察到的上游 PR 都还处于开放状态。 |
+| 2026年11月27日 | 48.0.15 | pstack 没有变化。上游回购头 `b7b93c3`。新问题 #27 (airclear) 询问哪个技能制作了动画 README 标题。回答了它（没有技巧：Claude Code用CSS关键帧手工编写了SVG）并关闭了它。自从我们要求缩小版本以来，#25 已经 7 天没有回复了。 #18 仍然是草案。我们观察到的上游 PR 都还处于开放状态。 |
+| 2026-11-25 | 48.0.15 | pstack 没有变化。上游回购头 `41e4009`。没有新问题或 PR。自从我们要求缩小版本以来，#25 已经五天没有回复了。 #18 仍然是草案（自 2026 年 11 月 11 日以来没有任何活动）。我们观察到的上游 PR 都还处于开放状态。 |
+| 2026年11月24日 | 48.0.15 | pstack 没有变化。上游回购头 `ca782ed`。没有新问题或 PR。自从我们要求缩小版本以来，#25 已经四天没有回复了。 #18 仍然是草案。我们观察到的上游 PR 都还处于开放状态。 |
+| 2026-11-23 | 48.0.15 |今天第二次检查。 pstack 没有变化。上游repo头`96af3b7`，与上次同步相同。没有新问题或 PR。 #25 没有回复，因为我们要求较小的版本。 #18 仍然是草案。我们观察到的上游 PR 都还处于开放状态。 |
+| 2026-11-23 | 0.15.48 @ `9e278fe` | 已同步 0.15.47 和 0.15.48。新增技能 `reframe`：介绍当前开发对象的专业术语，再用这些术语改写用户描述；同时加入 poteto-help 和 poteto-mode 指南。合并无冲突，也没有新增仅适用于 Cursor 的措辞。已将 `reframe` 加入 README 的独立技能列表，因为它不调用其他技能；`codex-policy.py` 也已为它生成 Codex 文件，目前共有 58 个只能显式调用的技能。技能 CLI 可发现 59 个技能。没有新的问题或 PR。#25 自我们要求精简版本后暂无回复，#18 仍为草稿。 |
+| 2026-11-23 | 46.0.15 | pstack 没有变化。上游回购头 `7a58391`。新问题#26 (SamuelZ12)：Codex 忽略 `disable-model-invocation: true`，因此所有 57 个仅显式技能都会出现在 Codex 的启动提示中。它要求镜像将 `agents/openai.yaml` 和 `allow_implicit_invocation: false` 添加到这些技能中。携带它：`mirror-assets/codex-policy.py`为所有57个标记技能写入文件，现在它是MIRROR.md中的同步步骤和README镜像部分中的一行。在 Codex 0.165 中检查：包含该文件的技能会离开启动提示，而没有该文件的技能则会保留。 #25 没有回复，因为我们要求较小的版本。 #18 仍然是草案。 |
+| 2026-11-20 | 46.0.15 |今天第二次检查。 pstack 没有变化。上游回购头 `aaeb0ea`。没有新问题或 PR。 #25 没有回复或新提交，因为我们要求较小的版本。 #18 仍然是草案。上游 cursor/plugins#1194（#24 修复的来源）仍然开放。 |
+| 2026-11-20 | 0.15.46 @ `0b46ec3` |于 0.15.45 和 0.15.46 同步。 Gemini 面板席位现在在 `gemini-4-neon-xhigh` 运行（竞技场、poteto-mode、setup-pstack、Claude Code 运行环境文档）。上游修复了 Windows 上的状态图 (cursor/plugins#1292)，因此镜像删除了自己的 #17 补丁并按原样获取上游的文件。从 README 修复列表中删除了 #17 行。 README镜像部分的其余部分不变。状态图测试：与之前相同的 10 次失败，全部来自这台 Mac 的设置。 Upstream 的新 Windows 生产线测试通过。合并#24作为社区修复（watch-pr fork和控制字符修复，Cursor的开放cursor/plugins#1194应用不变，56个测试通过）并添加其README行。向 #25（Devin 支持）询问较小的版本：`docs/harness/devin.md` 加上 poteto-mode 运行环境部分中的一行。 #18 仍然是草案。 |
+| 2026-11-19 | 0.15.44 @ `e58dd04` |已同步。上游将 Gemini 面板座位从 Gemini 4 Carbon 移动到 Gemini 4 Neon，竞技场、poteto-mode、setup-pstack、README 和 Claude Code 运行环境文档。采用新的型号名称和设置 - pstack 的新步骤取代了旧的 Gemini 面板条目，像镜像的其余部分一样写入“设置文件”。 README 镜面部分不变。这里没有新问题或 PR。 #18 仍然是草案。新的上游 PR cursor/plugins#1287 修复了 #17 的 CRLF 部分。镜像已经进行了修复。 |
+| 2026-11-18 | 43.0.15 |今天第二次检查。 pstack 没有变化。上游回购头 `35a9094`。没有新问题或 PR。 #18 仍然是草案。 #17 没有新回复。上游 PR cursor/plugins#1147、#1151、#848 和 #1234 仍然开放。 |
+| 2026-11-18 | 43.0.15 | pstack 没有变化。上游回购头 `93b916d`。新的 PR #23 添加了四种新技能（bet-* 和 bookie），等待决定。它的作者自己打开和关闭#21 和#22。 #18 仍然是草案。 #17 没有新回复。 |
+| 2026-11-17 | 0.15.43 @ `e1cc031` |已同步。更短的技能文本，poteto-mode 启动的新 `worker.md` 代理，以及 Opus 优先路由上限为 xhigh。上游删除了 Orchestrate 操作手册、`check-plan` 以及架构师和反射参考文件，因此镜像删除了对它们的编辑。保留 #14 和 #17 修复。更新了README安装表：`why`和`architect`不再需要`how`。 |
+| 2026-11-16 | 42.0.15 | pstack 没有变化。上游回购头 `b63c29f`。 #18 仍然是草案。 #17 没有新回复。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-15 | 0.15.42 @ `bf0c7cd` |已同步。新默认型号（Fable 5.2、Opus 5.5、Gemini 4 碳）。 `how` 和 `why` 现在各为一个文件。 Statechart 更好地报告 SANY 错误。上游现在为任何未知型号前缀提供了自己的系列，因此镜像的 #19 中的 `gpt-*` 行被删除，以支持上游的。保留 #14 和 #17 修复。 10 个状态图测试在这台 Mac 上失败，在纯上游也是如此。 |
+| 2026-11-14 | 36.0.15 | pstack 没有变化。上游回购头 `3dbd22f`。关闭了 PR #20，其作者在上游重新将其打开为 cursor/plugins#1234。 #18 仍然是草案。 #17 没有新回复。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-13 | 36.0.15 | pstack 没有变化。上游回购头 `3dbd22f`。新 PR #20（`unslop` 样式规则），等待决定。 #18 仍然是草案。 #17 没有新回复。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-11 | 36.0.15 | pstack 没有变化。上游回购头 `5866df5`。新问题 #19（Arena 没有 GPT 模型系列）和新草案 PR #18（`watch-pr` 在 GitHub 计算合并准备情况时等待），两者都在等待决定。 #17 没有新回复。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-10 | 36.0.15 | pstack 没有变化。上游回购头 `de8ee15`。 #17 没有新回复。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-09 | 36.0.15 | pstack 没有变化。上游回购头 `236e548`。 #17 没有新回复。 cursor/plugins#1147 仍然开放。另外，赞助商卡现在使用新的玻璃 Plannotator 图标 (0b239bb)。 |
+| 2026-11-08 | 36.0.15 | pstack 没有变化。上游repo头`6b03002`，与上次检查相同。 #17 没有新回复。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-07 | 36.0.15 | pstack 没有变化。上游回购头 `6b03002`。 #17 没有新回复。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-06 | 36.0.15 | pstack 没有变化。上游回购头 `2776ddd`。 #17 记者尚未回复。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-05 | 36.0.15 | pstack 没有变化。上游回购头 `2776ddd`。修复了 #17 补丁中的一个空白：每个块的最后一行保留其 `\r`。 cursor/plugins#1147 仍然开放。 |
+| 2026-11-04 | 36.0.15 |第二次检查：pstack 没有变化。上游回购头 `bb68f23`。携带 #17 Windows 补丁 (06572d2)，并且 #17 对第 4 项和第 5 项保持开放。cursor/plugins#1147 和 #1151 仍然开放。 |
+| 2026-11-04 | 36.0.15 | pstack 没有变化。上游回购头 `bb68f23`。新问题 #17：状态图在 Windows 上失败。上游在 cursor/plugins#1170 中跟踪它，并打开修复 PR #1147。 |
+| 2026-11-03 | 36.0.15 | pstack 没有变化。上游回购头 `ae5650f`。 |
+| 2026-11-02 | 36.0.15 | pstack 没有变化。上游回购头 `ae5650f`。 |
+| 2026-11-01 | 36.0.15 | pstack 没有变化。上游回购头 `ae5650f`。 |
+| 2026-10-31 | 36.0.15 | pstack 没有变化。上游回购头 `4dd1d05`。 |
+| 2026年10月29日 | 36.0.15 | pstack 没有变化。拉取了对 GitHub 进行的 README 编辑。 |
+| 2026年10月28日 | 0.15.36 @ `0f77cd5` |已同步。上游删除了 orch 脚本并使 Orchestrate 代理化，因此 #15 中的 `--base` 修复被删除。审问现在贯穿竞技场。 |
+| 2026年10月27日 | 0.15.34 @ `519d36a` |已同步。 Statechart 重写为 TypeScript 编译器。 |
+| 2026年10月25日 | 32.0.15 | pstack 没有变化。 |
+| 2026年10月24日 | 32.0.15 | pstack 没有变化。 |
+| 2026年10月23日 | 0.15.32 @ `e73df47` |已同步。 |
+| 2026-10-19 | 0.15.28 @ `d457567` |已同步。 |
+| 2026-10-15 | 0.15.25 @ `e5136d8` |已同步。 |
+| 2026-10-13 | 0.15.23 @ `837067b` |已同步。 |
+| 2026年10月12日 | 0.15.20 @ `1b6d44f` |已同步。 |
+| 2026-10-07 | 0.15.15 @ `ccb5507` |已同步。 |
+| 2026-10-04 | 0.15.9 @ `e43c7ee` |已同步。 |

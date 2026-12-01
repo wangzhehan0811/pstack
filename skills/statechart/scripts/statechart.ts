@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 状态图命令行入口，调度检查与图表生成。
+
 import { type ChildProcess, spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";

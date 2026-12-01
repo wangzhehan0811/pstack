@@ -1,3 +1,5 @@
+// 解析模型检查输出中的值与复合结构。
+
 import type { Value } from "../ir.ts";
 
 export const BRACKET = new Int8Array(128);
@@ -63,6 +65,7 @@ const model = (name: string) => {
   return v;
 };
 
+// 解析模型检查器输出的值（parseValue）。
 export function parseValue(text: string): Value {
   const tokens: string[] = [];
   const starts: number[] = [];

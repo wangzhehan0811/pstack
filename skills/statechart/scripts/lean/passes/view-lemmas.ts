@@ -1,3 +1,5 @@
+// 把用户视图应用到引理依赖图。
+
 import {
   byText,
   type CheckedLeanView,
@@ -12,6 +14,7 @@ import {
   trustStatusOf,
 } from "../ir.ts";
 
+// 说明节点必须保留展示的原因（unhideableReason）。
 function unhideableReason(input: {
   name: string;
   lemma: Lemma;
@@ -31,6 +34,7 @@ function unhideableReason(input: {
   return undefined;
 }
 
+// 将用户视图应用到引理依赖图（applyLemmaView）。
 export function applyLemmaView(input: {
   graph: LemmaGraph;
   trust: Trust;

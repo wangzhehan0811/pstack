@@ -1,3 +1,5 @@
+// 提供配置解析的 Java 对照实现。
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.lang.reflect.Field;
@@ -40,8 +42,8 @@ public class ConfigOracle {
   public static void main(String[] args) throws Exception {
     Field table = ModelConfig.class.getDeclaredField("configTbl");
     table.setAccessible(true);
-    // TLC keeps the comment depth in a static field and never resets it, so a config that ends
-    // inside a nested comment would change how the next config in this JVM reads.
+    // TLC 将注释深度保留在静态字段中并且从不重置它，因此结束的配置
+    // 嵌套注释内的内容将更改 JVM 中下一个配置的读取方式。
     Field depth = Class.forName("tla2sany.parser.TLAplusParserTokenManager").getDeclaredField("bracketCount");
     depth.setAccessible(true);
     BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));

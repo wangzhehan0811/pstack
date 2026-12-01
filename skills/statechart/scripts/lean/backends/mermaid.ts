@@ -1,3 +1,5 @@
+// 将图表中间表示转换为 Mermaid 文本。
+
 import type { Flow, FlowEdge, FlowNode, FlowShape } from "../ir.ts";
 
 const SAFE_ASCII = /^[A-Za-z0-9 !'()+,\-./=?[\]{}:;_]$/;
@@ -13,11 +15,13 @@ const isControl = (code: number): boolean => code <= 0x1f || (code >= 0x7f && co
 const DIRECTION = /(direction)\s+(?=LR|RL|TB|BT|TD)/gi;
 const C4 = /C4(?=Container|Component|Dynamic|Deployment)/g;
 
+// 判断字符能否直接用于图表文本（isSafeChar）。
 function isSafeChar(ch: string): boolean {
   if (PLACEHOLDER.test(ch)) return false;
   return SAFE_ASCII.test(ch) || LEAN_MATH.test(ch) || GREEK.test(ch) || SUB_SUPER.test(ch);
 }
 
+// 转义图表节点中的特殊字符（encodeText）。
 export function encodeText(text: string): string {
   let out = "";
   for (let i = 0; i < text.length;) {
@@ -51,12 +55,14 @@ export function encodeText(text: string): string {
     .replace(C4, "C#52;");
 }
 
+// 编码并拼接多行图表文本（encodeLines）。
 export function encodeLines(lines: readonly string[]): string {
   const encoded = lines.map(encodeText).filter((line) => line.length > 0);
   if (encoded.length === 0) return "#32;";
   return encoded.join("<br/>");
 }
 
+// 编码图表标题（encodeTitle）。
 function encodeTitle(title: string): string {
   let out = "";
   for (let i = 0; i < title.length;) {
@@ -73,6 +79,7 @@ function encodeTitle(title: string): string {
   return out.replace(/ +/g, " ").trim();
 }
 
+// 生成图表节点声明（nodeDecl）。
 function nodeDecl(node: FlowNode): string {
   const label = `"${encodeLines(node.lines)}"`;
   const shape: FlowShape = node.shape;
@@ -94,6 +101,7 @@ function nodeDecl(node: FlowNode): string {
   }
 }
 
+// 生成图表连边声明（edgeDecl）。
 function edgeDecl(edge: FlowEdge): string {
   const arrow = edge.thick ? "==>" : edge.dotted ? "-.->" : "-->";
   if (edge.label === undefined) return `${edge.from} ${arrow} ${edge.to}`;
@@ -118,6 +126,7 @@ const CLASS_STYLES: Readonly<Record<string, string>> = {
   note: "fill:#fafafa,stroke:#d4d4d8,stroke-width:1px,color:#52525b",
 };
 
+// 生成流程图文本行（renderFlowLines）。
 export function renderFlowLines(flow: Flow): string[] {
   const lines: string[] = [];
   if (flow.title) {

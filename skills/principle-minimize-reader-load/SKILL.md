@@ -1,15 +1,16 @@
 ---
 name: principle-minimize-reader-load
-description: "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope."
+description: "在审查或调整难以追踪的代码时应用。计算问题和答案之间的层次，以及读者头脑中的隐藏状态；折叠单调用者包装器并缩小可变范围。"
 disable-model-invocation: true
 ---
 
-# Minimize Reader Load
+<a id="minimize-reader-load"></a>
+# 降低阅读负担
 
-Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both.
+读者负载是读者理解代码必须做的工作。它有两个独立的轴：在问题和答案之间追踪的层，以及在头脑中保留的隐藏或可变状态。两者皆守。
 
-- Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
-- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
-- Name an invariant once at the boundary, not in every consumer.
+- 折叠仅转发的层：具有一个调用者的包装器、没有第二个实现的适配器、传递方法。内联它们。
+- 缩小状态范围：返回值大于突变，局部值大于字段，字段大于模块状态，模块状态大于全局值。派生而不是同步。
+- 在边界处命名一个不变量，而不是在每个消费者中命名。
 
-The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
+测试：新读者能否回答“X 从哪里来？”和“什么可以改变X？” 30秒内？如果没有，则剪切层或剪切状态。

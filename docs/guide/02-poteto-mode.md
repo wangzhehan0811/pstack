@@ -1,10 +1,12 @@
-# Route work through `/poteto-mode`
+<a id="route-work-through-poteto-mode"></a>
+# 通过 `/poteto-mode` 路由工作
 
-`/poteto-mode` is the front door. You give it a goal, it matches one of twenty-two playbooks, copies that playbook's steps into the todo list, and calls the other skills as the steps need them. In this page you learn what a good prompt looks like, and how little of one you actually need.
+`/poteto-mode` 是前门。你给它一个目标，它会匹配二十二个操作手册中的一个，将该操作手册的步骤复制到待办事项列表中，并在步骤需要时调用其他技能。在本页中，您将了解什么是好的提示，以及您实际需要的提示有多少。
 
-![A dispatcher pulls a switch lever to route robots on rail handcars toward lit gates, under a /poteto-mode departure board listing BUG FIX, FEATURE, and INVESTIGATION.](./images/router.jpg)
+！[调度员拉动开关杆，将轨道手车上的机器人引导至亮灯的大门，在 /poteto-mode 出发板下方列出 BUG FIX、FEATURE 和 INVESTIGATION。](./images/router.jpg)
 
-## What happens to your prompt
+<a id="what-happens-to-your-prompt"></a>
+## 您的提示会发生什么情况
 
 ```mermaid
 flowchart TD
@@ -25,69 +27,72 @@ flowchart TD
     J --> K
 ```
 
-The diagram shows the common routes. There are also playbooks for hillclimbing a metric, diagnosing runtime symptoms and captured traces, prototypes, visual parity, authoring and evaluating skills, autonomous runs, opening a PR, babysitting a PR or stack to merge-ready, shipping a verified stack, running a PR queue or a stack on autopilot, session pickup, pausing safely, multi-phase plans, and worktree cleanup. The [playbook directory](../../skills/poteto-mode/playbooks/) has the full set.
+该图显示了常见的路线。还有用于爬山指标、诊断运行时症状和捕获的痕迹、原型、视觉奇偶性、创作和评估技能、自主运行、打开 PR、照顾 PR 或堆栈以进行合并准备、传送经过验证的堆栈、在自动驾驶仪上运行 PR 队列或堆栈、会话拾取、安全暂停的操作手册，多阶段计划和工作树清理。 [操作手册目录](../../skills/poteto-mode/playbooks/)有全套。
 
-## Say the goal, not the ceremony
+<a id="say-the-goal-not-the-ceremony"></a>
+## 说目标，不说仪式
 
-You don't write a spec. You say what's wrong or what you want, plus anything you already know that saves the agent time:
+你不写规范。您说出出了什么问题或您想要什么，再加上您已经知道的任何可以节省代理时间的信息：
 
 ```text
-/poteto-mode users get two notifications after a retry. repro first, then fix and verify.
+/poteto-mode 用户重试后会收到两条通知。首先重现，然后修复并验证。
 ```
 
-That's a Bug fix prompt. "repro first" is a real constraint, not politeness, and the playbook honors it. Watch the todo list fill with the Bug fix steps.
+这是一个 Bug 修复提示。 “先复现”是一个真正的约束，而不是礼貌，操作手册尊重它。观察待办事项列表中填写的错误修复步骤。
 
-## What goes in a prompt
+<a id="what-goes-in-a-prompt"></a>
+## 提示内容
 
-A useful prompt carries up to five things, and each one fits in a sentence:
+一个有用的提示最多包含五件事，每一项都适合一个句子：
 
-- **The goal.** Say what's wrong, or what you want.
-- **The done check.** It must be able to pass or fail. "Make it better" and "work on it for an hour" aren't checks.
-- **The proof you want to see.** Ask for the real command output, a video of the flow, the stored value, or a before-and-after number.
-- **What you already know.** A symptom, a repro step, a log line, or a link saves the agent a search.
-- **The real constraints.** "repro first", "don't change any code yet", "zero behavior change", and "let me review before proceeding" each change what the agent does.
+- **目标。** 说出哪里出了问题，或者你想要什么。
+- **完成的检查。**它必须能够通过或失败。 “让它变得更好”和“花一个小时处理它”并不是检查。
+- **您想查看的证据。** 要求提供真实的命令输出、流程视频、存储的值或前后数字。
+- **您已经知道的内容。** 症状、复现步骤、日志行或链接可以让代理无需搜索。
+- **真正的限制。** “先复现”、“暂时不要更改任何代码”、“零行为更改”和“让我在继续之前回顾一下”每个更改代理所做的事情。
 
-Here's one prompt with all five:
+以下是包含所有五个提示的一个提示：
 
 ```text
-/poteto-mode the csv export drops its last row since yesterday's deploy. failing job id is 4812. repro first, then fix. done means the 60k-row fixture exports every row. show me the row counts before and after.
+/poteto-mode csv 导出删除了自昨天部署以来的最后一行。失败的作业 ID 是 4812。先重现，然后修复。完成意味着 60k 行夹具导出每一行。显示前后的行数。
 ```
 
-Two things are worth leaving out:
+有两件事值得忽略：
 
-- **The how.** Say what to achieve, and leave the agent room to find a better path than the one you'd pick. The same goes for a list of skills, covered in the pitfall below.
-- **Your theory of the cause, at first.** A stated guess narrows the search to wherever you pointed. Let the agent restate the problem before you share your hunch.
+- **如何做。** 说出要实现的目标，然后离开特工房间去寻找比您选择的更好的路径。这同样适用于技能列表，在下面的陷阱中进行了介绍。
+- **首先是你的原因理论。** 明确的猜测将搜索范围缩小到你所指向的地方。在您分享您的预感之前，让客服人员重述问题。
 
-For a noisy report, such as a long thread or a vague bug, make the restatement the first step:
+对于嘈杂的报告，例如长线程或模糊的错误，请将重述作为第一步：
 
 ```text
-/poteto-mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
+/poteto-mode 阅读此线程。用你自己的话，用简单的英语重述根本问题。暂时不要更改任何代码。
 ```
 
-A misreading shows up in the restatement, before any code exists. Correct it there, and it costs you one message instead of one wrong fix. For the restatement alone, with no playbook, run [`/in-your-own-words`](../../skills/in-your-own-words/SKILL.md). It restates what the agent thinks your goals are and what problem you're trying to solve.
+在任何代码存在之前，重述中就会出现误读。在那里纠正它，你会花费一条消息而不是一个错误的修复。对于仅重述，没有操作手册，请运行 [`/in-your-own-words`](../../skills/in-your-own-words/SKILL.md)。它重申了代理认为您的目标是什么以及您想要解决的问题。
 
-When you're unsure whether a prompt is aimed right, run [`/sharpen`](../../skills/sharpen/SKILL.md) on it before you send it:
+当您不确定提示是否正确时，请在发送之前对其运行 [`/sharpen`](../../skills/sharpen/SKILL.md)：
 
 ```text
-/sharpen write a migration guide for the v2 config format.
+/sharpen 编写 v2 配置格式的迁移指南。
 ```
 
-The agent says what a top professional would do that you didn't ask for, the rawest material they would start from, the methods and tools they would use, and what other than you or the agent would show the result is right. Then it rewrites your prompt to ask for exactly that, deeper but not bigger. The rewrite asks the agent to prototype any choice an experiment can settle and to recommend an option from what it observed, and it leaves product and preference choices to you. It doesn't do the task. Read the rewrite, then send it, for example with `/poteto-mode`.
+代理人会说，顶级专业人士会做什么你没有要求的事情，他们会从最原始的材料开始，他们会使用的方法和工具，以及除了你或代理人之外的其他人会显示的结果是正确的。然后它会重写你的提示，要求你提出这个要求，更深但不是更大。重写要求代理对实验可以解决的任何选择进行原型设计，并根据观察到的情况推荐一个选项，并将产品和偏好选择留给您。它不执行任务。读取重写内容，然后发送它，例如使用 `/poteto-mode`。
 
-When you can't name what you're after, run [`/reframe`](../../skills/reframe/SKILL.md) on your own description and files first:
+当您无法命名您想要的内容时，请先对您自己的描述和文件运行 [`/reframe`](../../skills/reframe/SKILL.md)：
 
 ```text
-/reframe the settings page saves some fields right away and others only on submit, and people lose edits.
+/reframe 设置页面会立即保存某些字段，而其他字段仅在提交时保存，并且人们会丢失编辑内容。
 ```
 
-The agent gives 8 to 12 expert terms, ranked by how much each would change what you build. Each comes with the part of your description it names, a real project that uses it, with the link checked, and what it lets you ask an agent for. It also borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, and says where each analogy breaks. Then it rewrites your description with the new words. Send the rewrite, or run `/sharpen` on it.
+该代理会提供 8 到 12 个专家术语，按照每个术语对您构建的内容的改变程度进行排名。每个都附带了它所命名的描述部分、使用它的真实项目、检查了链接以及它可以让您向代理询问什么。它还借用了 2 或 3 个相邻领域以其他名称解决同一问题的术语，并说明了每个类比的不足之处。然后它会用新词重写你的描述。发送重写，或对其运行 `/sharpen`。
 
-## Follow up short
+<a id="follow-up-short"></a>
+## 跟进短
 
-When the conversation already carries the context, the prompt shrinks to almost nothing. All of these are enough:
+当对话已经包含上下文时，提示就会缩小到几乎没有。所有这些就足够了：
 
 ```text
-/poteto-mode do it
+/poteto-mode 做吧
 ```
 
 ```text
@@ -95,53 +100,56 @@ continue
 ```
 
 ```text
-keep going until done
+继续直到完成
 ```
 
-Short works because the playbook holds the structure, and a Custom Mode keeps `/poteto-mode` in context on every turn. [Set up pstack](./01-setup.md#run-your-first-task) shows how to start one. Your words carry the intent, and the skill carries the rigor.
+简短有效是因为操作手册掌握了结构，并且自定义模式使 `/poteto-mode` 始终处于上下文中。 [设置 pstack](./01-setup.md#run-your-first-task) 显示如何启动。你的言语带有意图，你的技巧带有严谨。
 
-## Switch tasks with "new task"
+<a id="switch-tasks-with-new-task"></a>
+## 通过“新任务”切换任务
 
-A long chat accumulates context from the last task. When you change subjects, say so:
+长时间的聊天会积累上一个任务的上下文。当你改变话题时，这样说：
 
 ```text
-/poteto-mode new task. figure out why the cache entry survives logout. don't change any code yet.
+/poteto-mode 新任务。弄清楚为什么缓存条目在注销后仍然存在。暂时不要更改任何代码。
 ```
 
-"new task" tells `/poteto-mode` to re-match rather than continue the prior playbook. "don't change any code yet" pins this one to Investigation. Without those two phrases, a mode mid-Feature tends to treat your question as the next feature step.
+“新任务”告诉`/poteto-mode`重新匹配而不是继续之前的操作手册。 “暂时不要更改任何代码”将其固定到调查。如果没有这两个短语，模式中间功能往往会将您的问题视为下一个功能步骤。
 
-## Give parallel work its own machine
+<a id="give-parallel-work-its-own-machine"></a>
+## 为并行工作提供自己的机器
 
-If you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is a [cloud subagent](https://cursor.com/docs/subagents#cloud-subagents). Each one gets its own VM and branch, so it can install dependencies, run your app, and record video of the result without touching your machine. Type `/in-cloud` before the task, or ask the parent chat to hand work to cloud subagents.
+如果您针对一台计算机上的一个存储库运行多个代理，它们将争夺工作树、端口和构建输出。最干净的隔离是[云子代理](https://cursor.com/docs/subagents#cloud-subagents)。每个都有自己的 VM 和分支，因此它可以安装依赖项、运行您的应用程序并录制结果视频，而无需接触您的计算机。在任务之前键入 `/in-cloud`，或要求父聊天将工作交给云子代理。
 
-When the work has to stay local, ask for a worktree up front:
+当工作必须保留在本地时，请预先请求工作树：
 
 ```text
-/poteto-mode new task. branch off <base> in a fresh worktree, then port the parser change there.
+/poteto-mode 新任务。在新的工作树中分支 <base>，然后将解析器更改移植到那里。
 ```
 
-Each task in its own branch and worktree means no agent stomps another's files. Worktrees cost disk and machine resources, so a laptop runs only a handful at once. The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) already works from a worktree for code changes, so mostly you only say this when a specific base or location matters.
+每个任务都在自己的分支和工作树中，这意味着没有代理会破坏另一个人的文件。工作树会消耗磁盘和机器资源，因此笔记本电脑一次只能运行少量工作树。 [打开 PR 操作手册](../../skills/poteto-mode/playbooks/opening-a-pr.md) 已经可以在工作树中进行代码更改，因此大多数情况下，您仅在特定基础或位置很重要时才这么说。
 
-Worktrees accumulate. When disk gets tight, ask:
+工作树累积。当磁盘紧张时，询问：
 
 ```text
-/poteto-mode what's eating my disk? prune the worktrees that are safe to prune.
+/poteto-mode 是什么占用了我的磁盘？修剪可以安全修剪的工作树。
 ```
 
-The [Worktree cleanup playbook](../../skills/poteto-mode/playbooks/worktree-cleanup.md) classifies every worktree by merge state, uncommitted work, and which chats still touch it. It deletes only what that evidence clears and pauses for your call on anything holding uncommitted work.
+[工作树清理操作手册](../../skills/poteto-mode/playbooks/worktree-cleanup.md) 按合并状态、未提交的工作以及哪些聊天仍在接触它来对每个工作树进行分类。它仅删除证据清除的内容，并暂停您对任何未提交工作的调用。
 
-## Leave it running
+<a id="leave-it-running"></a>
+## 让它继续运行
 
-When you step away, say what done means and go:
+当你离开时，说出完成的意思然后走：
 
 ```text
-/poteto-mode im stepping away. keep going until the migration check reports zero old callers. log your decisions.
+/poteto-mode 我正在走开。继续进行，直到迁移检查报告旧调用者为零。记录你的决定。
 ```
 
-Work you'll review later routes through [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs the run's phases and keeps a [`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) decision log. [Run work while you sleep](./07-overnight.md) covers the full overnight contract.
+您将通过 [`/figure-it-out`](../../skills/figure-it-out/SKILL.md) 查看稍后的工作路线，该路线设计运行阶段并保留 [`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) 决策日志。 [睡觉时运行工作](./07-overnight.md) 涵盖完整的隔夜合约。
 
-**Pitfall:** don't enumerate skills in your prompt ("use /architect, then /arena, then /interrogate..."). The playbook already sequences them, and a hand-written sequence usually reorders or drops steps the playbook would have kept. Name a skill only when you want to override a specific choice.
+**陷阱：** 不要在提示中列举技能（“使用 /architect，然后 /arena，然后 /interrogate...”）。操作手册已经对它们进行了排序，手写的序列通常会重新排序或删除操作手册本应保留的步骤。仅当您想要覆盖特定选择时才命名技能。
 
-Read [`poteto-mode`](../../skills/poteto-mode/SKILL.md) itself for the full routing rules.
+请阅读 [`poteto-mode`](../../skills/poteto-mode/SKILL.md) 本身以获取完整的路由规则。
 
-Next: [Understand the code](./03-understand.md).
+下一篇：[理解代码](./03-understand.md)。

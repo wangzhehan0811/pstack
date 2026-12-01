@@ -1,3 +1,5 @@
+// 将检查器执行结果归纳为规则结论。
+
 import { EC, type Part } from "../ir.ts";
 import { textOf } from "./messages.ts";
 
@@ -19,6 +21,7 @@ const DISTINCT = new Map<number, RegExp>([
   [EC.TLC_STATS, /(\d+) distinct states found/],
 ]);
 
+// 读取规则检查结论（readVerdict）。
 export function readVerdict(messages: Iterable<Part>) {
   let broke: Break | undefined;
   let distinct = 0;

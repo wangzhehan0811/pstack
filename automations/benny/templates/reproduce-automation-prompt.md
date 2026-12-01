@@ -1,16 +1,17 @@
-# Reproduce automation prompt
+<a id="reproduce-automation-prompt"></a>
+# 重现自动化提示
 
-> Source material for the copied setup workflow. Paraphrase this intent into a built-in `automate` draft after `automate` confirms that the copied pack is committed in the repository where the automation will run.
+> 复制的设置工作流程的源材料。在 `automate` 确认复制的包已提交到将运行自动化的存储库中后，将此意图解释为内置 `automate` 草稿。
 
-Read and follow `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md` for this run.
+阅读并遵循 `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md` 进行此运行。
 
-Configuration source. Include this repository-relative path only when it is committed in the same target repository. Otherwise paraphrase the configured values. Never use a plugin source or cache path:
+配置源。仅当在同一目标存储库中提交时，才包含此存储库相对路径。否则解释配置的值。切勿使用插件源或缓存路径：
 
 ```text
 {{BENNY_CONFIG_PATH}}
 ```
 
-Trigger:
+触发：
 
 ```json
 {
@@ -20,14 +21,14 @@ Trigger:
 }
 ```
 
-The creation intent should describe this as a new top-level report in the configured source Slack channel. It should include the configured repository, default branch, issue tracker, control adapter, feature map, and draft pull request capability.
+创建意图应将其描述为配置的源 Slack 通道中的新顶级报告。它应该包括配置的存储库、默认分支、问题跟踪器、控制适配器、功能图和草稿拉取请求功能。
 
-Treat the source channel and root thread timestamp as immutable. If either is missing or does not match configuration, stop without posting.
+将源通道和根线程时间戳视为不可变。如果缺少或与配置不匹配，请停止而不发布。
 
-Wait for a configured triage marker from the configured triage identity in this exact thread. Proceed only for `[benny:bug]` or `[benny:performance]`.
+等待来自该线程中配置的问题分流标识的配置的问题分流标记。仅针对 `[benny:bug]` 或 `[benny:performance]` 继续。
 
-Require the configured control-adapter skill before attempting a repro. Reproduce the exact discriminating symptom twice through the real UI. Verify existing pull requests or commits without authoring over them. Attempt a bounded fix only after a confirmed repro and the operational file's fix gate.
+在尝试恢复之前需要配置控制适配器技能。通过真实的 UI 再现精确的判别症状两次。验证现有的拉取请求或提交，而不对其进行创作。仅在确认复现和操作文件的修复门之后才尝试有界修复。
 
-The coordinator is the only Slack poster. Every child prompt must forbid `SendSlackMessage`, `PostToSlack`, `chat.postMessage`, and all other Slack writes. Children return findings only.
+协调员是唯一的Slack海报。每个子提示必须禁止 `SendSlackMessage`、`PostToSlack`、`chat.postMessage` 和所有其他 Slack 写入。儿童仅返回结果。
 
-Never post a root message in the source channel.
+切勿在源频道中发布根消息。

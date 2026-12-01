@@ -1,3 +1,5 @@
+// 解析命令行参数并协调执行流程。
+
 import { setTimeout as delay } from "node:timers/promises";
 import {
   Command,
@@ -31,24 +33,28 @@ export interface CliOptions {
   readonly pretty: boolean;
   readonly polling: T.PollingOptions;
 }
+// 校验参数为正数（positiveNumber）。
 function positiveNumber(value: string): number {
   const parsed = Number(value);
   if (!Number.isFinite(parsed) || parsed <= 0)
     throw new InvalidArgumentError("must be greater than zero");
   return parsed;
 }
+// 校验参数为非负数（nonNegativeNumber）。
 function nonNegativeNumber(value: string): number {
   const parsed = Number(value);
   if (!Number.isFinite(parsed) || parsed < 0)
     throw new InvalidArgumentError("must be zero or greater");
   return parsed;
 }
+// 校验参数为正整数（positiveInteger）。
 function positiveInteger(value: string): number {
   const parsed = Number(value);
   if (!Number.isInteger(parsed) || parsed <= 0)
     throw new InvalidArgumentError("must be a positive integer");
   return parsed;
 }
+// 解析拉取请求编号（prNumber）。
 function prNumber(value: string): T.PrNumber {
   try {
     return parsePrNumber(Number(value.replace(/^#/, "")));
@@ -56,6 +62,7 @@ function prNumber(value: string): T.PrNumber {
     throw new InvalidArgumentError("must be a positive integer");
   }
 }
+// 解析堆叠拉取请求列表（stackPrList）。
 function stackPrList(value: string): T.NonEmpty<T.PrNumber> {
   const numbers = value.split(",").map((part) => prNumber(part.trim()));
   if (new Set(numbers).size !== numbers.length)
@@ -79,6 +86,7 @@ interface RawOptions {
   readonly allowDraft: boolean;
   readonly pretty: boolean;
 }
+// 解析命令行参数（parseArgs）。
 export function parseArgs(
   argv: readonly string[],
   io: Pick<CliRuntime, "stdout" | "stderr">
@@ -156,6 +164,7 @@ export interface CliRuntime {
   readonly stdout: (value: string) => void;
   readonly stderr: (value: string) => void;
 }
+// 连接实际时钟、接口和输出能力（realRuntime）。
 function realRuntime(): CliRuntime {
   return {
     reader: new GhGitHubReader(),
@@ -170,6 +179,7 @@ function realRuntime(): CliRuntime {
     stderr: (value) => process.stderr.write(value),
   };
 }
+// 执行命令行主流程（main）。
 export async function main(
   argv: readonly string[],
   runtime: CliRuntime = realRuntime()

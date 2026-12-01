@@ -1,3 +1,5 @@
+// 验证 github 模块的公开行为、边界条件与回归场景。
+
 import { describe, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -465,7 +467,7 @@ describe("context and stack discovery", () => {
   });
 
   it("terminates when an unrelated fork opens main against main", () => {
-    // Bound the subprocess so this regression reports a failure instead of hanging the suite.
+    // 绑定子进程，以便此回归报告失败而不是挂起套件。
     const program = `import { orderStack } from ${JSON.stringify(import.meta.dir + "/github.ts")};
       console.log(JSON.stringify(orderStack(${JSON.stringify(context)}, [
         { number: 41, headRefName: "main", baseRefName: "main", isCrossRepository: true },

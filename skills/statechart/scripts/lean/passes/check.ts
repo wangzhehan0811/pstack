@@ -1,3 +1,5 @@
+// 核验证明事实与结构的有效性。
+
 import {
   byText,
   type Facts,
@@ -8,6 +10,7 @@ import {
   type Script,
 } from "../ir.ts";
 
+// 检查证明使用的公理（checkAxioms）。
 export function checkAxioms(input: { facts: Facts; graph: LemmaGraph }): void {
   const { facts, graph } = input;
   const drawn = new Set<string>();
@@ -38,6 +41,7 @@ export function checkAxioms(input: { facts: Facts; graph: LemmaGraph }): void {
   }
 }
 
+// 校验证明树结构（checkTree）。
 export function checkTree(input: { script: Script; tree: ProofTree }): void {
   const { script, tree } = input;
   const goalById = new Map<GoalId, Goal>();

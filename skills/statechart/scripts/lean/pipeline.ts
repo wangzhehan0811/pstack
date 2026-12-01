@@ -1,3 +1,5 @@
+// 按依赖顺序组织解析、分析与输出阶段。
+
 import { buildLemmaChart } from "./backends/lemma-chart.ts";
 import { renderFlow } from "./backends/mermaid.ts";
 import { buildProofChart } from "./backends/proof-chart.ts";
@@ -25,11 +27,13 @@ import { reduceLemmas } from "./passes/reduce.ts";
 import { analyzeTrust } from "./passes/trust.ts";
 import { applyLemmaView } from "./passes/view-lemmas.ts";
 
+// 检查证明块是否包含指定标记（hasMarkInBlock）。
 function hasMarkInBlock(block: Drawn, mark: "open" | "sorry" | "error" | "restsOn"): boolean {
   if (block.marks.has(mark)) return true;
   return block.into.some((child) => hasMarkInBlock(child, mark));
 }
 
+// 组织 Lean 证明分析与图表生成流程（compileLean）。
 export function compileLean(facts: Facts, options: LeanCompileOptions = {}): CompileOutput {
   const { view, tactics = false } = options;
 

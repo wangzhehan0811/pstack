@@ -1,27 +1,32 @@
-# CounterTie
+<a id="countertie"></a>
+# 反领带
 
-TLC reached 5 states and 4 steps. The chart draws 6 states and 6 arrows.
-1 state outside the constraints ends a rule's path, and the chart includes it. TLC checks the rules in a state outside the constraints, but it does not explore past it.
-1 step that the constraints exclude ends a rule's path, and the chart includes it. TLC checks the rules after such a step, but it does not take the step.
+TLC达到了5个状态和4个步骤。该图表绘制了 6 个状态和 6 个箭头。
+1 约束之外的状态结束规则的路径，并且图表包含它。 TLC 检查约束之外的状态中的规则，但不探索过去的状态。
+约束排除的 1 个步骤结束了规则的路径，并且图表包含它。 TLC 在执行此步骤后检查规则，但不执行该步骤。
 
-## NotThree breaks
-The shortest path has 1 step:
+<a id="notthree-breaks"></a>
+## 没有三断
+最短路径有 1 步：
 0. 0
-1. Bump: 3
+1. 碰撞：3
 
-## NotOdd breaks
-The shortest path has 1 step:
+<a id="notodd-breaks"></a>
+## 不奇怪的休息
+最短路径有 1 步：
 0. 0
-1. Inc: 1
+1. 公司：1
 
-## NotFive breaks
-The shortest path has 5 steps:
+<a id="notfive-breaks"></a>
+## 没有五次休息
+最短路径有 5 步：
 0. 0
-1. Inc: 1
-2. Inc: 2
-3. Inc: 3
-4. Inc: 4
-5. Inc: 5
+1. 公司：1
+2. 公司：2
+3. 公司：3
+4. 公司：4
+5. 公司：5
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 NoDeadlock

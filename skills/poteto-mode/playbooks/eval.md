@@ -1,25 +1,26 @@
-### Eval
+<a id="eval"></a>
+### 评估
 
-**You own the experiment design. Plan, blind, run, synthesize.**
+**您拥有实验设计。计划、盲目、运行、综合。**
 
-**Non-negotiables for blinding:**
+**不可协商的致盲：**
 
-- No `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate`, or `arena` in any directory, file, or prompt the candidate sees.
-- The candidate prompt looks like an organic user request. State the goal, not the meta.
-- No chain-eliciting cues. Don't ask the candidate to list which skills, principles, or files they applied. Ask for design notes generally and grade chain-following from code shape, not self-report.
-- Sanitize directory and slug names. Use project-shaped names a user might pick.
-- Don't tell the candidate other candidates exist.
-- The judge can know it's judging but sees outputs by sanitized label only, never by model name.
-- Comparing two variants: one judge scores both sets in a single pass on one scale, blind to which set each came from.
+- 否 `eval`、`test`、`judge`、`experiment`、`rubric`、`score`、`compare`、`benchmark`、`candidate` 或`arena` 位于考生看到的任何目录、文件或提示中。
+- 候选提示看起来像是一个有机的用户请求。陈述目标，而不是元。
+- 没有连锁引发的线索。不要要求候选项列出他们应用了哪些技能、原则或文件。一般要求设计说明和等级链，遵循代码形状，而不是自我报告。
+- 清理目录和标识名称。使用用户可能选择的项目形状的名称。
+- 不要告诉候选项还有其他候选项存在。
+- 评委可以知道自己正在评判，但只能通过经过净化的标签看到输出，而不能通过模型名称看到输出。
+- 比较两种变体：一名裁判在一个等级上一次通过对两组进行评分，不知道每组来自哪一组。
 
-**Steps:**
+**步骤：**
 
-1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
-2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
-3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
-4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.
-5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. Judge sees outputs by sanitized label and the rubric, never a model name.
-6. **Verify the chain from transcripts, not self-report.** Read each candidate's local transcript in the active workspace's session directory (in Cursor, the `agent-transcripts/` directory the system prompt names. Other harnesses: see **Harness** in SKILL.md). Do not glob across every project's directory. That crosses workspace boundaries and reads private chats from unrelated projects. Look at which files each candidate actually opened. Grade chain-following from the files it really read plus the shape of the code, never from the candidate's own claims.
-7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
+1. **框架。** 说明正在测试什么变体以及什么行为算作成功。仅为评委编写评分标准（3-6 个具体标准）。阻止候选项这样做。
+2. **设置已清理的环境。** 每个候选项的工作目录以及适当的变体。植入有机任务所具有的任何背景：项目框架、候选项自然会阅读的技能。
+3. **创作一个有机提示。** 用户将输入的内容。所测量的内容不会泄漏。
+4. **根据 **arena** 技能的 B 阶段，在不同模型上生成 N 个并行候选对象**。每个候选对象都在其自己的清理目录中工作。对每个人都有相同的提示。根据子代理部分，选择作业的每个子代理的推理级别。仅调度、轮询或打包结果的代理在 `claude-opus-5-5-medium-fast` 上运行。
+5. **根据 **arena** 技能的 C 阶段，在不同的模型系列上生成一名盲目的法官**。法官通过经过净化的标签和标题查看输出，而不是模型名称。
+6. **从成绩单中验证链，而不是自我报告。** 读取活动工作区会话目录中每个候选项的本地成绩单（在 Cursor 中，系统提示符命名的 `agent-transcripts/` 目录。其他运行环境：请参阅 SKILL.md 中的 **运行环境**）。不要遍历每个项目的目录。它跨越工作空间边界并读取不相关项目的私人聊天。查看每个候选项实际打开了哪些文件。成绩链是根据它真正读取的文件加上代码的形状，而不是根据候选项自己的声明。
+7. **亲自阅读每个候选项的输出**。与法官的判决进行比较。分歧意味着模型有偏见或标题不明确。合成。
 
-**Reply:** variant under test, rubric, per-candidate notes, judge's verdict, your synthesis, and a recommendation for whether to promote the variant.
+**回复：** 测试中的变体、标题、每个候选项的注释、法官的判决、您的综合以及是否推广该变体的建议。

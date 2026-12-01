@@ -1,3 +1,5 @@
+// 验证 corpus 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -40,18 +42,22 @@ for (const name of fs.readdirSync(corpus)) {
       },
     );
     assert.equal(r.stderr, "");
+    // 更新机器输出基准时保留中文阅读版，译文需按变更同步维护。
     if (process.env.STATECHART_UPDATE) {
       for (const f of fs.readdirSync(dir))
-        if (/\.(out|exit|dot|mmd|md)$/.test(f)) fs.rmSync(path.join(dir, f));
+        if (/\.(out|exit|dot|mmd)$/.test(f)) fs.rmSync(path.join(dir, f));
       for (const f of fs.readdirSync(tlc)) fs.copyFileSync(path.join(tlc, f), path.join(dir, f));
       for (const f of ["chart.mmd", "report.md"])
-        fs.copyFileSync(path.join(out, f), path.join(dir, f));
+        fs.copyFileSync(
+          path.join(out, f),
+          path.join(dir, f === "report.md" ? "report.expected.txt" : f),
+        );
     }
     const report = read(path.join(out, "report.md"));
     const first = path.join(dir, "verdict-1.exit");
     const plain = fs.existsSync(first) ? Number(read(first)) : 0;
     assert.equal(r.status, plain === 0 ? 0 : [11, 12, 13].includes(plain) ? 1 : 2);
-    assert.equal(report, read(path.join(dir, "report.md")));
+    assert.equal(report, read(path.join(dir, "report.expected.txt")));
     assert.equal(read(path.join(out, "chart.mmd")), read(path.join(dir, "chart.mmd")));
   });
 }

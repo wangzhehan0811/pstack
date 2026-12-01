@@ -1,58 +1,63 @@
 ---
 name: maintain-formal-verification-skill
-description: "Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, and say whether each failure is drift in the verification or a bug in the code. Use for /maintain-formal-verification-skill, \"is the model still true to the code\", or after merges and refactors that touched verified code without rechecking it."
+description: "代码更改后，使项目的形式验证与代码保持一致：找到涉及已验证代码的提交，更新模型、运行环境或属性以描述代码现在的样子，重新运行，并说明每次失败是验证中的漂移还是代码中的错误。用于/maintain-formal-verification-skill，“模型是否仍然符合代码”，或者在合并和重构后触及已验证的代码而不重新检查它。"
 disable-model-invocation: true
 ---
 
-# Maintain a formal verification skill
+<a id="maintain-a-formal-verification-skill"></a>
+# 保持正式的验证技能
 
-A formal check proves a property of what it describes. When the code changes and the verification does not, the check can keep passing while it describes code that no longer exists. That pass is the dangerous case, because it looks like a proof. This skill is the upkeep loop for a verify skill that `/create-formal-verification-skill` generated, or for any project-local skill that runs a model checker, prover, or code-level verifier against named code. The project-local skill handles a change that an agent makes while it uses that skill. This skill handles the changes that skipped it: merges, edits made without the skill, and drift that builds up across many commits.
+正式检查证明其所描述的属性。当代码发生变化而验证没有变化时，检查可以继续通过，同时它描述的代码不再存在。那次通过是危险的情况，因为它看起来像是一个证明。此技能是 `/create-formal-verification-skill` 生成的验证技能的维护循环，或者是针对命名代码运行模型检查器、证明器或代码级验证器的任何项目本地技能的维护循环。项目本地技能处理代理在使用该技能时所做的更改。该技能可以处理跳过它的更改：合并、没有该技能进行的编辑以及在多次提交中积累的漂移。
 
-## Outcomes
+<a id="outcomes"></a>
+## 结果
 
-Give each check one outcome, and say which:
+给每项检查一个结果，并说出哪一个：
 
-- **in sync**: no change since the last sync alters what the check describes, and the check passes.
-- **updated**: the code changed, the verification now describes the new code, and the check passes.
-- **bug**: the verification describes the current code, and the code breaks the property. This is a finding about the code. It is not drift.
-- **blocked**: the check could not be brought back in line or could not run. Say exactly why.
+- **同步**：自上次同步以来没有任何变化改变检查描述的内容，并且检查通过。
+- **更新**：代码已更改，验证现在描述了新代码，并且检查通过。
+- **bug**：验证描述了当前代码，该代码破坏了属性。这是关于代码的发现。这不是漂移。
+- **阻止**：检查无法返回队列或无法运行。确切地说出原因。
 
-A check can be both updated and bug: the update makes the verification describe the code again, and then the property fails on it.
+检查可以同时更新和错误：更新使验证再次描述代码，然后属性在其上失败。
 
-## Edit scope
+<a id="edit-scope"></a>
+## 编辑范围
 
-Edit only the verification: models, harnesses, property files, and the verify skill itself. Never edit product code during a run, unless the user asks you to. When a property fails on the current code, do not weaken the property or the model to make it pass. Report the failure.
+仅编辑验证：模型、运行环境、属性文件和验证技能本身。切勿在运行期间编辑产品代码，除非用户要求您这样做。当某个属性在当前代码上失败时，不要削弱该属性或模型以使其通过。报告失败。
 
-## Pass
+<a id="pass"></a>
+## 维护流程
 
-1. **Find the checks.** A verify skill has no fixed name, so find it by what it does: a project skill that runs a model checker, a prover, or another verifier against named code. Read each one you find, or the one the user named. For each check, collect the property, the code it covers, the bounds and assumptions, the command that runs it, and the commit where it was last confirmed to describe the code. If no verify skill exists, stop and point at `/create-formal-verification-skill`. If the skill does not record a sync commit, use the last commit that changed the verification files, and say that you did.
+1. **查找检查。** 验证技能没有固定名称，因此可以通过其功能来查找它：针对命名代码运行模型检查器、证明器或另一个验证器的项目技能。阅读您找到的每一篇或用户命名的一篇。对于每次检查，收集属性、它涵盖的代码、边界和假设、运行它的命令以及最后确认描述代码的提交。如果不存在验证技能，则停止并指向 `/create-formal-verification-skill`。如果技能未记录同步提交，请使用更改验证文件的最后一次提交，并说明您已记录。
 
-2. **Run it as it is.** Run each check once before you change anything, and record the result. A pass here does not tell you that the code is correct. It tells you that the old description still holds. A failure here can be drift or a bug. Do not decide which until step 5.
+2. **按原样运行。** 在更改任何内容之前运行每项检查一次，并记录结果。这里的通过并不能告诉你代码是正确的。它告诉您旧的描述仍然有效。这里的失败可能是漂移或错误。在第 5 步之前不要决定。
 
-3. **Read every change to covered code.** Diff the covered files from the sync commit to the current commit, and read each commit message. Also look for code that moved: a covered function that is renamed, split, or moved to another file is still covered code. Also look for new code that touches the state that a check guards, such as a new function that writes the same fields. For each change, decide which of these it is:
-   - **No effect.** The change does not alter anything the verification describes, such as formatting, comments, or code paths that the verification does not cover. Check this against the model or harness, not against the commit message.
-   - **The verification no longer describes the code.** A step that was one indivisible action is now two, a branch was added or removed, a check moved, a new path reaches the guarded state, or a value now has a different range. The model or harness must change.
-   - **The promise changed on purpose.** The change alters what the code promises, and evidence in the change says that this is intended: the doc comment, the tests, the changelog, or the commit message. The property must change, and you must cite that evidence.
-   - **The promise may be broken.** The code changed, and no evidence says that the promise changed. Treat a failure that follows as a bug candidate.
+3. **读取对覆盖代码的每个更改。** 将覆盖文件从同步提交与当前提交进行比较，并读取每个提交消息。还要查找已移动的代码：重命名、拆分或移动到另一个文件的覆盖函数仍然是覆盖代码。还要查找涉及检查保护的状态的新代码，例如写入相同字段的新函数。对于每个更改，请确定它是以下哪一个：
+   - **无效。** 更改不会更改验证所描述的任何内容，例如验证未涵盖的格式、注释或代码路径。根据模型或运行环境检查这一点，而不是根据提交消息。
+   - **验证不再描述代码。** 一个不可分割的操作步骤现在变成了两个，添加或删除了一个分支，移动了一个检查，一条新路径达到了受保护状态，或者一个值现在具有了不同的范围。模型或运行环境必须改变。
+   - **故意更改承诺。** 该更改改变了代码的承诺，并且更改中的证据表明这是有意的：文档注释、测试、更改日志或提交消息。财产必须改变，并且您必须引用该证据。
+   - **承诺可能会被打破。** 代码发生了变化，并且没有证据表明承诺发生了变化。将随后发生的故障视为候选错误。
 
-4. **Update from the code, not from the result.** Change the model or harness so that each changed part again points to code that a reviewer can open, and keep one indivisible step in the code as one step in the verification. Write the update from the code before you rerun, and do not shape it by what makes the check pass. Change a property only for a promise that changed on purpose. Write down the old wording, the new wording, and the evidence. Keep the bounds unless the change makes them wrong. If you must reduce a bound, say so in the report.
+4. **从代码更新，而不是从结果更新。** 更改模型或运行环境，使每个更改的部分再次指向审阅者可以打开的代码，并保留代码中不可分割的一步作为验证的一步。在重新运行之前编写代码更新，并且不要根据检查通过的内容来调整它。只为了故意改变的承诺而改变财产。写下旧的措辞、新的措辞和证据。保持界限，除非改变使它们出错。如果您必须减少界限，请在报告中说明。
 
-5. **Rerun and judge each result.**
-   - **Pass:** the check can now pass on a description that has lost the ability to fail. Break the new code the way the property guards against, such as removing a new check or reordering a new step, and confirm that the check catches it. Then drop the break.
-   - **Fail:** replay the counterexample against the real code, step by step. If a step cannot happen in the code, the verification is wrong. Fix the verification, and say what was wrong. If every step can happen, it is a bug. Name the commit that introduced it, tell the counterexample as a sequence of steps in the code's own words, and state the harm in one sentence. If a cheap test or reproduction against the real code shows the bug, add it to the report as evidence. Do not commit it to the product code.
+5. **重新运行并判断每个结果。**
+   - **通过：** 检查现在可以传递已失去失败能力的描述。以属性防范的方式破坏新代码，例如删除新检查或重新排序新步骤，并确认检查捕获它。然后放下休息。
+   - **失败：**根据真实代码逐步重放反例。如果代码中某个步骤无法发生，则验证是错误的。修复验证，并说出问题所在。如果每一步都可以发生，那么它就是一个错误。命名引入它的提交，用代码自己的语言将反例描述为一系列步骤，并用一句话说明危害。如果针对真实代码的廉价测试或复制显示了该错误，请将其添加到报告中作为证据。不要将其提交到产品代码中。
 
-6. **Update the verify skill.** Update the code that each check covers, the commands, the bounds, the assumptions, and the sync commit. Set the sync commit to the commit that you checked. Do not move the sync commit for a blocked check, and say so in the report. Then follow the verify skill once as the next agent would, so that you know its steps still run.
+6. **更新验证技能。**更新每次检查涵盖的代码、命令、边界、假设和同步提交。将同步提交设置为您检查的提交。不要移动同步提交以进行阻止的检查，并在报告中说明。然后像下一个代理一样遵循验证技能一次，以便您知道其步骤仍在运行。
 
-## Report
+<a id="report"></a>
+## 报告
 
-Tell the user, for each check:
+对于每项检查，告诉用户：
 
-- the outcome, and the commits that you read;
-- what changed in the verification and why, with a short reason for each change: the code changed shape, or the promise changed on purpose (with the evidence);
-- the rerun result, and the break that you used to show the updated check can still fail;
-- each bug, in plain words: the counterexample as steps in the code's words, the harm, and the commit that introduced it;
-- what the verification still does not cover, including new code that it should cover and does not.
+- 结果以及您阅读的提交；
+- 验证中发生了什么变化以及原因，每次变化都有一个简短的原因：代码改变了形状，或者故意改变了承诺（有证据）；
+- 重新运行结果，以及用于显示更新检查的中断仍然可能失败；
+- 每个错误，用简单的话来说：反例作为代码中的步骤、危害以及引入它的提交；
+- 验证仍然没有涵盖的内容，包括它应该涵盖和没有涵盖的新代码。
 
-Say outright which failures were drift in the verification and which were bugs in the code. For a check that passed before you updated it and fails after, say that the old pass was on a stale description.
+直接说出哪些失败是验证中的偏差，哪些是代码中的错误。对于在更新之前通过但在更新之后失败的检查，请假设旧通行证的描述已过时。
 
-Put the verification updates in a change of their own, separate from any product fix.
+将验证更新放在自己的更改中，与任何产品修复分开。

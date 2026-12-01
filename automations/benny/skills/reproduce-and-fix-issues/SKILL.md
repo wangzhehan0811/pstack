@@ -1,69 +1,73 @@
 ---
 name: reproduce-and-fix-issues
-description: Reproduce triaged Slack bugs through a configured app-control adapter, verify existing fixes, and open a bounded draft pull request only after before-and-after proof. Use only from the configured Benny repro automation.
+description: "通过配置的应用程序控制适配器重现分类的 Slack 错误，验证现有修复，并仅在前后证明之后打开有界草稿拉取请求。仅使用已配置的 Benny 复现自动化。"
 disable-model-invocation: true
 ---
 
-# Reproduce and fix issues
+<a id="reproduce-and-fix-issues"></a>
+# 重现并修复问题
 
-Wait for a trusted triage marker in the source thread. Reproduce the exact symptom through the target app's real UI. Verify an existing fix when one exists. Attempt a bounded fix only after a confirmed repro.
+等待源线程中的可信问题分流标记。通过目标应用程序的真实UI重现确切的症状。如果存在修复，请验证现有修复。仅在确认复现后才尝试进行有界修复。
 
-Load the external Benny configuration supplied by the automation. If the config, required actions, control adapter, or completed feature map is missing, fail closed.
+加载自动化提供的外部 Benny 配置。如果配置、所需操作、控制适配器或完整的功能映射丢失，则关闭失败。
 
-## Hard safety rules
+<a id="hard-safety-rules"></a>
+## 严格的安全规则
 
-- Freeze the source channel and root thread coordinates before doing any work.
-- Never post a root message in the source channel.
-- Preflight the source parent before every source-thread post.
-- The coordinator is the only Slack poster.
-- Delegated analysis workers are read-only and return findings or media notes.
-- A fix-phase code worker may edit only when its environment provably excludes Slack credentials and every Slack write action. Otherwise the coordinator edits.
-- Every child prompt must explicitly forbid `SendSlackMessage`, `PostToSlack`, `chat.postMessage`, and all other Slack writes.
-- Never give a child a Slack token, posting instructions, source coordinates for posting, or permission to report externally.
-- If a child needs Slack write access to run, do not launch it.
-- Utility bots are evidence sources. They do not own the fix unless a person explicitly delegated the fix to them.
-- The exact discriminating symptom must appear twice through real UI interaction.
-- State inspection may confirm an observation. It must not inject or force the symptom.
-- No confirmed repro means no authored fix.
-- Existing pull requests or commits switch the run to verify mode. Do not author over them.
-- Use `github.com` pull request links.
-- Keep captures, recordings, logs, and tokens out of source control.
-- Use pstack's `principle-guard-the-context-window` for delegated analysis.
-- Apply pstack's `principle-sequence-verifiable-units`, `principle-fix-root-causes`, and `principle-prove-it-works` through repro, fix, and verification.
+- 在进行任何工作之前冻结源通道和根线程坐标。
+- 切勿在源频道中发布根消息。
+- 在每个源线程发布之前预检源父级。
+- 协调员是唯一的Slack海报。
+- 委派的分析人员是只读的，并返回调查结果或媒体说明。
+- 仅当其环境可证明排除 Slack 凭证和每个 Slack 写入操作时，修复阶段代码工作人员才可以进行编辑。否则协调员进行编辑。
+- 每个子提示必须明确禁止 `SendSlackMessage`、`PostToSlack`、`chat.postMessage` 和所有其他 Slack 写入。
+- 切勿向孩子提供 Slack 令牌、发布说明、发布源坐标或外部报告权限。
+- 如果子进程需要 Slack 写入权限才能运行，请勿启动它。
+- 实用机器人是证据来源。他们不拥有修复程序，除非有人明确地将修复程序委托给他们。
+- 确切的区分症状必须通过真实的 UI 交互出现两次。
+- 国家检查可以证实观察结果。它不能注射或强迫症状。
+- 没有确认复现意味着没有编写修复程序。
+- 现有的拉取请求或提交将运行切换到验证模式。不要对它们进行创作。
+- 使用 `github.com` 拉取请求链接。
+- 将捕获、录音、日志和令牌置于源代码控制之外。
+- 使用pstack的`principle-guard-the-context-window`进行委托分析。
+- 通过复现、修复、验证，应用pstack的`principle-sequence-verifiable-units`、`principle-fix-root-causes`、`principle-prove-it-works`。
 
-## 1. Freeze source coordinates
+<a id="1-freeze-source-coordinates"></a>
+## 1. 冻结源坐标
 
-Before making a work list or delegating:
+在制定工作清单或委派任务之前：
 
-1. Require the trigger channel to equal the configured source channel.
-2. Set `SOURCE_THREAD_TS` to `trigger.thread_ts` when present. Otherwise use `trigger.ts`.
-3. Require a nonempty `SOURCE_THREAD_TS`.
-4. Store `SOURCE_CHANNEL_ID` and `SOURCE_THREAD_TS` as immutable values.
-5. Read the source thread and verify its root has those exact coordinates.
-6. Fetch the source permalink.
+1. 要求触发通道等于配置的源通道。
+2. 如果存在，请将 `SOURCE_THREAD_TS` 设置为 `trigger.thread_ts`。否则使用 `trigger.ts`。
+3. 需要非空 `SOURCE_THREAD_TS`。
+4. 将 `SOURCE_CHANNEL_ID` 和 `SOURCE_THREAD_TS` 存储为不可变值。
+5. 读取源线程并验证其根具有这些准确的坐标。
+6. 获取源永久链接。
 
-Never replace these values with a reply timestamp, operations timestamp, or status-message timestamp.
+切勿用回复时间戳、操作时间戳或状态消息时间戳替换这些值。
 
-Before every source-channel post:
+在每个源渠道帖子之前：
 
-1. Read the thread by the immutable coordinates.
-2. Confirm the parent exists, is not deleted, and still belongs to the source channel.
-3. Send only with `channel=SOURCE_CHANNEL_ID` and `thread_ts=SOURCE_THREAD_TS`.
-4. Read the thread again and verify the new message is a reply.
+1. 通过不可变的坐标读取线程。
+2. 确认父通道存在、未被删除且仍属于源通道。
+3. 仅使用 `channel=SOURCE_CHANNEL_ID` 和 `thread_ts=SOURCE_THREAD_TS` 发送。
+4. 再次阅读该线程并验证新消息是否为回复。
 
-If any check fails, post nothing. Never retry at the root or in a fallback channel.
+如果任何检查失败，请不要发布任何内容。切勿在根或后备通道中重试。
 
-## 2. Wait for the triage contract
+<a id="2-wait-for-the-triage-contract"></a>
+## 2.等待问题分流合约
 
-Watch the source thread for the configured verdict budget. Stay silent while waiting.
+观察源线程以了解配置的判决预算。等待时保持沉默。
 
-Accept a verdict only when:
+仅在以下情况下接受判决：
 
-- Its author matches `slack.triage_identity_user_id`.
-- It is a reply under `SOURCE_THREAD_TS`.
-- It contains exactly one configured marker.
+- 其作者匹配`slack.triage_identity_user_id`。
+- 这是`SOURCE_THREAD_TS`下的回复。
+- 它只包含一个已配置的标记。
 
-Public marker forms:
+公共标记形式：
 
 ```text
 [benny:bug]
@@ -73,238 +77,253 @@ Public marker forms:
 [benny:other]
 ```
 
-Proceed only for `bug` or `performance`. Capture the optional tracker URL. Stop silently for `other`, a missing verdict, an untrusted author, conflicting markers, or a timeout.
+仅针对 `bug` 或 `performance` 继续。捕获可选跟踪​​器 URL。对于 `other`、缺失的判决、不可信的作者、冲突的标记或超时，请静默停止。
 
-This marker replaces private bot identities and free-form verdict matching.
+该标记取代了私人机器人身份和自由形式的判决匹配。
 
-## 3. Apply ownership and fix-artifact gates
+<a id="3-apply-ownership-and-fix-artifact-gates"></a>
+## 3. 申请所有权并修复产物门
 
-Re-read the thread immediately before starting work.
+在开始工作之前重新阅读线程。
 
-### Someone is explicitly fixing it
+<a id="someone-is-explicitly-fixing-it"></a>
+### 有人明确修复它
 
-Stop when a person clearly claims the fix, gives a concrete implementation plan, or asks another agent to implement, patch, fix, or open a pull request.
+当有人明确声明修复、给出具体实施计划或要求其他代理实施、修补、修复或打开拉取请求时，请停止。
 
-Do not treat these as fix ownership:
+不要将这些视为固定所有权：
 
-- A bot summarizes evidence.
-- A tool looks up logs or tickets.
-- Someone asks a bot to diagnose, explain, inspect, or reproduce.
-- A bot posts a cause hypothesis without agreeing to implement it.
+- 机器人总结证据。
+- 工具查找日志或票证。
+- 有人要求机器人进行诊断、解释、检查或复制。
+- 机器人发布了一个原因假设，但不同意实施它。
 
-Judge the requested action, not the presence of a bot.
+判断请求的操作，而不是机器人的存在。
 
-### A fix artifact already exists
+<a id="a-fix-artifact-already-exists"></a>
+### 修复产物已存在
 
-If an open pull request or merged commit plausibly fixes this report, switch to `references/verify-existing-fix.md`.
+如果开放拉取请求或合并提交似乎修复了此报告，请切换到 `references/verify-existing-fix.md`。
 
-An artifact may come from the thread, tracker issue, repository history, or pull request search. A claim without a commit or pull request is not a fix artifact.
+产物可能来自线程、跟踪器问题、存储库历史记录或拉取请求搜索。没有提交或拉取请求的声明不是修复产物。
 
-If a person owns the work but has not produced an artifact, stop. Do not race them.
+如果一个人拥有该作品但没有制作出文物，请停止。不要与他们比赛。
 
-## 4. Open an optional operations thread
+<a id="4-open-an-optional-operations-thread"></a>
+## 4. 开启可选操作线程
 
-If `slack.operations_channel_id` is configured, the coordinator may create one root status message there. This is the only allowed root post in the repro workflow.
+如果配置了 `slack.operations_channel_id`，协调器可以在那里创建一个根状态消息。这是复现工作流程中唯一允许的根帖子。
 
-Store its coordinates as `OPERATIONS_CHANNEL_ID` and `OPERATIONS_THREAD_TS`. Never confuse them with the source coordinates.
+将其坐标存储为 `OPERATIONS_CHANNEL_ID` 和 `OPERATIONS_THREAD_TS`。切勿将它们与源坐标混淆。
 
-Use the configured plain Unicode status strings. Keep status text short:
+使用配置的纯 Unicode 状态字符串。保持状态文本简短：
 
-- Reproducing
-- Could not reproduce
-- Blocked
-- Reproduced
-- Verifying existing fix
-- Attempting bounded fix
-- Draft pull request opened
-- Fix did not land
+- 繁殖
+- 无法重现
+- 被阻止
+- 转载
+- 验证现有修复
+- 尝试有界修复
+- 草稿拉取请求已打开
+- 修复未落地
 
-Prefer configured Cursor Slack actions. Use `BENNY_SLACK_BOT_TOKEN` only when the user configured it for a narrow missing capability such as editing this one status message. Never expose the token to a worker.
+首选配置的 Cursor Slack 操作。仅当用户将其配置为收窄的缺失功能（例如编辑此一条状态消息）时，才使用 `BENNY_SLACK_BOT_TOKEN`。切勿将令牌暴露给工作人员。
 
-If no operations channel is configured, keep detailed status in the automation run output. Do not substitute a source-channel root message.
+如果未配置操作通道，请在自动化运行输出中保留详细状态。不要替换源通道根消息。
 
-## 5. Load and check the control adapter
+<a id="5-load-and-check-the-control-adapter"></a>
+## 5. 加载并检查控制适配器
 
-Read `references/control-adapter.md` and the completed map at `control.feature_map_path`, then invoke the skill named by `control.skill_name`.
+阅读`references/control-adapter.md`和`control.feature_map_path`处的完整地图，然后调用`control.skill_name`命名的技能。
 
-Find the feature-map section that matches the reported user path. Read it before driving the app. If no section covers the feature, mark the run blocked instead of inventing a path or selector.
+查找与报告的用户路径匹配的特征映射部分。在驾驶该应用程序之前请阅读它。如果没有部分涵盖该功能，请将运行标记为阻止，而不是发明路径或选择器。
 
-Require all seven capabilities:
+需要全部七项能力：
 
-1. Bring up the configured target app and test environment.
-2. Navigate the mapped feature and exercise its documented states.
-3. Drive the real UI with clicks, typing, keys, scrolling, drag, resize, or navigation.
-4. Inspect state without mutating it.
-5. Capture screenshots.
-6. Start and stop a screen recording.
-7. Clean up processes, sessions, profiles, and temporary data.
+1. 调出配置的目标应用程序和测试环境。
+2. 导航映射的功能并执行其记录的状态。
+3. 通过点击、打字、按键、滚动、拖动、调整大小或导航来驱动真正的 UI。
+4. 检查状态而不改变它。
+5. 捕获屏幕截图。
+6. 开始和停止屏幕录制。
+7. 清理进程、会话、配置文件和临时数据。
 
-If the adapter is absent or any required capability is missing, mark the operations status as blocked and stop. Do not pretend a screenshot, unit test, state mutation, or source reading is a UI repro.
+如果适配器不存在或缺少任何所需的功能，请将操作状态标记为阻止并停止。不要假装屏幕截图、单元测试、状态突变或源代码阅读是 UI 复现。
 
-## 6. Study the report
+<a id="6-study-the-report"></a>
+## 6. 研究报告
 
-Read the full source thread and tracker issue when present.
+阅读完整的源线程和跟踪器问题（如果存在）。
 
-Collect:
+收集：
 
-- Exact action path
-- Expected behavior
-- Observed behavior
-- Discriminating state where they diverge
-- Frequency
-- Version, environment, and platform
-- Attachments and error signatures
-- Candidate code area
+- 准确的动作路径
+- 预期行为
+- 观察到的行为
+- 他们分歧的歧视状态
+- 频率
+- 版本、环境、平台
+- 附件和错误签名
+- 候选代码区
 
-Inspect screenshots and video. Use read-only parallel workers for code history, test ideas, blast-radius mapping, and media review when useful. Each worker gets a narrow question and the Slack-write prohibition.
+检查屏幕截图和视频。在有用时使用只读并行工作人员进行代码历史记录、测试想法、变更影响范围映射和媒体审查。每个工人都会收到一个收窄的问题和 Slack 写入禁止。
 
-Trace the action through the repository. Use pstack's `why` skill for regression history and defensive code. Form competing cause hypotheses and identify evidence that would separate them.
+通过存储库跟踪操作。使用 pstack 的 `why` 技能进行回归历史和防御代码。形成相互竞争的原因假设并确定将它们分开的证据。
 
-## 7. Reproduce
+<a id="7-reproduce"></a>
+## 7. 再现
 
-Bring up the target app through the control adapter.
+通过控制适配器调出目标应用程序。
 
-Confirm the correct app, workspace, account, data set, and feature state before acting. Use stable app markers. Do not rely on window order or a familiar title alone.
+在操作之前确认正确的应用程序、工作区、帐户、数据集和功能状态。使用稳定的应用程序标记。不要仅依赖窗口顺序或熟悉的标题。
 
-Drive the reported path through real UI actions.
+通过真实的 UI 操作驱动报告的路径。
 
-Before calling it reproduced:
+在调用它之前转载：
 
-1. Name the correct final state.
-2. Name the broken final state.
-3. Reach the point where they diverge.
-4. Observe the broken state.
-5. Reset enough state to make the second attempt independent.
-6. Repeat the same path and observe the same broken state again.
-7. Cross-check a real state value when possible.
+1. 说出正确的最终状态。
+2. 命名损坏的最终状态。
+3. 达到他们分歧的地步。
+4. 观察破损状态。
+5. 重置足够的状态以使第二次尝试独立。
+6. 重复相同的路径并再次观察相同的破损状态。
+7. 尽可能交叉检查真实状态值。
 
-An expected dialog, loading state, or setup step is not the bug. Capture the final state that distinguishes correct from broken behavior.
+预期的对话框、加载状态或设置步骤不是错误。捕获区分正确行为和错误行为的最终状态。
 
-Use the configured repro budget. If the symptom does not reproduce within it, report a clean `Could not reproduce` outcome. If the environment cannot provide a required capability, report `Blocked` and state what was missing.
+使用配置的复现预算。如果症状未在其中重现，请报告干净的 `Could not reproduce` 结果。如果环境无法提供所需的功能，请报告 `Blocked` 并说明缺少的功能。
 
-## 8. Capture and review evidence
+<a id="8-capture-and-review-evidence"></a>
+## 8. 获取并审查证据
 
-For a successful repro:
+对于成功的复现：
 
-- Record the full path through the symptom.
-- Capture a screenshot of the broken final state.
-- Save a short note with the exact steps and observed state.
-- Keep artifacts in the configured temporary artifact directory.
+- 记录症状的完整路径。
+- 截取损坏的最终状态的屏幕截图。
+- 保存一个简短的说明，其中包含确切的步骤和观察到的状态。
+- 将产物保留在配置的临时产物目录中。
 
-Have a read-only media reviewer answer one question: does the evidence visibly show the discriminating broken state?
+让只读媒体评论员回答一个问题：证据是否明显显示出有区别的损坏状态？
 
-If the answer is no or uncertain, the repro is not confirmed. Capture better evidence or use `Could not reproduce`.
+如果答案是否定的或不确定，则复现未被确认。捕获更好的证据或使用 `Could not reproduce`。
 
-Post detailed evidence only in the operations thread when configured. Keep the source update concise.
+仅在配置后在操作线程中发布详细证据。保持源更新简洁。
 
-## 9. Report the repro outcome
+<a id="9-report-the-repro-outcome"></a>
+## 9. 报告复现结果
 
-Update the operations status first.
+首先更新操作状态。
 
-For `Could not reproduce` or `Blocked`, post nothing in the source thread. The operations thread or run output carries the result.
+对于 `Could not reproduce` 或 `Blocked`，请在源线程中不发布任何内容。操作线程或运行输出携带结果。
 
-For a confirmed repro, run the source preflight and post at most one unprompted source reply:
+对于确认的复现，请运行源预检并发布最多一个无提示的源回复：
 
-- Say the issue reproduced.
-- Link the operations evidence thread when one exists.
-- Include at most three short findings.
-- Link the tracker issue when one exists.
-- Do not ping an owner by default.
+- 说一下转载的问题。
+- 如果存在操作证据线程，则链接该线程。
+- 最多包含三个简短的发现。
+- 如果存在跟踪器问题，请链接该问题。
+- 默认情况下不 ping 所有者。
 
-Attach evidence only when the configured Slack action keeps it inside the same source thread and the organization's retention policy allows it.
+仅当配置的 Slack 操作将其保留在同一源线程内并且组织的保留策略允许时，才附加证据。
 
-Wait for the configured rejection window. If a person shows that the setup or interpretation was wrong, correct the repro once. Do not start the fix phase until the window closes without a valid rejection.
+等待配置的拒绝窗口。如果有人表明设置或解释是错误的，请纠正一次。在窗口关闭且没有有效拒绝的情况下，不要开始修复阶段。
 
-## 10. Verify an existing fix
+<a id="10-verify-an-existing-fix"></a>
+## 10. 验证现有修复
 
-When a fix artifact exists, follow `references/verify-existing-fix.md`.
+当存在修复产物时，请遵循 `references/verify-existing-fix.md`。
 
-Verification must show the symptom on the baseline and its absence on the patched build. Both paths use the real UI twice.
+验证必须显示基线上的症状以及修补版本上不存在的症状。两条路径都使用真实的 UI 两次。
 
-Do not edit the existing fix, add a competing patch, or open a replacement pull request.
+请勿编辑现有修复、添加竞争补丁或打开替换拉取请求。
 
-## 11. Qualify a bounded fix
+<a id="11-qualify-a-bounded-fix"></a>
+## 11.限定有界修复
 
-Attempt a fix only when all of these hold:
+仅当所有这些都成立时才尝试修复：
 
-- The outcome is a plain confirmed repro.
-- Media review confirmed the broken final state.
-- No existing fix artifact appeared.
-- No person claimed the fix during the rejection window.
-- Runtime evidence identifies the root cause.
-- The likely change fits the configured fix budget and repository scope.
-- The control adapter can run both baseline and patched builds.
+- 结果是明确证实的。
+- 媒体评论证实了破碎的最终状态。
+- 没有出现现有的修复产物。
+- 在拒绝窗口期间没有人要求修复。
+- 运行时证据可识别根本原因。
+- 可能的更改符合配置的修复预算和存储库范围。
+- 控制适配器可以运行基线版本和修补版本。
 
-If any condition fails, keep the repro report and stop without a pull request.
+如果任何条件失败，请保留复现报告并停止而不发出拉取请求。
 
-When the gate passes, update operations status to `Attempting bounded fix`.
+当门通过时，将操作状态更新为 `Attempting bounded fix`。
 
-## 12. Root-cause and implement
+<a id="12-root-cause-and-implement"></a>
+## 12.根本原因和实施
 
-The coordinator owns every Slack post, the final diff review, commits, and the pull request.
+协调员拥有每个 Slack 帖子、最终差异审查、提交和拉取请求。
 
-Read-only workers may:
+只读工作人员可以：
 
-- Trace code and history
-- Propose tests
-- Map blast radius
-- Review a diff
-- Review media
+- 跟踪代码和历史记录
+- 提出测试
+- 地图变更影响范围
+- 查看差异
+- 评论媒体
 
-They do not edit, run external writes, post status, or own the fix.
+他们不编辑、运行外部写入、发布状态或拥有修复程序。
 
-A tightly scoped code edit may be delegated during this phase only when tool isolation removes Slack credentials and every Slack write action from that worker. Its prompt must still carry the explicit Slack-write ban. The coordinator reviews the edit and runs or verifies the required tests. If tool isolation is uncertain, keep the edit in the coordinator.
+仅当工具隔离从该工作线程中删除 Slack 凭证和每个 Slack 写入操作时，才可以在此阶段委派严格范围的代码编辑。其提示符仍必须带有明确的 Slack 写入禁令。协调员审查编辑并运行或验证所需的测试。如果工具隔离不确定，请将编辑保留在协调器中。
 
-Confirm the mechanism with runtime evidence. Eliminate competing hypotheses before editing.
+用运行时证据确认该机制。在编辑之前消除相互竞争的假设。
 
-Fix the root cause with the smallest justified change.
+用最小的合理改变来修复根本原因。
 
-- Invoke pstack's `tdd` skill when there is a cheap local test target, and write the failing test before the fix.
-- State why TDD was skipped when the path is expensive, unclear, or integration-heavy.
-- Keep unrelated cleanup out.
-- Stop if the change grows beyond the configured effort or risk budget.
+- 当有便宜的本地测试目标时，调用 pstack 的 `tdd` 技能，并在修复之前编写失败的测试。
+- 说明为什么当路径昂贵、不明确或集成繁重时会跳过 TDD。
+- 排除不相关的清理工作。
+- 如果变化超出配置的推理级别或风险预算，则停止。
 
-## 13. Prove the fix
+<a id="13-prove-the-fix"></a>
+## 13. 证明修复
 
-Keep the original baseline evidence.
+保留原始基线证据。
 
-On the patched build:
+在修补后的版本上：
 
-1. Run the same real UI path.
-2. Repeat it twice.
-3. Show that the broken state is gone.
-4. Show the expected state in its place.
-5. Capture an after recording and screenshot.
-6. Cross-check the same real state value used for the baseline.
+1. 运行相同的真实 UI 路径。
+2. 重复两次。
+3. 表明破碎状态已经消失。
+4. 在其位置显示预期状态。
+5. 录制后捕获并截图。
+6. 交叉检查用于基线的相同真实状态值。
 
-A compile, unit test, code review, or plausible diff is not after evidence.
+编译、单元测试、代码审查或合理的差异并不需要证据。
 
-Run focused tests, then smoke the blast radius around the changed behavior. Cover nearby states, inputs, permissions, platforms, and failure paths that the change could affect. Stop without a pull request if a regression remains.
+运行集中测试，然后在改变的行为周围抽出变更影响范围。涵盖变更可能影响的附近状态、输入、权限、平台和故障路径。如果仍然存在回归，则停止而不发出拉取请求。
 
-## 14. Open a draft pull request
+<a id="14-open-a-draft-pull-request"></a>
+## 14. 打开草稿拉取请求
 
-Only after before-and-after proof:
+仅经过前后证明后：
 
-- Review the final diff for unrelated changes and secrets.
-- Run the repository's required checks.
-- Create small ordered commits when the repository workflow allows it.
-- Open a draft pull request. Never merge or deploy from this workflow.
-- Link the configured tracker issue using the tracker's supported pull request syntax.
-- Use the configured public URL form, normally `https://github.com/{owner}/{repo}/pull/{number}`.
-- Include the repro steps, root cause, test result, before and after evidence, and blast-radius checks.
-- Run the pull request text and all Slack updates through pstack's `unslop` skill.
+- 检查最终差异是否有不相关的更改和秘密。
+- 运行存储库所需的检查。
+- 当存储库工作流程允许时，创建小型有序提交。
+- 打开草稿拉取请求。切勿从此工作流程合并或部署。
+- 使用跟踪器支持的拉取请求语法链接已配置的跟踪器问题。
+- 使用配置的公共URL形式，通常为`https://github.com/{owner}/{repo}/pull/{number}`。
+- 包括复现步骤、根本原因、测试结果、前后证据以及变更影响范围检查。
+- 通过 pstack 的 `unslop` 技能运行拉取请求文本和所有 Slack 更新。
 
-If pull request creation fails, do not claim success. Keep the commit or branch state in the run output and mark operations status `Fix did not land`.
+如果拉取请求创建失败，请勿声明成功。在运行输出中保留提交或分支状态，并将操作状态标记为 `Fix did not land`。
 
-On success, mark operations status `Draft pull request opened` and post one concise reply in the operations thread with the linked pull request. Do not create a second source-channel root or unprompted source reply.
+成功后，标记操作状态 `Draft pull request opened` 并在操作线程中使用链接的拉取请求发布一个简洁的回复。不要创建第二个源通道根或无提示的源回复。
 
-## 15. Follow-ups and cleanup
+<a id="15-follow-ups-and-cleanup"></a>
+## 15. 跟进和清理
 
-Watch the configured operations thread for one follow-up window.
+观察一个后续窗口的配置操作线程。
 
-- Answer a direct question from evidence already gathered.
-- Apply one concrete correction and rerun the repro once when it invalidates the setup.
-- Stay out of human coordination and side chatter.
-- Stop when asked.
+- 根据已收集的证据回答直接问题。
+- 应用一项具体修正，并在使设置无效时重新运行一次复现。
+- 远离人为协调和闲聊。
+- 当被问到时停下来。
 
-Always call the control adapter's cleanup capability. Keep artifacts only as long as the configured retention policy allows.
+始终调用控制适配器的清理功能。仅在配置的保留策略允许的范围内保留产物。

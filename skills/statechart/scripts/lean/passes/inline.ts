@@ -1,3 +1,5 @@
+// 将适合内联的证明步骤并入所属块。
+
 import {
   type Block,
   type Goal,
@@ -9,6 +11,7 @@ import {
   type StepId,
 } from "../ir.ts";
 
+// 将符合条件的证明块内联（inlineBlocks）。
 export function inlineBlocks(input: { roots: RootBlock[]; script: Script }): RootBlock[] {
   const { roots, script } = input;
   const goalById = new Map<GoalId, Goal>();

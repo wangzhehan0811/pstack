@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// java 模块：提供状态图测试使用的辅助能力。
+
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

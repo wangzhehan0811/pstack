@@ -1,3 +1,5 @@
+// 清理检查任务遗留的临时资源。
+
 import fs from "node:fs";
 import { finished } from "node:stream/promises";
 import { killGroup } from "./kill.ts";

@@ -1,169 +1,181 @@
-# Control-adapter contract
+<a id="control-adapter-contract"></a>
+# 控制适配器合同
 
-Benny does not know how to start or drive every app. The user must configure one control skill or adapter that implements this contract for the target app.
+Benny 不知道如何启动或驱动每个应用程序。用户必须配置一项控制技能或适配器来为目标应用程序实现此合同。
 
-Set its skill name in `control.skill_name`.
+将其技能名称设置为`control.skill_name`。
 
-Set the completed user-facing feature map path in `control.feature_map_path`. Copy and fill [`feature-map.example.md`](./feature-map.example.md) outside `.cursor/automations/benny/` instead of editing the copied example.
+在 `control.feature_map_path` 中设置完成的面向用户的特征图路径。在 `.cursor/automations/benny/` 之外复制并填充 [`feature-map.example.md`](./feature-map.example.md)，而不是编辑复制的示例。
 
-If the skill, feature map, or a required capability is absent, ambiguous, or incomplete, repro and fix work must fail closed.
+如果技能、特征图或所需的能力不存在、不明确或不完整，则复现和修复工作必须失败。
 
-## Required capabilities
+<a id="required-capabilities"></a>
+## 所需能力
 
-### Bring up
+<a id="bring-up"></a>
+### 提出
 
-Start the requested app revision in the requested test environment.
+在请求的测试环境中启动请求的应用程序修订版。
 
-Input:
+输入：
 
-- Repository and revision
-- Build or start mode
-- Workspace, account, fixture, and feature-state requirements
-- Artifact directory
-- Completed feature-map path
+- 存储库和修订
+- 构建或启动模式
+- 工作空间、帐户、固定装置和功能状态要求
+- 神器目录
+- 完成的特征图路径
 
-Return:
+返回：
 
-- Session identifier
-- How the adapter confirmed the correct app and environment
-- Stable app markers
-- Running process or target details needed by later calls
-- Any missing capability
+- 会话标识符
+- 适配器如何确认正确的应用程序和环境
+- 稳定的应用程序标记
+- 稍后调用所需的正在运行的进程或目标详细信息
+- 任何缺失的能力
 
-The adapter must distinguish the target app from a similar window, shell, or production instance.
+适配器必须将目标应用程序与类似的窗口、shell 或生产实例区分开来。
 
-### Drive UI
+<a id="drive-ui"></a>
+### 驱动器UI
 
-Perform real user actions:
+执行真实的用户操作：
 
-- Click
-- Type
-- Press keys
-- Scroll
-- Drag
-- Resize
-- Navigate through app controls
+- 点击
+- 类型
+- 按键
+- 滚动
+- 拖动
+- 调整大小
+- 通过应用程序控件导航
 
-Prefer roles, labels, and stable selectors. Use coordinates only after a fresh screenshot.
+喜欢角色、标签和稳定的选择器。仅在新屏幕截图后使用坐标。
 
-Return each action and the observed state change.
+返回每个动作和观察到的状态变化。
 
-Do not set internal state, call hidden app methods, write directly to storage, or inject DOM changes to create the symptom.
+不要设置内部状态、调用隐藏的应用程序方法、直接写入存储或注入 DOM 更改来创建症状。
 
-### Drive mapped features and states
+<a id="drive-mapped-features-and-states"></a>
+### 驱动器映射的功能和状态
 
-Read the relevant feature-map section before driving the app.
+在驱动应用程序之前，请阅读相关的功能图部分。
 
-The adapter must expose ways to:
+适配器必须公开以下方法：
 
-- Navigate every mapped feature through the user-visible path.
-- Invoke the adapter action names listed for that feature.
-- Interact with default, hover, focus-visible, active, disabled, loading, empty, error, selected, open, expanded, and feature-specific states when they apply.
-- Arrange a state through safe fixture data, permissions, flags, service responses, or supported test controls.
-- Reset the feature for a second independent repro attempt.
-- Capture the screenshot, video, and read-only cross-check named by the feature map.
+- 通过用户可见的路径导航每个映射的功能。
+- 调用为该功能列出的适配器操作名称。
+- 在应用时与默认、悬停、焦点可见、活动、禁用、加载、空、错误、选定、打开、扩展和特定于功能的状态进行交互。
+- 通过安全装置数据、权限、标志、服务响应或支持的测试控制来安排状态。
+- 重置该功能以进行第二次独立的复现尝试。
+- 捕获由特征图命名的屏幕截图、视频和只读交叉检查。
 
-Use roles, accessible names, ARIA relationships, stable component markers, and purpose-named data attributes. Never use generated CSS or StyleX classes, dynamic hashes, child indexes, or brittle DOM position.
+使用角色、可访问名称、ARIA 关系、稳定组件标记和按用途命名的数据属性。切勿使用生成的 CSS 或 StyleX 类、动态哈希、子索引或脆弱的 DOM 位置。
 
-Arranging a precondition is not permission to inject the reported symptom. The repro itself must still come from real user interaction.
+安排前提条件是不允许注入所报告的症状。复现本身仍然必须来自真实的用户交互。
 
-### Inspect state
+<a id="inspect-state"></a>
+### 检查状态
 
-Read state to confirm what the UI shows.
+读取状态以确认 UI 显示的内容。
 
-Examples:
+示例：
 
-- Accessibility tree
-- DOM or view hierarchy
-- Process state
-- Local logs
-- Network request status
-- App-exposed debug state
+- 无障碍树
+- DOM 或视图层次结构
+- 进程状态
+- 本地日志
+- 网络请求状态
+- 应用程序公开的调试状态
 
-Inspection is read-only. If a query changes state, it belongs in `drive UI` and must represent a real user action.
+检查是只读的。如果查询更改状态，则它属于 `drive UI` 并且必须代表真实的用户操作。
 
-### Screenshot
+<a id="screenshot"></a>
+### 截图
 
-Capture the current app state to a requested path.
+将当前应用程序状态捕获到请求的路径。
 
-Return:
+返回：
 
-- File path
-- Capture time
-- App marker or window title
-- Short description of what should be visible
+- 文件路径
+- 拍摄时间
+- 应用程序标记或窗口标题
+- 可见内容的简短描述
 
-The screenshot must show enough app chrome to prove that the correct app is under test.
+屏幕截图必须显示足够的应用程序镶边，以证明正在测试正确的应用程序。
 
-### Recording
+<a id="recording"></a>
+### 录音
 
-Start and stop a screen recording around the full repro path.
+围绕完整的复现路径开始和停止屏幕录制。
 
-Return:
+返回：
 
-- File path
-- Start and stop times
-- Captured window or region
-- Whether audio or sensitive overlays were omitted
+- 文件路径
+- 开始和停止时间
+- 捕获的窗口或区域
+- 音频或敏感覆盖是否被省略
 
-The recording must show the discriminating final state, not only setup or a loading screen.
+录音必须显示有区别的最终状态，而不仅仅是设置或加载屏幕。
 
-### Cleanup
+<a id="cleanup"></a>
+### 清理
 
-Stop processes and sessions created by the adapter.
+停止适配器创建的进程和会话。
 
-Remove disposable:
+移除一次性：
 
-- Browser or app profiles
-- Temporary workspaces
-- Test accounts or fixtures when the adapter created them
-- Debug ports and tunnels
-- Captures past their retention window
+- 浏览器或应用程序配置文件
+- 临时工作空间
+- 当适配器创建帐户或装置时对其进行测试
+- 调试端口和隧道
+- 捕获超过保留窗口的数据
 
-Return what was stopped, removed, retained, or left for a person.
+归还被停止、移除、保留或留给某人的东西。
 
-Cleanup must not delete user work.
+清理不得删除用户工作。
 
-## Adapter behavior
+<a id="adapter-behavior"></a>
+## 适配器行为
 
-The adapter must:
+适配器必须：
 
-- Report capabilities before the repro starts.
-- Report which feature-map sections it can drive and which are blocked.
-- Use the same environment inputs for baseline and patched builds.
-- Surface startup failures as failures.
-- Bound retries.
-- Keep secrets out of logs and artifacts.
-- Keep captures outside the repository.
-- Support a fresh or reset state between the two repro attempts.
-- Avoid production changes unless the user explicitly configured a safe test action.
+- 复现开始前报告能力。
+- 报告它可以驱动哪些要素图部分以及哪些部分被阻止。
+- 对基线和修补构建使用相同的环境输入。
+- 将启动失败表面为失败。
+- 绑定重试。
+- 保护日志和产物中的秘密。
+- 将捕获保留在存储库之外。
+- 支持两次恢复尝试之间的刷新或重置状态。
+- 除非用户明确配置了安全测试操作，否则请避免生产更改。
 
-## Environment translation
+<a id="environment-translation"></a>
+## 环境翻译
 
-Before declaring an environment block, restate the defect without platform-specific nouns and ask whether the same behavior can be tested safely in the available environment.
+在声明环境块之前，请在不使用特定于平台的名词的情况下重述缺陷，并询问是否可以在可用环境中安全地测试相同的行为。
 
-Examples:
+示例：
 
-- A named browser may mean any external browser.
-- A named key may mean the configured shortcut.
-- A named remote host may mean a delayed or disconnected remote target.
+- 命名浏览器可以指任何外部浏览器。
+- 命名键可能意味着配置的快捷方式。
+- 指定的远程主机可能意味着延迟或断开连接的远程目标。
 
-Use a translated attempt only when it tests the same underlying behavior. Label it as translated evidence. Do not call it an exact repro when the missing environment is part of the defect.
+仅当测试相同的底层行为时才使用翻译的尝试。将其标记为翻译证据。当缺失的环境是缺陷的一部分时，不要将其称为精确的“复现”。
 
-Hardware prompts, operating-system permission dialogs, device-only APIs, and unavailable account states may be real blocks.
+硬件提示、操作系统权限对话框、仅限设备的 API 和不可用的帐户状态可能是真正的阻止。
 
-## Setup check
+<a id="setup-check"></a>
+## 设置检查
 
-Before enabling the repro automation, run one harmless adapter check:
+在启用复现自动化之前，运行一项无害的适配器检查：
 
-1. Bring up the app.
-2. Confirm the stable app marker.
-3. Load one completed feature-map section.
-4. Navigate to that feature through its user path.
-5. Exercise one disposable state through mapped adapter actions.
-6. Inspect the resulting state.
-7. Capture a screenshot.
-8. Record a short clip.
-9. Clean up.
+1. 打开应用程序。
+2. 确认稳定的应用程序标记。
+3. 加载一个完整的特征图部分。
+4. 通过其用户路径导航到该功能。
+5. 通过映射的适配器操作来执行一种一次性状态。
+6. 检查结果状态。
+7. 截取屏幕截图。
+8. 录制一个短片。
+9. 清理干净。
 
-Enable repro work only when all nine steps succeed and no source-channel Slack post is involved.
+仅当所有九个步骤都成功且不涉及源通道 Slack 帖子时，才启用复现工作。

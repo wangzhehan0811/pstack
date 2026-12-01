@@ -1,3 +1,5 @@
+// 折叠重复或可合并的证明分支。
+
 import {
   type Block,
   type Drawn,
@@ -21,6 +23,7 @@ const isTypeBinder = (h: Hyp): boolean =>
   h.type === "Sort" ||
   h.type.startsWith("Sort ");
 
+// 计算分支目标的结构签名（branchGoalSig）。
 function branchGoalSig(input: {
   entryGoal: Goal | undefined;
   lastGoal: Goal | undefined;
@@ -59,6 +62,7 @@ function branchGoalSig(input: {
   return `${entryGoal.target}\0${added.join("\n")}`;
 }
 
+// 折叠可合并的同级证明分支（foldSiblings）。
 export function foldSiblings(input: { roots: RootBlock[]; script: Script }): RootDrawn[] {
   const { roots, script } = input;
   const goalById = new Map<GoalId, Goal>();

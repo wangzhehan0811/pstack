@@ -1,11 +1,12 @@
 ---
 name: principle-prove-it-works
-description: "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+description: "完成任务后、宣布完成之前申请。根据真实产物进行验证（运行功能、读取实际值、检查差异），而不是代理、自我报告或“它编译”。"
 disable-model-invocation: true
 ---
 
-# Prove It Works
+<a id="prove-it-works"></a>
+# 证明实际有效
 
-Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count. When a check fails, suspect the observation method before the system.
+通过直接检查真实的东西来验证每个输出：运行该功能，读取实际值，检查差异。代理（文件 mtimes、自我报告、缓存输出、“它编译”）不计算在内。当检查失败时，怀疑系统之前的观察方法。
 
-Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and commit it only when the trail must be auditable later.
+尽可能编写检查脚本。重新运行比较的确定性脚本胜过一次性查看。将其输出保留在人们可以看到的地方，并且仅在稍后必须对跟踪进行审核时才提交它。

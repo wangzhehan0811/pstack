@@ -1,6 +1,9 @@
+// 读取执行轨迹并还原状态与转移。
+
 import { EC, type Part, type Trace } from "../ir.ts";
 import { actionOf, messageState, textOf } from "./messages.ts";
 
+// 读取状态执行轨迹（readTrace）。
 export function readTrace(messages: Iterable<Part>): Trace {
   const seq: Trace["seq"] = [];
   for (const m of messages) {

@@ -1,3 +1,5 @@
+// 生成引理依赖图的展示结构。
+
 import {
   type BudgetedLemmas,
   byText,
@@ -18,6 +20,7 @@ import {
   type Trust,
 } from "../ir.ts";
 
+// 生成引理节点的展示名称（displayNames）。
 function displayNames(
   target: string,
   names: readonly string[],
@@ -44,6 +47,7 @@ function displayNames(
   return out;
 }
 
+// 汇总证明信任风险（doubtSummary）。
 function doubtSummary(doubts: readonly Doubt[], ownerUserName: string): string | undefined {
   const tags: string[] = [];
   if (doubts.some((d) => d.kind === "error")) tags.push("Failing step");
@@ -65,6 +69,7 @@ function doubtSummary(doubts: readonly Doubt[], ownerUserName: string): string |
   return tags.length > 0 ? tags.join(", ") : undefined;
 }
 
+// 生成信任风险路径的图例文字（doubtPathLegendLabel）。
 function doubtPathLegendLabel(kinds: ReadonlySet<DoubtKind>): string {
   const parts: string[] = [];
   if (kinds.has("sorry")) parts.push("unproven gap");
@@ -75,6 +80,7 @@ function doubtPathLegendLabel(kinds: ReadonlySet<DoubtKind>): string {
   return `Depends on ${parts.join(" / ")}`;
 }
 
+// 构建引理依赖图（buildLemmaChart）。
 export function buildLemmaChart(input: {
   budgeted: BudgetedLemmas;
   trust: Trust;

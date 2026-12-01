@@ -1,21 +1,22 @@
-### Hillclimb
+<a id="hillclimb"></a>
+### 爬山
 
-**You own the metric and the experiment's integrity. Supervise and review. Delegate the attempts.** For sustained, iterative improvement of one measurable thing against a target. A one-off fix is Bug fix or Perf issue. This is the loop.
+**您拥有指标和实验的完整性。监督和审查。委派尝试。** 针对目标对一项可衡量的事情进行持续、迭代的改进。一次性修复是错误修复或性能问题。这就是循环。
 
-Core discipline: one change, one measurement, keep or revert. Never stack untested changes, and never claim a win from code inspection (the **prove-it-works** principle skill).
+核心原则：一项更改，一项测量，保留或恢复。永远不要堆叠未经测试的更改，也永远不要声称通过代码检查获胜（**证明它有效**原则技能）。
 
-1. Ground the workload and architecture before choosing the metric. Trace the target, name the realistic workload dimensions that can move the result (data size, history, state, concurrency), and select a case that reproduces the user's complaint. If no case reproduces it, fix the repro instead of hillclimbing. Then fix one metric, the direction that counts as better, and a checkable stop predicate that pairs a target with a floor on attempts so a lucky early win can't end the run (the example "at least 50% better than baseline and at least 10 iterations" is this shape). Use the user's numbers when given, otherwise agree them.
-2. Build the measurement harness, prove its sensitivity, then freeze it (the **build-the-lever** principle skill). Run contrasting realistic workloads and confirm the target case reproduces the symptom while easier cases separate as expected. If the harness cannot distinguish them, revise the workload or metric. Vet the harness with the **benchmark-checklist** skill before you freeze it, and make it print its error count and a count of the work done. Once frozen, one repeatable command emits the metric, sampled enough to clear the noise (median of N, not a single run). Record the baseline metric and a green run of the regression gate (the tests that must keep passing) before any change.
-3. Open the decision log via the **show-me-your-work** skill. A `decision.tsv`, one row per attempt: id, hypothesis, change, before, after, delta, tests, verdict (kept or reverted), note. Read it before each attempt. Keep it out of the tree (gitignored).
-4. Ground each hypothesis in the architecture model from step 1, so it names a specific mechanism ("defer X off the boot path because it blocks first paint"), not "try memoizing something". For a perf metric, order hypotheses by the performance mantras in step 2 of the Perf issue playbook (`playbooks/perf-issue.md`). Borrow only their order, not that step's stop rule.
-5. Loop, one hypothesis per iteration:
-   - Hand the change to a subagent using your configured hillclimb model (default `claude-opus-5-5-xhigh-fast`) with a tight scope. Pick each subagent's reasoning level for the job, per the Subagents section. Supervise and review the diff rather than typing it (the **guard-the-context-window** principle skill). When several independent hypotheses are live, fan them to parallel subagents, each in its own worktree (the **separate-before-serializing-shared-state** principle skill).
-   - Measure before and after with the frozen harness, and run the regression gate.
-   - Accept only when the metric moves past noise and the gate stays green. Otherwise revert the change in full. A tweak that "might help" is not kept.
-   - One commit per accepted fix, staging only the files you changed (`git add <files>`, never `-A`). Log the row either way, kept or reverted.
-   Each iteration ends in a check before the next begins (the **sequence-verifiable-units** principle skill). If the run is unattended, borrow only the wake mechanism from the Autonomous run playbook (`playbooks/autonomous-run.md`), not its stop rule.
-6. Push past the first plateau. On a stall, several rejects in a row, pivot category, combine near-misses, re-read the source, or try something more radical before concluding the hill is climbed. Correctness and simplicity outrank the number. Revert a win that breaks behavior, and keep a simplification that holds the number (the **laziness-protocol** principle skill).
-7. Stop when the predicate is met, or when the remaining ideas are marginal and not worth their cost. Don't relax the predicate to meet it, and don't quit while cheap untried hypotheses remain. If you are stuck, surface it instead of spinning.
-8. Run **Opening a PR** with the accepted commits stacked in the order they landed.
+1. 在选择指标之前先确定工作负载和架构。跟踪目标，命名可以移动结果的实际工作负载维度（数据大小、历史记录、状态、并发性），并选择重现用户投诉的案例。如果没有案例重现，修复复现而不是爬山。然后修复一个指标，即算作更好的方向，以及一个可检查的停止谓词，该谓词将目标与尝试下限配对，这样幸运的早期胜利就不会结束运行（示例“比基线好至少 50%，并且至少 10 次迭代”就是这种形状）。使用用户提供的号码，否则同意他们。
+2. 构建测量运行环境，证明其灵敏度，然后冻结它（**构建杠杆**原则技能）。运行对比现实工作负载并确认目标案例重现症状，而较简单的案例按预期分离。如果运行环境无法区分它们，请修改工作负载或指标。在冻结运行环境之前，使用 **benchmark-checklist** 技能对其进行审查，并使其打印错误计数和已完成工作的计数。一旦冻结，一个可重复的命令会发出度量，采样足以清除噪音（N 的中值，而不是单次运行）。在进行任何更改之前，记录基线指标和回归门的绿色运行（必须保持通过的测试）。
+3. 通过 **show-me-your-work** 技能打开决策日志。 `decision.tsv`，每次尝试一行：id、假设、更改、之前、之后、增量、测试、结论（保留或恢复）、注释。在每次尝试之前阅读它。将其保留在树之外（gitignored）。
+4. 从步骤 1 开始，架构模型中的每个假设都得到了基础，因此它命名了一个特定的机制（“将 X 推迟到启动路径，因为它会阻止第一次绘制”），而不是“尝试记住某些内容”。对于性能指标，请按照性能问题操作手册 (`playbooks/perf-issue.md`) 第 2 步中的性能口头禅对假设进行排序。只借用他们的订单，而不是该步骤的止损规则。
+5. 循环，每次迭代一个假设：
+   - 使用您配置的 hillclimb 模型（默认 `claude-opus-5-5-xhigh-fast`）将更改交给子代理，范围很窄。根据子代理部分，选择作业的每个子代理的推理级别。监督和审查差异而不是输入它（**保护上下文窗口**原则技能）。当几个独立的假设存在时，将它们分散到并行的子代理，每个子代理都在自己的工作树中（**序列化共享状态之前的分离**原则技能）。
+   - 使用冻结的运行环境测量前后，并运行回归门。
+   - 仅当指标超过噪音且门保持绿色时才接受。否则完全恢复更改。 “可能有帮助”的调整不会被保留。
+   - 每个已接受的修复进行一次提交，仅暂存您更改的文件（`git add <files>`，从不 `-A`）。以任意方式记录该行，保留或恢复。
+   每次迭代都会在下一次开始之前进行检查（**序列可验证单元**原则技能）。如果无人值守运行，则仅借用自主运行操作手册（`playbooks/autonomous-run.md`）中的唤醒机制，而不是其停止规则。
+6. 突破第一个平台期。在一个摊位上，连续几次拒绝、旋转类别、结合未遂事件、重新阅读源代码，或者在得出爬山结论之前尝试更激进的事情。正确性和简单性比数量更重要。恢复破坏行为的胜利，并保持保持数字的简化（**惰性协议**原则技能）。
+7. 当谓词满足时，或者当剩下的想法是微不足道的并且不值得付出代价时，就停止。不要放松谓词来满足它，也不要在廉价的未经检验的假设仍然存在的情况下退出。如果你被卡住了，请将其浮出水面而不是旋转。
+8. 运行 **打开 PR**，接受的提交按其落地顺序堆叠。
 
-**Reply:** the metric and target, baseline to final with the percent delta, iterations run (kept vs reverted), each accepted fix on one line, the `decision.tsv` path, and the best idea you would try next if pushed further.
+**回复：** 指标和目标、基线到最终的增量百分比、迭代运行（保留与恢复）、一行上每个接受的修复、`decision.tsv` 路径以及如果进一步推进，您下一步将尝试的最佳想法。

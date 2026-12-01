@@ -9,3 +9,4 @@ Spec == Init /\ [][Next]_picked /\ WF_picked(Next)
 Perms == Permutations(Workers)
 PicksFirst == <>(First \in picked)
 ====
+\* PickWorker 测试规格：供状态图或证明分析工具验证对应场景。

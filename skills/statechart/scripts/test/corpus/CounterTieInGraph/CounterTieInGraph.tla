@@ -10,3 +10,4 @@ Spec == Init /\ [][Next]_x
 NoDownFromTwo == ~(x = 2 /\ x' = 1)
 OneOrThree == x # 1 /\ x # 3
 ====
+\* CounterTieInGraph 测试规格：供状态图或证明分析工具验证对应场景。

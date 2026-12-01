@@ -1,7 +1,9 @@
-# Counter
+<a id="counter"></a>
+# 柜台
 
-TLC reached 4 states and 3 steps. The chart draws 4 states and 3 arrows.
+TLC达到4个状态3个步骤。该图表绘制了 4 个状态和 3 个箭头。
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 Low, StaysSmall
-TLC checked Low only in the initial states, because it has no [], <>, or ~>. List it as an INVARIANT to check every state.
+TLC 仅在初始状态下检查为低，因为它没有 []、<> 或 ~>。将其列为 INVARIANT 以检查每个状态。

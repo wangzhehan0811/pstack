@@ -1,15 +1,18 @@
-# CounterOrder
+<a id="counterorder"></a>
+# 还单
 
-TLC reached 2 states and 1 steps. The chart draws 3 states and 2 arrows.
-1 state outside the constraints ends a rule's path, and the chart includes it. TLC checks the rules in a state outside the constraints, but it does not explore past it.
-The chart marks only the deadlock that TLC reports. Under a CONSTRAINT or an ACTION_CONSTRAINT, a state with no step in the chart can still have steps that the constraints leave out, and TLC does not count it as a deadlock.
+TLC 达到 2 个状态和 1 个步骤。该图表绘制了 3 个状态和 2 个箭头。
+1 约束之外的状态结束规则的路径，并且图表包含它。 TLC 检查约束之外的状态中的规则，但不探索过去的状态。
+该图表仅标记 TLC 报告的死锁。在 CONSTRAINT 或 ACTION_CONSTRAINT 下，图表中没有步骤的状态仍然可以具有约束遗漏的步骤，并且 TLC 不会将其计为死锁。
 
-## NoDeadlock breaks
-The shortest path has 1 step:
+<a id="nodeadlock-breaks"></a>
+## 无死锁中断
+最短路径有 1 步：
 0. 0
 1. A: 1
 
-## Even breaks
-The shortest path has 1 step:
+<a id="even-breaks"></a>
+## 甚至休息
+最短路径有 1 步：
 0. 0
 1. B: 9

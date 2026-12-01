@@ -1,3 +1,5 @@
+// 加载并校验用户定义的视图映射。
+
 import {
   type BranchViewAnswer,
   type BranchViewInfo,
@@ -28,6 +30,7 @@ const isPlainObject = (v: unknown): v is { [key: string]: unknown } => {
 const isValidLabel = (v: unknown): v is string =>
   typeof v === "string" && v.trim() !== "" && !/\bundefined\b|\bNaN\b|\[object Object\]/.test(v);
 
+// 校验 Lean 证明视图（checkLeanView）。
 export function checkLeanView(
   view: { readonly [name: string]: unknown },
   inspect: Inspect,

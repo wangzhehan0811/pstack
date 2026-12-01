@@ -1,3 +1,5 @@
+// 验证 chart 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -88,6 +90,7 @@ const field = (value: Value, name: string) => {
   throw new Error(`${inspect(value)} has no ${name}.`);
 };
 
+// 生成测试用状态图（draw）。
 function draw(graph: Graph, view: View, loops: Bug[] = []) {
   const found = [...bugs(graph), ...loops];
   const { chart, stories } = project(graph, walk(graph), view, found);
@@ -215,6 +218,7 @@ test("equal TLA+ values share one key and unequal ones do not, as TLC compares t
     assert.notEqual(key(parseValue(a)), key(parseValue(b)), `${a} # ${b}`);
 });
 
+// 重放已记录的检查器输出（replay）。
 function replay(name: string, graph: Graph) {
   const spec = corpusSpec(name);
   const names = spec.variables;

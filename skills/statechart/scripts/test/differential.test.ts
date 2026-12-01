@@ -1,3 +1,5 @@
+// 验证 differential 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -136,6 +138,7 @@ const configOf = (c: Case) => {
   return `${cfg.join("\n")}\n`;
 };
 
+// 构造差分测试场景（caseOf）。
 function caseOf(m: Model): Case {
   let next = 0;
   const name = () => m.names[next++];
@@ -220,6 +223,7 @@ function caseOf(m: Model): Case {
   };
 }
 
+// 构造测试模型的展示视图（viewOf）。
 function viewOf(v: NonNullable<Model["view"]>, vars: string[], actions: string[]) {
   const json = JSON.stringify;
   const state = {
@@ -313,6 +317,7 @@ const claimOf = (r: Run, breaks: number[], traced: boolean): Claim => {
   return { breaks: true, steps: Math.max(states, 1) - 1 };
 };
 
+// 通过原始模型检查器获取结果（plainAnswers）。
 async function plainAnswers(dir: string, c: Case) {
   const rules = new Map<string, Promise<Claim>>();
   for (const name of c.invariants)
@@ -346,6 +351,7 @@ async function plainAnswers(dir: string, c: Case) {
   return { status: broke ? 1 : 0, states: await states, rules: answers };
 }
 
+// 通过状态图编译器获取结果（compilerAnswers）。
 function compilerAnswers(r: Run, c: Case) {
   const lines = r.stdout.split("\n");
   const rules = new Map<string, Claim>();
@@ -367,6 +373,7 @@ function compilerAnswers(r: Run, c: Case) {
   return { status: r.status, states: states ? Number(states[1]) : r.stderr, rules };
 }
 
+// 汇总测试场景的规则结论（answer）。
 async function answer(c: Case) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-differential-"));
   try {

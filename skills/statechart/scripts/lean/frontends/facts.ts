@@ -1,3 +1,5 @@
+// 读取并校验证明提取器生成的事实数据。
+
 import {
   DECL_KINDS,
   type Decl,
@@ -243,6 +245,7 @@ const message = (v: unknown, where: string): Message => {
   return fail(`${where}.severity`, "error or warning");
 };
 
+// 读取证明提取器的事实文件（readFacts）。
 export function readFacts(raw: unknown): Facts {
   const o = obj(raw, "root");
   if (o.format !== FORMAT_VERSION) fail("format", `${FORMAT_VERSION}`);
@@ -262,6 +265,7 @@ export function readFacts(raw: unknown): Facts {
   };
 }
 
+// 解析并校验证明事实（parseFacts）。
 export function parseFacts(text: string): Facts {
   let parsed: unknown;
   try {

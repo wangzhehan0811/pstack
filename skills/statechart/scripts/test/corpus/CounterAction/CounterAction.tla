@@ -20,3 +20,4 @@ NotThree == x # 3
 
 NotFour == x # 4
 ====
+\* CounterAction 测试规格：供状态图或证明分析工具验证对应场景。

@@ -1,9 +1,11 @@
-# MediaPlayerFixed
+<a id="mediaplayerfixed"></a>
+# 媒体播放器固定
 
-TLC reached 11 states and 57 steps. The chart draws 7 states and 13 arrows.
-The step a call comes in changes Playback and Volume at the same time.
-The step you press stop changes Playback and Volume at the same time.
-The step the track ends changes Playback and Volume at the same time.
+TLC达到了11个状态和57个步骤。该图表绘制了 7 个状态和 13 个箭头。
+来电的步骤会同时更改播放和音量。
+您按停止的步骤会同时更改播放和音量。
+曲目结束的步骤同时改变播放和音量。
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 TypeOK, LoudWhenStopped, NoDeadlock

@@ -1,3 +1,5 @@
+// 将检查结果组织为 Markdown 报告。
+
 import {
   branchStatusOf,
   type BudgetedBlocks,
@@ -32,6 +34,7 @@ type BlockReportEntry = {
   caseTag: string | undefined;
 };
 
+// 递归收集证明块报告条目（collectAllEntries）。
 function collectAllEntries(
   block: Drawn,
   stableId: string,
@@ -68,6 +71,7 @@ function collectAllEntries(
   }
 }
 
+// 生成证明审计报告（buildReport）。
 export function buildReport(input: {
   facts: Facts;
   graph: LemmaGraph;

@@ -1,3 +1,5 @@
+// 根据状态层次组织并行区域。
+
 import {
   append,
   type Arrow,
@@ -32,6 +34,7 @@ type RegionMove = {
   other: RegionMove | undefined;
 };
 
+// 生成并行区域的图表结构（drawRegions）。
 export function drawRegions(
   { states: tla, index, from, to }: Walk,
   { names, shapes, drawnLabels, group, keys, kinds, sizes, sorted, pathSteps, notes }: Labels,

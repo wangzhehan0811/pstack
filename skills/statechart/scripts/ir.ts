@@ -1,3 +1,5 @@
+// 定义处理流水线使用的中间表示及公共操作。
+
 export type Value =
   | boolean
   | number
@@ -360,6 +362,7 @@ export const unkey = (k: string) => {
   return parts;
 };
 
+// 判断当前状态是否满足条件（holds）。
 export function holds(condition: Condition, others: string[]) {
   switch (condition.kind) {
     case "and":

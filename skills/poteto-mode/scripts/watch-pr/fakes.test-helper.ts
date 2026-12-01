@@ -1,3 +1,5 @@
+// 提供拉取请求监听测试使用的可控时钟、接口与执行替身。
+
 import type {
   Check,
   ChecksFastPath,
@@ -26,10 +28,12 @@ export interface FakeReaderOptions {
   readonly current?: PrContext;
 }
 
+// 将测试讨论转换为接口原始结构（toRawThread）。
 function toRawThread(thread: ReviewThread): RawReviewThread {
   return { id: thread.id, firstComment: thread.firstComment, resolved: false };
 }
 
+// 构造已通过的检查结果（passingCheck）。
 export function passingCheck(name = "ci"): Check {
   return {
     kind: "passed",
@@ -41,6 +45,7 @@ export function passingCheck(name = "ci"): Check {
   };
 }
 
+// 构造等待中的检查结果（pendingCheck）。
 export function pendingCheck(name = "ci"): Check {
   return {
     kind: "pending",
@@ -52,6 +57,7 @@ export function pendingCheck(name = "ci"): Check {
   };
 }
 
+// 构造失败的检查结果（failedCheck）。
 export function failedCheck(name = "ci"): Check {
   return {
     kind: "failed",
@@ -63,6 +69,7 @@ export function failedCheck(name = "ci"): Check {
   };
 }
 
+// 构造可控的接口读取替身（fakeReader）。
 export function fakeReader(
   options: FakeReaderOptions = {}
 ): GitHubReader & { readonly calls: readonly string[] } {

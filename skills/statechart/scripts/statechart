@@ -1,4 +1,5 @@
 #!/bin/sh
+# 解析启动器的真实位置，并选择支持直接执行 TypeScript 的运行时。
 self=$0
 while [ -L "$self" ]; do
   link=$(readlink "$self")
@@ -15,6 +16,8 @@ version() {
     echo $((${major:-0} * 1000000 + ${minor:-0} * 1000 + ${patch:-0}))
   }
 }
+
+# 优先使用支持类型擦除的 Node 版本，其次尝试 Bun 和 Deno。
 node=$(version node)
 if [ "$node" -ge 23006000 ] || { [ "$node" -ge 22018000 ] && [ "$node" -lt 23000000 ]; }; then
   exec node --disable-warning=ExperimentalWarning "$entry" "$@"

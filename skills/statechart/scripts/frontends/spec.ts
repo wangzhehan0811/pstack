@@ -1,8 +1,11 @@
+// 读取形式化规格与规则声明。
+
 import type { Config, ConfigSection, Spec } from "../ir.ts";
 import { NAME } from "./config.ts";
 
 export type Checks = Pick<Spec, "invariants" | "properties" | "deadlock" | "written">;
 
+// 读取规格中的检查规则（readChecks）。
 export function readChecks({ configFile, config }: { configFile: string; config: Config }): Checks {
   const refuse = (words: string) => new Error(`TLC refuses the config ${configFile}. ${words}`);
   if (config.spec && (config.init || config.next))
@@ -31,6 +34,7 @@ const decode = (text: string) =>
       : ENTITIES[name],
   );
 
+// 解析规格分析器输出的 XML（parseXml）。
 function parseXml(xml: string) {
   const document: XmlNode = { tag: "", text: "", children: [] };
   const open = [document];
@@ -59,6 +63,7 @@ export type Sany = {
 
 const VARIABLE_KIND = "3";
 
+// 读取 SANY 规格分析结果（readSany）。
 export function readSany(xml: string): Sany {
   const modules = child(parseXml(xml), "modules");
   const symbols = new Map<string, XmlNode>();
@@ -84,6 +89,7 @@ export function readSany(xml: string): Sany {
   return { variables: variables.map((v) => v.name), definitions };
 }
 
+// 读取形式化规格与规则声明（readSpec）。
 export function readSpec({
   module,
   sany,
@@ -98,6 +104,7 @@ export function readSpec({
 
 const STATE_LEVEL = 1;
 
+// 找出仅在初始状态求值的性质（initialOnlyProperties）。
 export function initialOnlyProperties({ definitions }: Sany, { written, properties }: Spec) {
   const replaced = new Map<string, string>();
   for (const s of written)

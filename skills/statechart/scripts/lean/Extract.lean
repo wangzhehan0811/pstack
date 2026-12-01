@@ -2,6 +2,7 @@ import Lean
 
 open Lean Elab
 
+-- 将 Lean 声明种类转换为输出使用的字符串。
 private def kindStr : ConstantInfo → String
   | .axiomInfo _ => "axiom"
   | .defnInfo _ => "def"
@@ -12,15 +13,18 @@ private def kindStr : ConstantInfo → String
   | .ctorInfo _ => "constructor"
   | .recInfo _ => "recursor"
 
+-- 记录未完成证明占位符及其所属表达式。
 private structure SorryHit where
   synthetic : Bool
   at? : Option (Nat × Nat)
 
+-- 保存表达式扫描过程中发现的常量与未完成证明。
 private structure ScanState where
   visited : Std.HashSet Expr := {}
   uses : NameSet := {}
   sorries : Array SorryHit := #[]
 
+-- 递归扫描表达式，收集常量依赖与未完成证明。
 private partial def scanExprAux (e : Expr) : StateM ScanState Unit := do
   if (← get).visited.contains e then return
   modify fun s => { s with visited := s.visited.insert e }
@@ -74,6 +78,7 @@ private partial def scanExprAux (e : Expr) : StateM ScanState Unit := do
     scanExprAux b
   | _ => pure ()
 
+-- 扫描单个声明的类型和证明内容。
 private def scanConstant (ci : ConstantInfo) : NameSet × Array SorryHit :=
   let m : StateM ScanState Unit := do
     scanExprAux ci.type
@@ -92,6 +97,7 @@ private def scanConstant (ci : ConstantInfo) : NameSet × Array SorryHit :=
   let (_, st) := m.run {}
   (st.uses, st.sorries)
 
+-- 判断定理是否由编译器自动生成。
 private def isCompilerGeneratedThm (env : Environment) (n : Name) : CoreM Bool := do
   let u := privateToUserName n
   if u.hasMacroScopes then return true
@@ -111,6 +117,7 @@ private def isCompilerGeneratedThm (env : Environment) (n : Name) : CoreM Bool :
         return true
   return false
 
+-- 识别辅助声明与自动生成的声明。
 private def isAuxOrGenerated (env : Environment) (n : Name) : CoreM Bool := do
   let u := privateToUserName n
   if u.isInternalDetail then return true
@@ -121,6 +128,7 @@ private def isAuxOrGenerated (env : Environment) (n : Name) : CoreM Bool := do
   if ← Lean.isProjectionFn n then return true
   return false
 
+-- 按目标关系和声明来源进行分类。
 private def classifyDecl (env : Environment) (target : Name) (n : Name) (ci : ConstantInfo)
     : CoreM (Bool × Bool) := do
   if ci matches .axiomInfo _ then
@@ -143,6 +151,7 @@ private def classifyDecl (env : Environment) (target : Name) (n : Name) (ci : Co
     return (false, true)
   | _ => return (false, false)
 
+-- 在给定环境中将类型格式化为文本。
 private def ppType (env : Environment) (e : Expr) : IO String := do
   try
     let fmt ← ((PrettyPrinter.ppExpr e : MetaM Format).run' : CoreM Format).toIO'
@@ -151,6 +160,7 @@ private def ppType (env : Environment) (e : Expr) : IO String := do
   catch _ =>
     return toString e
 
+-- 将源码范围编码为 JSON。
 private def spanToJson (sLine sCol eLine eCol : Nat) : Json :=
   Json.mkObj [
     ("line", toJson sLine),
@@ -159,9 +169,11 @@ private def spanToJson (sLine sCol eLine eCol : Nat) : Json :=
     ("endColumn", toJson eCol)
   ]
 
+-- 将源码行列位置编码为 JSON。
 private def placeToJson (line col : Nat) : Json :=
   Json.mkObj [("line", toJson line), ("column", toJson col)]
 
+-- 将用户查询解析为唯一的声明名称。
 private def resolveTarget (env : Environment) (query : String) : CoreM (Except String Name) := do
   let localDecls := env.constants.foldStage2 (fun acc n ci => acc.push (n, ci)) #[]
   let mut exact : Array Name := #[]
@@ -199,12 +211,15 @@ private def resolveTarget (env : Environment) (query : String) : CoreM (Except S
   let preview := if sorted.isEmpty then "(none)" else ", ".intercalate (sorted.take 20)
   return .error s!"theorem '{query}' not found. Candidates: {preview}"
 
+-- 判断源码范围是否被另一范围包含。
 private def rangeContained (outer inner : Syntax.Range) : Bool :=
   outer.start.byteIdx ≤ inner.start.byteIdx && inner.stop.byteIdx ≤ outer.stop.byteIdx
 
+-- 判断源码范围是否落在候选范围集合内。
 private def inAnyRange (ranges : Array Syntax.Range) (r : Syntax.Range) : Bool :=
   ranges.any (fun outer => rangeContained outer r)
 
+-- 移除项语法外层不影响含义的括号。
 private partial def unwrapParenTerm (stx : Syntax) : Syntax :=
   if stx.getKind == ``Lean.Parser.Term.paren && stx.getNumArgs == 3 then
     let inner := stx.getArg 1
@@ -217,6 +232,7 @@ private partial def unwrapParenTerm (stx : Syntax) : Syntax :=
   else
     stx
 
+-- 从结构体构造语法中提取字段条目。
 private partial def extractStructFieldEntries (stx : Syntax)
     (acc : Array (List Name × Option Syntax) := #[]) : Array (List Name × Option Syntax) :=
   let kind := stx.getKind
@@ -255,6 +271,7 @@ private partial def extractStructFieldEntries (stx : Syntax)
   else
     acc
 
+-- 根据结构体类型计算字段投影的类型。
 private def projectFieldType (sName : Name) (dummy : Expr) (f : Name) : MetaM (Option Expr) := do
   try
     let proj ← Meta.mkProjection dummy f
@@ -276,6 +293,7 @@ private def projectFieldType (sName : Name) (dummy : Expr) (f : Name) : MetaM (O
         catch _ =>
           return none
 
+-- 检查结构体构造是否存在尚未提供的字段。
 private partial def hasMissingStructFields (expectedType : Expr)
     (entries : Array (List Name × Option Syntax)) : MetaM Bool := do
   Meta.forallTelescopeReducing expectedType fun _ ret => do
@@ -317,6 +335,7 @@ private partial def hasMissingStructFields (expectedType : Expr)
     return allFields.any (!covered.contains ·)
 
 mutual
+-- 收集项形式证明的正文片段。
 private partial def collectTermBodyParts (rhs : Syntax) (exactByAcc : Array Syntax.Range)
     (hasTermPart : Bool) : Array Syntax.Range × Bool :=
   let t := unwrapParenTerm rhs
@@ -332,6 +351,7 @@ private partial def collectTermBodyParts (rhs : Syntax) (exactByAcc : Array Synt
   else
     (exactByAcc, true)
 
+-- 收集结构体实例中各字段的证明范围。
 private partial def collectStructInstFields (stx : Syntax) (exactByAcc : Array Syntax.Range)
     (hasTermPart : Bool) : Array Syntax.Range × Bool :=
   let kind := stx.getKind
@@ -360,6 +380,7 @@ private partial def collectStructInstFields (stx : Syntax) (exactByAcc : Array S
   else
     (exactByAcc, hasTermPart)
 
+-- 收集模式匹配各分支的证明片段。
 private partial def collectMatchAltParts (stx : Syntax) (exactByAcc : Array Syntax.Range)
     (hasTermPart : Bool) (structRoots : Array Syntax)
     : Array Syntax.Range × Bool × Array Syntax :=
@@ -384,6 +405,7 @@ private partial def collectMatchAltParts (stx : Syntax) (exactByAcc : Array Synt
       collectMatchAltParts arg a tp sr
 end
 
+-- 定位目标声明正文及其中证明策略片段的源码范围。
 private partial def collectBodySpans (targetRange : Syntax.Range) (stx : Syntax)
     (bodyAcc termAcc exactByAcc : Array Syntax.Range) (hasTermPart : Bool)
     (structRoots : Array Syntax)
@@ -434,15 +456,18 @@ private partial def collectBodySpans (targetRange : Syntax.Range) (stx : Syntax)
       (init := (bodyAcc, termAcc, exactByAcc, hasTermPart, structRoots))
       fun (b, t, e, tp, sr) arg => collectBodySpans targetRange arg b t e tp sr
 
+-- 判断字符能否作为标识符的一部分。
 private def isIdentChar (c : Char) : Bool :=
   c.isAlphanum || c == '_' || c == '\'' || c == '.'
 
+-- 判断字符列表是否具有指定前缀。
 private def listStartsWith (needle haystack : List Char) : Bool :=
   match needle, haystack with
   | [], _ => true
   | _ :: _, [] => false
   | n :: ns, h :: hs => n == h && listStartsWith ns hs
 
+-- 按标识符边界查找名称，避免误匹配子串。
 private def containsNameWord (haystack needle : String) : Bool :=
   if needle.isEmpty then false
   else
@@ -460,6 +485,7 @@ private def containsNameWord (haystack needle : String) : Bool :=
           go (isIdentChar c) cs
     go false haystack.toList
 
+-- 查找包含目标声明的相互递归定义范围。
 private partial def findMutualRange (targetRange : Syntax.Range) (stx : Syntax)
     : Option Syntax.Range :=
   let here? :=
@@ -476,6 +502,7 @@ private partial def findMutualRange (targetRange : Syntax.Range) (stx : Syntax)
       | some r => some r
       | none => findMutualRange targetRange arg
 
+-- 记录尚未整理的证明根节点及其来源位置。
 private structure RawRoot where
   goal : MVarId
   whereKind : String
@@ -483,6 +510,7 @@ private structure RawRoot where
   mctxBefore : MetavarContext
   mctxAfter : MetavarContext
 
+-- 记录原始证明事件及其前后目标。
 private structure RawEvent where
   ti : TacticInfo
   ctx : ContextInfo
@@ -491,16 +519,19 @@ private structure RawEvent where
   children : Array RawEvent
   rootMCtxAfter : MetavarContext
 
+-- 将连续空白规范化为单个空格。
 private def normalizeSpace (s : String) : String :=
   let parts := s.split Char.isWhitespace |>.toList.map (·.toString) |>.filter (!·.isEmpty)
   " ".intercalate parts
 
+-- 按原始字符位置截取源码文本。
 private def sliceInput (input : String) (sPos ePos : String.Pos.Raw) : String :=
   if sPos.byteIdx ≤ ePos.byteIdx && ePos.byteIdx ≤ input.utf8ByteSize then
     String.Pos.Raw.extract input sPos ePos
   else
     ""
 
+-- 缩减步骤文本，避免把嵌套证明重复展示。
 private def elideStepText (input : String) (fileMap : FileMap) (range : Syntax.Range)
     (children : Array RawEvent) : String :=
   let startLine := (fileMap.toPosition range.start).line
@@ -532,14 +563,17 @@ private def elideStepText (input : String) (fileMap : FileMap) (range : Syntax.R
       trimmed
     | none => normalizeSpace full
 
+-- 判断元变量是否已经赋值或被延迟赋值。
 private def isAssignedOrDelayed (mctx : MetavarContext) (m : MVarId) : Bool :=
   mctx.eAssignment.contains m || mctx.dAssignment.contains m
 
+-- 保存表达式可达性遍历的中间状态。
 private structure ReachState where
   visitedExpr : Std.HashSet Expr := {}
   visitedMVar : Std.HashSet MVarId := {}
   found : Array MVarId := #[]
 
+-- 沿元变量赋值遍历表达式，收集可达证明目标。
 private partial def reachExpr (mctx : MetavarContext) (goalSet : Std.HashSet MVarId)
     (start : MVarId) (e : Expr) : StateM ReachState Unit := do
   if (← get).visitedExpr.contains e then return
@@ -574,6 +608,7 @@ private partial def reachExpr (mctx : MetavarContext) (goalSet : Std.HashSet MVa
     reachExpr mctx goalSet start b
   | _ => pure ()
 
+-- 计算从指定目标出发可达的目标集合。
 private def reachGoals (mctx : MetavarContext) (goalSet : Std.HashSet MVarId) (start : MVarId)
     : Array MVarId :=
   let m : StateM ReachState Unit := do
@@ -584,6 +619,7 @@ private def reachGoals (mctx : MetavarContext) (goalSet : Std.HashSet MVarId) (s
   let (_, st) := m.run {}
   st.found
 
+-- 保存直接依赖扫描中的目标、常量与风险记录。
 private structure DirectScanState where
   visitedExpr : Std.HashSet Expr := {}
   visitedMVar : Std.HashSet MVarId := {}
@@ -591,6 +627,7 @@ private structure DirectScanState where
   hasSyntheticSorry : Bool := false
   hasUserSorry : Bool := false
 
+-- 扫描当前步骤的直接依赖，区分其子目标。
 private partial def directScanExpr (mctx : MetavarContext) (goalSet : Std.HashSet MVarId)
     (start : MVarId) (e : Expr) : StateM DirectScanState Unit := do
   if (← get).visitedExpr.contains e then return
@@ -639,6 +676,7 @@ private partial def directScanExpr (mctx : MetavarContext) (goalSet : Std.HashSe
     directScanExpr mctx goalSet start b
   | _ => pure ()
 
+-- 递归检查目标是否仍有未闭合的依赖。
 private partial def isEffectivelyOpen (mctx : MetavarContext) (seen : Std.HashSet MVarId)
     (m : MVarId) : Bool :=
   if seen.contains m then true
@@ -647,6 +685,7 @@ private partial def isEffectivelyOpen (mctx : MetavarContext) (seen : Std.HashSe
   | some d => isEffectivelyOpen mctx (seen.insert m) d.mvarIdPending
   | none => true
 
+-- 根据元变量赋值和依赖判断目标的最终状态。
 private def classifyGoalFinal (mctx : MetavarContext) (goalSet : Std.HashSet MVarId) (m : MVarId)
     : String × Option String :=
   if (mctx.findDecl? m).isNone then
@@ -667,6 +706,7 @@ private def classifyGoalFinal (mctx : MetavarContext) (goalSet : Std.HashSet MVa
     else
       ("assigned", some "proof")
 
+-- 提取某个证明步骤直接使用的常量。
 private def directStepConsts (mctx : MetavarContext) (goalSet : Std.HashSet MVarId)
     (assigned : Array MVarId) : NameSet :=
   let action : StateM DirectScanState Unit := do
@@ -678,6 +718,7 @@ private def directStepConsts (mctx : MetavarContext) (goalSet : Std.HashSet MVar
   let (_, st) := action.run {}
   st.consts
 
+-- 根据源码范围判断证明根属于策略证明还是项证明。
 private def inferRootWhere (exactBodyBySpans termSpans : Array Syntax.Range)
     (range : Syntax.Range) : String :=
   if inAnyRange termSpans range then
@@ -687,6 +728,7 @@ private def inferRootWhere (exactBodyBySpans termSpans : Array Syntax.Range)
   else
     "term"
 
+-- 保存信息树遍历所需的共享上下文。
 private structure TreeWalkCtx where
   target : Name
   input : String
@@ -696,9 +738,11 @@ private structure TreeWalkCtx where
   allAllowedSpans : Array Syntax.Range
   localAliases : Std.HashMap Name (Array Name)
 
+-- 保存信息树遍历产生的根节点和步骤事件。
 private structure TreeWalkState where
   roots : Array RawRoot := #[]
 
+-- 遍历 Lean 信息树，提取证明步骤及其上下文。
 private partial def walkInfoTree (w : TreeWalkCtx) (ctx? : Option ContextInfo)
     (rootMCtx? : Option MetavarContext) (collectNames : Bool) (tree : InfoTree)
     : StateM TreeWalkState (Array RawEvent × Array Name) := do
@@ -808,16 +852,19 @@ private partial def walkInfoTree (w : TreeWalkCtx) (ctx? : Option ContextInfo)
         if collectNames then names := names ++ ns
       return (evs, names)
 
+-- 记录目标标识及其对应的元变量上下文。
 private structure GoalRecord where
   mvar : MVarId
   ctx : ContextInfo
   mctx : MetavarContext
   rootMCtxAfter : MetavarContext
 
+-- 对证明过程中发现的目标去重并建立索引。
 private structure GoalCollector where
   idByMVar : Std.HashMap MVarId Nat := {}
   records : Array GoalRecord := #[]
 
+-- 注册目标并保留解析其假设和结论所需的上下文。
 private def registerGoal (mvar : MVarId) (ctx : ContextInfo) (mctx : MetavarContext)
     (rootMCtxAfter : MetavarContext) : StateM GoalCollector Unit := do
   if (← get).idByMVar.contains mvar then return
@@ -828,6 +875,7 @@ private def registerGoal (mvar : MVarId) (ctx : ContextInfo) (mctx : MetavarCont
     records := s.records.push { mvar, ctx, mctx, rootMCtxAfter }
   }
 
+-- 递归收集步骤事件中出现的全部目标。
 private partial def collectEventGoals (ev : RawEvent) : StateM GoalCollector Unit := do
   for g in ev.ti.goalsBefore do
     registerGoal g ev.ctx ev.ti.mctxBefore ev.rootMCtxAfter
@@ -836,6 +884,7 @@ private partial def collectEventGoals (ev : RawEvent) : StateM GoalCollector Uni
   for g in ev.ti.goalsAfter do
     registerGoal g ev.ctx ev.ti.mctxAfter ev.rootMCtxAfter
 
+-- 将表达式格式化为适合单行输出的文本。
 private def ppExprLine (e : Expr) : MetaM String := do
   try
     let fmt ← PrettyPrinter.ppExpr (← instantiateMVars e)
@@ -843,12 +892,14 @@ private def ppExprLine (e : Expr) : MetaM String := do
   catch _ =>
     return normalizeSpace (toString e)
 
+-- 记录局部假设的名称、类型和值。
 private structure HypItem where
   name : String
   type : String
   value : Option String
   deriving BEq, Hashable
 
+-- 整理目标的假设、结论、状态和依赖信息。
 private def ppGoalInfo (rec : GoalRecord) (goalSet : Std.HashSet MVarId)
     : IO (Option String × Array HypItem × String × String × Option String) := do
   let (finalStr, closedBy?) := classifyGoalFinal rec.rootMCtxAfter goalSet rec.mvar
@@ -886,9 +937,11 @@ private def ppGoalInfo (rec : GoalRecord) (goalSet : Std.HashSet MVarId)
       pure (none, #[], "?")
   return (tag?, hs, tgt, finalStr, closedBy?)
 
+-- 保存步骤输出时的编号与目标关联状态。
 private structure StepEmitState where
   steps : Array Json := #[]
 
+-- 将原始事件转换为可序列化的证明步骤。
 private partial def emitEvents (input : String) (fileMap : FileMap)
     (idByMVar : Std.HashMap MVarId Nat) (goalSet : Std.HashSet MVarId)
     (allGoalMVars : Array MVarId) (knownNames : NameSet) (ev : RawEvent)
@@ -964,10 +1017,12 @@ private partial def emitEvents (input : String) (fileMap : FileMap)
     ("children", Json.arr childJsons)
   ], allAssigned)
 
+-- 判断源码位置是否位于声明范围内。
 private def posInDeclRange (r : DeclarationRange) (pos : Position) : Bool :=
   (r.pos.line < pos.line || (r.pos.line == pos.line && r.pos.column ≤ pos.column)) &&
   (pos.line < r.endPos.line || (pos.line == r.endPos.line && pos.column ≤ r.endPos.column))
 
+-- 计算两个声明范围的并集。
 private def rangeUnion (a b : DeclarationRange) : DeclarationRange :=
   let startPos :=
     if a.pos.line < b.pos.line || (a.pos.line == b.pos.line && a.pos.column ≤ b.pos.column) then
@@ -979,6 +1034,7 @@ private def rangeUnion (a b : DeclarationRange) : DeclarationRange :=
     else b.endPos
   { pos := startPos, endPos := endPos, charUtf16 := a.charUtf16, endCharUtf16 := a.endCharUtf16 }
 
+-- 提取单个目标的声明、依赖、证明树和诊断消息。
 private def extractOneTarget (setup : ModuleSetup) (filePath src : String)
     (inputCtx : Parser.InputContext) (finalState : Elab.Frontend.State)
     (privateEnv : Environment) (tacticKinds : Parser.SyntaxNodeKindSet)
@@ -1381,6 +1437,7 @@ private def extractOneTarget (setup : ModuleSetup) (filePath src : String)
     ("messages", Json.arr msgsJson)
   ]
 
+-- 加载模块环境，批量提取目标并写入事实文件。
 private unsafe def runExtract (setupPath outPath filePath : String) (targetQueries : Array String)
     : IO UInt32 := do
   initSearchPath (← getBuildDir)
@@ -1457,6 +1514,7 @@ private unsafe def runExtract (setupPath outPath filePath : String) (targetQueri
   IO.FS.writeFile outPath ("\n".intercalate outLines.toList ++ "\n")
   return 0
 
+-- 解析提取器参数并返回对应的退出状态。
 def main (args : List String) : IO UInt32 := do
   match args with
   | setupPath :: outPath :: filePath :: targets@(_ :: _) =>
@@ -1464,3 +1522,4 @@ def main (args : List String) : IO UInt32 := do
   | _ =>
     IO.eprintln "usage: lean --run Extract.lean <setup.json> <out.ndjson> <file.lean> <theorem>..."
     return 2
+-- 从 Lean 环境中提取声明、依赖与证明步骤。

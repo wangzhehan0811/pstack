@@ -1,3 +1,5 @@
+// drawn 模块：提供状态图测试使用的辅助能力。
+
 const shown = (text: string) => text.replace(/#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
 
 export const drawn = (chart: string) => {

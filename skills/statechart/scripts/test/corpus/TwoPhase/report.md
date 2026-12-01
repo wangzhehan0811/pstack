@@ -1,20 +1,23 @@
-# TwoPhase
+<a id="twophase"></a>
+# 两相
 
-TLC reached 76 states and 192 steps. The chart draws 10 states and 16 arrows.
-The chart does not draw 59 steps that stay in one chart state.
-The step RMPrepare changes only one of r1 and r2 at a time.
-The step RMChooseToAbort changes only one of r1 and r2 at a time.
-The step RMRcvAbortMsg changes only one of r1 and r2 at a time.
-The step RMRcvCommitMsg changes only one of r1 and r2 at a time.
+TLC达到了76个状态和192个步骤。该图表绘制了 10 个状态和 16 个箭头。
+该图表不会绘制停留在一种图表状态的 59 个步骤。
+步骤 RMPrepare 一次仅更改 r1 和 r2 之一。
+步骤 RMChooseToAbort 一次仅更改 r1 和 r2 之一。
+步骤 RMRcvAbortMsg 一次仅更改 r1 和 r2 之一。
+步骤 RMRcvCommitMsg 一次仅更改 r1 和 r2 之一。
 
-## TCConsistent breaks
-The shortest path has 5 steps:
-0. Manager init, r1 working, r2 working
-1. RMChooseToAbort: Manager init, r1 working, r2 aborted
-2. RMPrepare: Manager init, r1 prepared, r2 aborted
-3. TMRcvPrepared: Manager init, r1 prepared, r2 aborted
-4. TMCommit: Manager done, r1 prepared, r2 aborted
-5. RMRcvCommitMsg: Manager done, r1 committed, r2 aborted
+<a id="tcconsistent-breaks"></a>
+## TC一致的中断
+最短路径有 5 步：
+0. 管理器初始化，r1 工作，r2 工作
+1. RMChooseToAbort：管理器初始化，r1 工作，r2 中止
+2. RMPrepare：管理器初始化，r1 准备就绪，r2 中止
+3. TMRcvPrepared：管理器初始化，r1 准备就绪，r2 中止
+4. TMCommit：管理器完成，r1 准备好，r2 中止
+5. RMRcvCommitMsg：管理器完成，r1 已提交，r2 中止
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 TPTypeOK, NoDeadlock

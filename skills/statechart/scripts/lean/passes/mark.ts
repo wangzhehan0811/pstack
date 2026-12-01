@@ -1,3 +1,5 @@
+// 根据证明结果为节点添加展示标记。
+
 import {
   type Block,
   type Decl,
@@ -22,6 +24,7 @@ import {
   type Trust,
 } from "../ir.ts";
 
+// 定位源码位置对应的最内层证明步骤（innermostStepAt）。
 function innermostStepAt(
   steps: readonly Step[],
   at: { line: number; column: number },
@@ -39,6 +42,7 @@ function innermostStepAt(
   return best?.id;
 }
 
+// 收集证明执行事件（collectEvents）。
 function collectEvents(events: readonly Event[], out: Event[]): void {
   for (const ev of events) {
     out.push(ev);
@@ -51,6 +55,7 @@ type TaintEntry = {
   keys: Set<string>;
 };
 
+// 记录证明中的信任风险来源（addTaintEntry）。
 function addTaintEntry(
   map: Map<string, TaintEntry>,
   name: string,
@@ -66,6 +71,7 @@ function addTaintEntry(
   for (const key of keys) entry.keys.add(key);
 }
 
+// 构建完整的信任风险传播信息（buildAllTaint）。
 function buildAllTaint(
   facts: Facts,
   trust: Trust,
@@ -182,6 +188,7 @@ function buildAllTaint(
   return taint;
 }
 
+// 定位与错误消息匹配的证明步骤（findMatchingErrorStep）。
 function findMatchingErrorStep(input: {
   goalId: GoalId;
   allEvents: readonly Event[];
@@ -208,6 +215,7 @@ function findMatchingErrorStep(input: {
   return best?.text;
 }
 
+// 查找失败的证明步骤（findFailingStep）。
 function findFailingStep(input: {
   goalId: GoalId;
   allEvents: readonly Event[];
@@ -240,6 +248,7 @@ function findFailingStep(input: {
   return undefined;
 }
 
+// 分析证明结果及其展示标记（analyzeProofMarks）。
 export function analyzeProofMarks(input: {
   roots: RootBlock[];
   script: Script;
@@ -444,6 +453,7 @@ export function analyzeProofMarks(input: {
   return { roots: directMarked, unattributedDoubt };
 }
 
+// 为证明块添加状态标记（markBlocks）。
 export function markBlocks(input: {
   roots: RootBlock[];
   script: Script;

@@ -1,3 +1,5 @@
+// 通过 GitHub 接口读取拉取请求、检查与评审状态。
+
 import { spawn } from "node:child_process";
 import type * as T from "./types.ts";
 import { nonEmpty, parsePrNumber } from "./types.ts";
@@ -29,6 +31,7 @@ export class ChecksUnavailable extends WatcherQueryError {
 }
 const firstLine = (value: string): string =>
   value.trim().split(/\r?\n/, 1)[0]?.slice(0, 240) ?? "";
+// 执行命令并返回结果（run）。
 function run(argv: readonly [string, ...string[]]): Promise<CommandResult> {
   return new Promise((resolve, reject) => {
     const child = spawn(argv[0], argv.slice(1), {
@@ -48,6 +51,7 @@ function run(argv: readonly [string, ...string[]]): Promise<CommandResult> {
     child.on("close", (code) => resolve({ code: code ?? -1, stdout, stderr }));
   });
 }
+// 解析接口返回的 JSON（parseJson）。
 function parseJson(text: string, label: string): unknown {
   try {
     return JSON.parse(text);
@@ -59,6 +63,7 @@ function parseJson(text: string, label: string): unknown {
     });
   }
 }
+// 执行命令并解析 JSON 输出（runJson）。
 async function runJson(argv: readonly [string, ...string[]]): Promise<unknown> {
   const result = await run(argv);
   if (result.code !== 0)
@@ -71,6 +76,7 @@ async function runJson(argv: readonly [string, ...string[]]): Promise<unknown> {
     });
   return parseJson(result.stdout, argv.join(" "));
 }
+// 读取原始接口结果（raw）。
 function raw(value: unknown): string {
   try {
     return JSON.stringify(value);
@@ -78,6 +84,7 @@ function raw(value: unknown): string {
     return String(value);
   }
 }
+// 报告缺失的必填数据（missing）。
 function missing(path: string, value?: unknown): never {
   throw new WatcherQueryError({
     kind: "missing-key",
@@ -89,17 +96,21 @@ function missing(path: string, value?: unknown): never {
     ...(value === undefined ? {} : { rawValue: raw(value) }),
   });
 }
+// 判断输入是否为记录对象（isRecord）。
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
+// 校验并读取记录对象（record）。
 function record(value: unknown, path: string): Record<string, unknown> {
   if (!isRecord(value)) missing(path, value);
   return value;
 }
+// 校验并读取列表（list）。
 function list(value: unknown, path: string): readonly unknown[] {
   if (!Array.isArray(value)) missing(path, value);
   return value;
 }
+// 读取指定位置的数据（at）。
 function at(value: unknown, path: readonly string[]): unknown {
   let current = value;
   for (const key of path) {
@@ -109,12 +120,14 @@ function at(value: unknown, path: readonly string[]): unknown {
   }
   return current;
 }
+// 校验并读取字符串（string）。
 function string(value: unknown, path: string): string {
   if (typeof value !== "string") missing(path, value);
   return value;
 }
 const optionalString = (value: unknown, path: string): string | null =>
   value === null ? null : string(value, path);
+// 校验值是否属于允许的枚举（enumValue）。
 function enumValue<const V extends readonly string[]>(
   value: unknown,
   values: V,
@@ -152,15 +165,16 @@ const REVIEW_DECISIONS = [
   "CHANGES_REQUESTED",
   "REVIEW_REQUIRED",
 ] as const;
-// `gh pr view` reports no review decision as "", not null. Only this field does
-// it, so the normalization stays here rather than in nullableEnum, where it
-// would stop a genuinely unexpected rollup state from failing closed.
+// `gh pr view` 将无审核决定报告为“”，不为空。只有这个字段可以
+// 它，因此规范化逻辑保留在这里，而不是放到 nullableEnum 中，因为在那里它
+// 将阻止真正意外的汇总状态失败关闭。
 const reviewDecision = (value: unknown): T.ReviewDecision =>
   nullableEnum(
     value === "" ? null : value,
     REVIEW_DECISIONS,
     "pull request.reviewDecision"
   );
+// 从远程地址解析仓库信息（parseRemote）。
 function parseRemote(value: string): T.Repository | null {
   let normalized = value.trim();
   if (normalized.startsWith("git@github.com:"))
@@ -189,6 +203,7 @@ function parseRemote(value: string): T.Repository | null {
     return null;
   }
 }
+// 解析拉取请求链接（parsePrUrl）。
 function parsePrUrl(value: string): T.PrContext {
   try {
     const url = new URL(value);
@@ -219,6 +234,7 @@ function parsePrUrl(value: string): T.PrContext {
     });
   }
 }
+// 整理检查详情（checkDetails）。
 function checkDetails(value: Record<string, unknown>, nameKey: string) {
   return {
     name: string(value[nameKey], nameKey),
@@ -232,6 +248,7 @@ function checkDetails(value: Record<string, unknown>, nameKey: string) {
     workflow: typeof value.workflow === "string" ? value.workflow : "",
   };
 }
+// 解析快速检查结果（parseFastCheck）。
 export function parseFastCheck(value: unknown): T.Check {
   const object = record(value, "check");
   const details = checkDetails(object, "name");
@@ -247,9 +264,10 @@ export function parseFastCheck(value: unknown): T.Check {
     return { ...details, kind: "skipped", reportedState: state };
   return { ...details, kind: "failed", reportedState: state };
 }
-// Every read path classifies the owner-approval gate here, so the rule has one
-// home. A gate that is pending or waits on an owner approval must not count as
-// pending or failed, or the watcher waits on a human.
+// 每个读取路径都会对此处的所有者批准门进行分类，因此该规则有一个
+// 家。待批准或等待业主批准的大门不得算作
+// 待处理或失败，或者观察者等待人类。
+// 合并备选门禁结论（gateOr）。
 function gateOr(
   kind: "pending" | "failed",
   details: {
@@ -269,6 +287,7 @@ function gateOr(
       }
     : { ...details, kind, reportedState };
 }
+// 转换汇总检查节点（mapRollupNode）。
 export function mapRollupNode(value: unknown): T.Check | null {
   const object = record(value, "rollup node");
   const typename = object.__typename;
@@ -304,6 +323,7 @@ export function mapRollupNode(value: unknown): T.Check | null {
     ? { ...details, link, kind: "passed", reportedState: state }
     : { ...details, link, kind: "failed", reportedState: state || "FAILURE" };
 }
+// 解析评审评论（parseComment）。
 function parseComment(value: unknown): T.ReviewComment {
   const object = record(value, "review comment");
   const author =
@@ -326,6 +346,7 @@ function parseComment(value: unknown): T.ReviewComment {
     createdAt: string(object.createdAt, "review comment.createdAt"),
   };
 }
+// 判断评论是否来自 Bugbot（isBugbot）。
 function isBugbot(comment: T.ReviewComment | null): boolean {
   if (comment === null) return false;
   const author = (comment.authorLogin ?? "").toLowerCase();
@@ -342,6 +363,7 @@ function isBugbot(comment: T.ReviewComment | null): boolean {
       ].some((token) => body.includes(token)))
   );
 }
+// 计算检查通过状态的标识（passKey）。
 function passKey(comment: T.ReviewComment | null): string | null {
   if (comment === null) return null;
   for (const pattern of [
@@ -353,6 +375,7 @@ function passKey(comment: T.ReviewComment | null): string | null {
   }
   return null;
 }
+// 解析分页评审讨论（parseReviewThreadPage）。
 export function parseReviewThreadPage(value: unknown): T.ReviewThreadPage {
   const reviewThreads = record(
     at(value, ["data", "repository", "pullRequest", "reviewThreads"]),
@@ -383,6 +406,7 @@ export function parseReviewThreadPage(value: unknown): T.ReviewThreadPage {
   );
   return { threads, endCursor: page.hasNextPage && cursor ? cursor : null };
 }
+// 构建评审讨论列表（buildReviewThreads）。
 export function buildReviewThreads(
   threads: readonly T.RawReviewThread[]
 ): readonly T.ReviewThread[] {
@@ -404,6 +428,7 @@ export function buildReviewThreads(
       bugbotReviewPasses: passes,
     }));
 }
+// 解析拉取请求详情（parsePullRequest）。
 export function parsePullRequest(
   value: unknown,
   context: T.PrContext
@@ -436,6 +461,7 @@ export function parsePullRequest(
     isDraft: object.isDraft,
   };
 }
+// 构造 GraphQL 查询参数（graphqlArgs）。
 function graphqlArgs(
   query: string,
   context: T.PrContext
@@ -610,6 +636,7 @@ export class GhGitHubReader implements T.GitHubReader {
   }
 }
 
+// 获取并汇总检查状态（resolveChecks）。
 export async function resolveChecks(
   reader: T.GitHubReader,
   context: T.PrContext
@@ -632,6 +659,7 @@ export async function resolveChecks(
       : "fast path and GraphQL rollup were empty";
   throw new ChecksUnavailable(`could not read PR checks: ${suffix}`);
 }
+// 获取评审讨论及其解决状态（resolveReviewThreads）。
 export async function resolveReviewThreads(
   reader: T.GitHubReader,
   context: T.PrContext
@@ -645,6 +673,7 @@ export async function resolveReviewThreads(
   } while (after !== null);
   return buildReviewThreads(threads);
 }
+// 收集拉取请求判断所需的上下文（resolveContext）。
 export async function resolveContext(args: {
   readonly reader: T.GitHubReader;
   readonly owner: string | null;
@@ -669,13 +698,14 @@ export async function resolveContext(args: {
     number: args.pr ?? inferred.number,
   };
 }
+// 按依赖顺序排列堆叠拉取请求（orderStack）。
 export function orderStack(
   context: T.PrContext,
   open: readonly T.OpenPullRequest[]
 ): T.NonEmpty<T.PrContext> {
   const byNumber = new Map(open.map((pr) => [pr.number, pr]));
-  // A base ref belongs to this repository. A fork head with the same name
-  // cannot be its parent, even when that name is the default branch.
+  // 基本引用属于此存储库。同名叉头
+  // 不能是其父分支，即使该名称是默认分支。
   const byHead = new Map(
     open.filter((pr) => !pr.isCrossRepository).map((pr) => [pr.headRefName, pr])
   );
@@ -721,6 +751,7 @@ export function orderStack(
     ) ?? [context]
   );
 }
+// 发现当前拉取请求所属的堆叠（discoverStack）。
 export async function discoverStack(
   reader: T.GitHubReader,
   context: T.PrContext

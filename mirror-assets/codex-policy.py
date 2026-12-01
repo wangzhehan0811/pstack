@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Give Codex the explicit-only mark that pstack skills already carry.
+"""为 Codex 赋予 pstack 技能已带有的仅显式标记。
 
-Codex ignores `disable-model-invocation: true` in SKILL.md frontmatter and reads
-`agents/openai.yaml` instead. For every skill with that mark, this writes
-`skills/<name>/agents/openai.yaml` with `allow_implicit_invocation: false`, so
-Codex leaves the skill out of the startup prompt but still runs it by name.
-It removes the files it wrote for skills that lost the mark or were deleted.
-A file it did not write is left alone.
+Codex 忽略 SKILL.md frontmatter 中的 `disable-model-invocation: true` 并读取
+改为 `agents/openai.yaml`。对于每项带有该标记的技能，都会写到
+`skills/<name>/agents/openai.yaml` 与 `allow_implicit_invocation: false`，所以
+Codex 将该技能从启动提示中删除，但仍按名称运行。
+它会删除为丢失标记或被删除的技能编写的文件。
+未写入的文件将被保留。
 
-Run from the repo root after each sync: python3 mirror-assets/codex-policy.py
-With --check, it changes nothing and exits 1 if a file is missing or stale.
+每次同步后从存储库根运行： python3 mirror-assets/codex-policy.py
+使用 --check 时，如果文件丢失或过时，它不会更改任何内容并退出 1。
 """
 
 import pathlib
@@ -20,6 +20,7 @@ BODY = MARK + "policy:\n  allow_implicit_invocation: false\n"
 
 
 def explicit_only(skill_md: pathlib.Path) -> bool:
+    """读取技能前置信息，判断它是否只允许显式调用。"""
     lines = skill_md.read_text().splitlines()
     if not lines or lines[0].strip() != "---":
         return False
@@ -32,6 +33,7 @@ def explicit_only(skill_md: pathlib.Path) -> bool:
 
 
 def main() -> int:
+    """生成或检查调用策略，并只清理由本脚本管理的过期文件。"""
     check = "--check" in sys.argv[1:]
     skills = pathlib.Path("skills")
     if not skills.is_dir():

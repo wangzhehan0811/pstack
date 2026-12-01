@@ -1,38 +1,40 @@
-# The pstack guide
+<a id="the-pstack-guide"></a>
+# pstack 指南
 
-pstack works best when you stop micromanaging the agent. You describe what you want and how you'll know it's done. `/poteto-mode` picks the playbook, runs the other skills as the steps need them, and shows you the evidence. This guide teaches that habit with realistic prompts.
+当您停止对代理进行微观管理时，pstack 效果最佳。您描述您想要什么以及如何知道它已完成。 `/poteto-mode` 选择操作手册，根据步骤需要运行其他技能，并向您展示证据。本指南通过现实的提示来教授这种习惯。
 
-Here's what you'll learn:
+您将学到以下内容：
 
-1. [Set up pstack](./01-setup.md). Install the plugin and pick your models.
-2. [Route work through `/poteto-mode`](./02-poteto-mode.md). Give it a goal and watch it pick a playbook.
-3. [Understand the code](./03-understand.md). A read-only investigation, then `/how`, `/why`, `/teach`, and `/recall` before you edit anything.
-4. [Design the change](./04-design.md). `/architect`, `/arena`, `/swarm`, `/interrogate`, prototypes, and plans before code locks in a shape.
-5. [Build and clean the change](./05-build-and-clean.md). The build playbooks, `/tdd`, `/unslop`, and `/no-comments`.
-6. [Verify and ship](./06-verify-and-ship.md). Prove behavior on the real app, formally verify what tests rarely reach, vet numbers with `/benchmark-checklist`, then open a focused PR and drive it to merged.
-7. [Run work while you sleep](./07-overnight.md). Trust before loops, an overnight contract, a decision log you can audit, and Projects and automations that scale past one agent.
-8. [Steer with principle names](./08-principles.md). The 24 names that redirect an agent mid-task.
-9. [Make it yours](./09-make-it-yours.md). Your own mode, `/correct` for repeated mistakes, and how to test a skill change.
-10. [Recipes and pitfalls](./10-recipes-and-pitfalls.md). Prompts to copy and mistakes to skip.
+1. [设置pstack](./01-setup.md)。安装插件并选择您的型号。
+2. [通过 `/poteto-mode` 路由工作](./02-poteto-mode.md)。给它一个目标，然后看着它选择一个操作手册。
+3. [理解代码](./03-understand.md)。 先进行只读调查，再运行 `/how`, `/why`, `/teach`, and `/recall` 之后才修改文件。
+4. [设计变更](./04-design.md)。 `/architect`、`/arena`、`/swarm`、`/interrogate`、原型和代码锁定形状之前的计划。
+5. [构建并清理更改](./05-build-and-clean.md)。构建操作手册、`/tdd`、`/unslop` 和 `/no-comments`。
+6. [验证并交付](./06-verify-and-ship.md)。证明真实应用程序上的行为，正式验证测试很少达到的内容，使用 `/benchmark-checklist` 审查数字，然后打开重点 PR 并推动其合并。
+7. [睡觉时运行工作](./07-overnight.md)。循环前信任、隔夜合同、可审核的决策日志，以及可扩展至单个代理的项目和自动化。
+8. [使用原理名称进行转向](./08-principles.md)。重定向代理任务中的 24 个名称。
+9. [让它成为你的](./09-make-it-yours.md)。 定制自己的模式，使用 `/correct` 处理重复错误，并学习如何验证技能改动。
+10. [秘诀和陷阱](./10-recipes-and-pitfalls.md)。提示复制并跳过错误。
 
-Read the pages in order the first time. After that, each page stands alone.
+第一次按顺序阅读页面。之后，每个页面都是独立的。
 
-When you're stuck, or can't tell which skill fits, type [`/poteto-help`](../../skills/poteto-help/SKILL.md) with your question:
-
-```text
-/poteto-help which skill should i use to review this branch?
-```
-
-It answers, hands you a prompt to send, and links the skill or guide page the answer came from. It doesn't start the work, because a pstack run spends real tokens, so you send the prompt when you're ready. It runs only when you type it.
-
-## If you only remember one thing
-
-Give the agent a goal and a way to check it, in your own words:
+遇到困难或不确定应使用哪个技能时，输入 [`/poteto-help`](../../skills/poteto-help/SKILL.md) 并附上你的问题：
 
 ```text
-/poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.
+/poteto-help 我应该使用哪种技能来审查这个分支？
 ```
 
-You don't need to name a playbook or list skills. "repro first" and a checkable outcome are all the routing signal `/poteto-mode` needs. It matches the Bug fix playbook, copies the steps into a todo list, and calls the right skills as each step fires.
+它会回答，提示您发送，并链接答案来自的技能或指南页面。它不会开始工作，因为 pstack 运行会花费真实的代币，因此您在准备好时发送提示。它仅在您键入时运行。
 
-Next: [Set up pstack](./01-setup.md).
+<a id="if-you-only-remember-one-thing"></a>
+## 如果你只记得一件事
+
+用你自己的话来说，给代理一个目标和检查它的方法：
+
+```text
+/poteto-mode 当重试在运行中进行时，导出会写入重复的行。首先重现，然后修复并验证。
+```
+
+您不需要命名操作手册或列出技能。 “先复现”和可检查的结果就是路由信号`/poteto-mode`所需要的。它与 Bug 修复操作手册相匹配，将步骤复制到待办事项列表中，并在每个步骤触发时调用正确的技能。
+
+下一步：[设置 pstack](./01-setup.md)。

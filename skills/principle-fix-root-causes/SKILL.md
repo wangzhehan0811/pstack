@@ -1,14 +1,15 @@
 ---
 name: principle-fix-root-causes
-description: "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate."
+description: "调试时应用。将每个症状追溯到系统出错的第一个地方并在那里修复。仅当守卫处理的状态合法时，它才是修复。"
 disable-model-invocation: true
 ---
 
-# Fix Root Causes
+<a id="fix-root-causes"></a>
+# 修复根因
 
-Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+修复故障，而不是故障出现的地方。根本原因是系统首先做了不应该做的事情，或者未能处理它应该处理的状态。
 
-- Reproduce first. Ask "why" until the answer is a wrong decision in the code. When stuck, instrument and read the actual state.
-- Ask whether the state that triggered the symptom is legitimate. If it is, handle it where the code broke. If it should never exist, a check there hides the bug, so find what produced it. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
-- Fix the pattern, not the instance. Find every place with the same fault.
-- If the deciding fact took a deep dig, propose the cheap, always-on signal that would have shown it at first look.
+- 先重现一下。问“为什么”，直到答案是代码中的错误决定。当卡住时，检测并读取实际状态。
+- 询问触发症状的状态是否合法。如果是，请在代码损坏的地方进行处理。如果它不应该存在，则检查会隐藏该错误，因此请找出产生该错误的原因。保护、重试、吞噬错误、限制值和丢弃状态是隐藏错误的常用方法。
+- 修复模式，而不是实例。找出所有有相同故障的地方。
+- 如果决定性的事实需要深入挖掘，那么提出一个廉价的、始终在线的信号，乍一看就会显示出来。

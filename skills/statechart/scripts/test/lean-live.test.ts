@@ -1,3 +1,5 @@
+// 验证 lean-live 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -14,6 +16,7 @@ const entryTs = path.join(here, "../statechart.ts");
 const read = (file: string) => fs.readFileSync(file, "utf8");
 const skipLive = !process.env.LEAN_SYSROOT;
 
+// 执行真实 Lean 工具链的命令行测试（runLiveCli）。
 function runLiveCli(file: string, theorem: string, out: string) {
   return spawnSync(process.execPath, [entryTs, file, theorem, "--out", out], {
     encoding: "utf8",
@@ -35,7 +38,7 @@ for (const name of fs.readdirSync(corpus).sort()) {
       const expectedExit = Number(read(path.join(dir, "expected.exit")).trim());
       assert.equal(r.stderr, "");
       assert.equal(r.status, expectedExit);
-      assert.equal(read(path.join(out, "report.md")), read(path.join(dir, "report.md")));
+      assert.equal(read(path.join(out, "report.md")), read(path.join(dir, "report.expected.txt")));
       assert.equal(read(path.join(out, "lemmas.mmd")), read(path.join(dir, "lemmas.mmd")));
       const expectedProof = path.join(dir, "proof.mmd");
       if (fs.existsSync(expectedProof)) {

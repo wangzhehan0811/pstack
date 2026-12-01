@@ -1,3 +1,5 @@
+// 在展示预算内选择需要绘制的节点与证明块。
+
 import {
   type BudgetedBlocks,
   type BudgetedLemmas,
@@ -11,6 +13,7 @@ import {
   type Trust,
 } from "../ir.ts";
 
+// 在展示预算内选择引理节点（budgetLemmas）。
 export function budgetLemmas(input: {
   graph: LemmaGraph;
   trust: Trust;
@@ -84,12 +87,14 @@ export function budgetLemmas(input: {
   };
 }
 
+// 统计证明块数量（countBlocks）。
 function countBlocks(node: Drawn): number {
   let total = 1;
   for (const child of node.into) total += countBlocks(child);
   return total;
 }
 
+// 汇总证明子树的展示信息（summarizeSubtree）。
 function summarizeSubtree(node: Drawn): { steps: number; cases: number } {
   if (node.hidden) return { steps: node.hidden.steps, cases: node.hidden.cases };
   if (node.into.length === 0) {
@@ -105,6 +110,7 @@ function summarizeSubtree(node: Drawn): { steps: number; cases: number } {
   return { steps, cases };
 }
 
+// 复制证明块的展示结构（cloneDrawn）。
 function cloneDrawn(node: Drawn): Drawn {
   return {
     ...node,
@@ -131,6 +137,7 @@ type Candidate = {
   depth: number;
 };
 
+// 收集可展开的候选证明块（collectCandidates）。
 function collectCandidates(node: Drawn, depth: number, out: Candidate[]): void {
   for (let i = 0; i < node.into.length; i++) {
     const child = node.into[i];
@@ -145,6 +152,7 @@ function collectCandidates(node: Drawn, depth: number, out: Candidate[]): void {
   }
 }
 
+// 按预算选择证明块的展开范围（budgetBlocks）。
 export function budgetBlocks(input: { roots: RootDrawn[]; limit?: number }): BudgetedBlocks {
   const { limit = PROOF_BLOCKS } = input;
   const roots = input.roots.map(({ root, block }) => ({ root, block: cloneDrawn(block) }));

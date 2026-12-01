@@ -1,25 +1,26 @@
-### Perf issue
+<a id="perf-issue"></a>
+### 性能问题
 
-**You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
+**您拥有测量故事。计划、审查、验证数字。** 将每个修复与测量联系起来，不要阅读源代码而不是测量。
 
-1. Capture a baseline trace via the matching control skill. Vet the baseline, and each later number, with the **benchmark-checklist** skill.
-2. Trace the code to ground hypotheses. Don't claim a perf ceiling without running it first.
-   Try the performance mantras in order, cheapest first:
-   1. Don't do it. Stop work whose result nothing uses rather than cheapening it.
-   2. Do it, but don't do it again.
-   3. Do it less.
-   4. Do it later.
-   5. Do it when they're not looking.
-   6. Do it concurrently.
-   7. Do it cheaper.
+1. 通过匹配的控制技能捕获基线轨迹。使用 **benchmark-checklist** 技能审查基线以及后面的每个数字。
+2. 追踪代码以找到基础假设。在没有先运行它的情况下，不要声称性能上限。
+   按顺序尝试性能咒语，最便宜的先：
+   1. 不要这样做。停止那些结果毫无用处的工作，而不是降低它的价格。
+   2. 做一次，但不要再做一次。
+   3. 少做一点吧
+   4. 稍后再做。
+   5. 趁他们不注意的时候做。
+   6. 同时进行。
+   7. 做起来更便宜。
 
-   When an earlier mantra meets the target, stop.
-3. Plan the fix from the trace. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured perf-issue model (default `claude-opus-5-5-xhigh-fast`). Pick each subagent's reasoning level for the job, per the Subagents section. Review the diff. Capture a post-fix trace.
-   Apply the **sequence-verifiable-units** principle skill, verifying each attempt before trying the next.
-4. Parse and compare the artifacts (JSON to sqlite, diff). "Inconclusive" or wrong-surface is not a pass. Flag it.
-5. Cite the measurement in the PR.
-6. Run **Opening a PR**.
+   当早期的咒语达到目标时，停止。
+3. 根据跟踪计划修复。如果它跨越函数边界，则首先是 `architect`。使用您配置的性能问题模型（默认 `claude-opus-5-5-xhigh-fast`）将实施委托给子代理。根据子代理部分，选择作业的每个子代理的推理级别。查看差异。捕获修复后跟踪。
+   应用**序列可验证单元**原则技能，在尝试下一次尝试之前验证每次尝试。
+4. 解析并比较产物（JSON 到 sqlite、diff）。 “不确定”或错误的表面并不是通过。标记它。
+5. 引用 PR 中的测量结果。
+6. 运行**打开 PR**。
 
-For sustained improvement against a metric rather than a one-off fix, use the Hillclimb playbook (`playbooks/hillclimb.md`).
+要针对指标进行持续改进而不是一次性修复，请使用 Hillclimb 操作手册 (`playbooks/hillclimb.md`)。
 
-**Reply:** baseline number, post-fix number, delta, artifact path.
+**回复：** 基线编号、修复后编号、增量、产物路径。

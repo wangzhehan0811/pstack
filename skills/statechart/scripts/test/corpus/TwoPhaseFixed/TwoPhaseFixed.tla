@@ -1,6 +1,6 @@
 ---- MODULE TwoPhaseFixed ----
-\* Lamport's two-phase commit: the transaction manager commits only when every
-\* resource manager has prepared.
+\* Lamport 的两阶段提交：事务管理器仅在每次提交时才提交
+\* 资源管理器已经准备好了。
 CONSTANT RM
 
 VARIABLES rmState, tmState, tmPrepared, msgs
@@ -68,8 +68,9 @@ TPNext ==
 
 TPSpec == TPInit /\ [][TPNext]_vars
 
-\* No resource manager commits while another aborts.
+\* 没有资源管理器提交，而另一个资源管理器中止。
 TCConsistent ==
   \A r1, r2 \in RM : ~ /\ rmState[r1] = "aborted"
                        /\ rmState[r2] = "committed"
 ====
+\* TwoPhaseFixed 测试规格：供状态图或证明分析工具验证对应场景。

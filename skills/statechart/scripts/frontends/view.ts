@@ -1,3 +1,5 @@
+// 加载并校验用户定义的视图映射。
+
 import { type CheckedView, checked, list, type Value, type Vars } from "../ir.ts";
 
 type Json = boolean | number | string | Json[] | { [key: string]: Json };
@@ -59,6 +61,7 @@ const VIEW_EXPORTS = ["state", "step", "group", "colors", "title"];
 
 type Inspect = (value: unknown, options: { breakLength: number }) => string;
 
+// 校验用户视图定义（checkView）。
 export function checkView(
   view: { readonly [name: string]: unknown },
   inspect: Inspect,

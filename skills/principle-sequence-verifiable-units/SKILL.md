@@ -1,13 +1,14 @@
 ---
 name: principle-sequence-verifiable-units
-description: "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer."
+description: "适用于多步骤工作（扫描、迁移、类似编辑的运行）以及如何堆叠提交和 PR。将工作分解为小单元，每个单元都以可验证的状态结束，在下一个之前检查每个单元，并订购交付，以便顺序向审阅者证明自己。"
 disable-model-invocation: true
 ---
 
-# Sequence work into verifiable units
+<a id="sequence-work-into-verifiable-units"></a>
+# 将工作拆分为可验证单元
 
-Order work as small units that each end in a state you can check, and do not advance until the current one is green.
+将工作作为小单元进行排序，每个单元都处于您可以检查的状态，并且在当前状态变为绿色之前不会前进。
 
-In a sweep, migration, or run of similar edits, each unit is a bracket: known-good state, one change, run the check, proceed. Run the per-unit check even when a tool does the edits.
+在扫描、迁移或类似编辑的运行中，每个单元都是一个括号：已知良好状态、一项更改、运行检查、继续。即使工具进行编辑，也运行每单元检查。
 
-Deliver in the order that proves the work: the failing test first, then the fix. The subtraction before the reshape. The baseline before the treatment. Each commit lands on its own.
+按照证明工作的顺序交付：首先是失败的测试，然后是修复。重塑之前的减法。治疗前的基线。每个提交都是独立的。

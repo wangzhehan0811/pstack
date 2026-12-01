@@ -1,15 +1,18 @@
-# SpacedNames
+<a id="spacednames"></a>
+# 间隔名称
 
-TLC reached 5 states and 4 steps. The chart draws 5 states and 4 arrows.
+TLC达到了5个状态和4个步骤。该图表绘制了 5 个状态和 4 个箭头。
 
-## Going breaks
-The shortest path has 2 steps:
+<a id="going-breaks"></a>
+## 休息一下
+最短路径有 2 步：
 0. s="" t="z"
-1. Go: s="a" t="z"
-2. Stop: s="!" t="z"
+1. 转到：s=“a”t=“z”
+2. 停止：s=”！” t=“z”
 
-## NoDeadlock breaks
-The shortest path has 2 steps:
+<a id="nodeadlock-breaks"></a>
+## 无死锁中断
+最短路径有 2 步：
 0. s="" t="z"
-1. Go: s="a" t="z"
-2. Stop: s="!" t="z"
+1. 转到：s=“a”t=“z”
+2. 停止：s=”！” t=“z”

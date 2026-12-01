@@ -1,14 +1,17 @@
-# CounterLoop
+<a id="counterloop"></a>
+# 反循环
 
-TLC reached 3 states and 3 steps. The chart draws 3 states and 3 arrows.
+TLC达到了3个状态和3个步骤。该图表绘制了 3 个状态和 3 个箭头。
 
-## ReachesThree breaks
-TLC's counterexample is in tlc-ReachesThree.out. It has 3 steps:
+<a id="reachesthree-breaks"></a>
+## 达到三破
+TLC的反例在tlc-ReachesThree.out中。它有 3 个步骤：
 0. 0
-1. Up: 1
-2. Up: 2
-3. Back: 1
-The run loops through "1" and "2" forever.
+1. 上：1
+2. 上：2
+3. 背部：1
+运行永远循环“1”和“2”。
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 NoDeadlock

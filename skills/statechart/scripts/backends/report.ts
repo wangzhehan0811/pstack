@@ -1,3 +1,5 @@
+// 将检查结果组织为 Markdown 报告。
+
 import {
   type Bug,
   CHART_STATES,
@@ -38,6 +40,7 @@ const forever = (loop: { state: string }[], stutters: boolean | undefined) => {
 
 const fenced = (text: string) => ["```", text, "```"].join("\n");
 
+// 生成规则检查与反例路径报告（report）。
 export function report(
   {
     spec,

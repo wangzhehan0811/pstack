@@ -1,3 +1,5 @@
+// 整理规则反例及其状态路径。
+
 import {
   type Bug,
   type Graph,
@@ -13,6 +15,7 @@ import {
   type Vars,
 } from "../ir.ts";
 
+// 构建反例路径对应的子图（pathGraph）。
 export function pathGraph(names: string[]) {
   const graph: Graph = { states: new Map(), steps: [] };
   const ids = new Map<string, string>();

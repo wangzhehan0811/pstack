@@ -1,8 +1,10 @@
-# LoginGuarded
+<a id="loginguarded"></a>
+# 登录守护
 
-TLC reached 8 states and 11 steps. The chart draws 7 states and 10 arrows.
-The step ThePasswordIsRight changes Session and Tries at the same time.
-The step ThePasswordIsWrong changes Session and Tries at the same time.
+TLC达到了8个状态和11个步骤。该图表绘制了 7 个状态和 10 个箭头。
+ThePasswordIsRight 步骤同时更改 Session 和 Tries。
+ThePasswordIsWrong 步骤同时更改 Session 和 Tries。
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 TypeOK, SignedInWhileLocked, NoDeadlock

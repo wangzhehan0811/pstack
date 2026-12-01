@@ -1,93 +1,103 @@
-# Verify an existing fix
+<a id="verify-an-existing-fix"></a>
+# 验证现有修复
 
-Use this mode when an open pull request or merged commit plausibly fixes the report.
+当打开的拉取请求或合并的提交似乎可以修复报告时，请使用此模式。
 
-The existing artifact owns the fix. Verify it. Do not edit it, author a competing patch, or open another pull request.
+现有产物拥有该修复程序。验证一下。不要编辑它、编写竞争补丁或打开另一个拉取请求。
 
-## Qualify the artifact
+<a id="qualify-the-artifact"></a>
+## 鉴定产物
 
-Require one concrete artifact:
+需要一件具体的产物：
 
-- An open pull request with code changes that address the symptom
-- A merged pull request
-- A merged commit with matching code and intent
+- 开放拉取请求，其中包含解决症状的代码更改
+- 合并的拉取请求
+- 具有匹配代码和意图的合并提交
 
-A thread claim, tracker status, branch name, or cause hypothesis without a pull request or commit is not enough.
+没有拉取请求或提交的线程声明、跟踪器状态、分支名称或原因假设是不够的。
 
-When several artifacts exist, choose the one linked from the source thread or tracker. Otherwise choose the closest match to the affected code and state why.
+当存在多个产物时，选择从源线程或跟踪器链接的一个。否则，请选择与受影响的代码最接近的匹配项并说明原因。
 
-## Protect the working tree
+<a id="protect-the-working-tree"></a>
+## 保护工作树
 
-Use an isolated worktree or another clean checkout when the repository supports it. Do not overwrite user changes.
+当存储库支持时，使用独立的工作树或其他干净的签出。不要覆盖用户更改。
 
-Record:
+记录：
 
-- Baseline revision
-- Patched revision
-- Pull request or commit URL
-- Build and environment inputs shared by both runs
+- 基线修订
+- 修补版本
+- 拉取请求或提交 URL
+- 两次运行共享的构建和环境输入
 
-Use regular `github.com` pull request links.
+使用常规 `github.com` 拉取请求链接。
 
-## Measure the baseline
+<a id="measure-the-baseline"></a>
+## 测量基线
 
-For an open pull request, use its base branch as the baseline.
+对于开放的拉取请求，请使用其基本分支作为基线。
 
-For a merged fix, use the revision immediately before the fix when that revision builds and represents the old behavior.
+对于合并的修复，请在该修订构建并代表旧行为时使用该修复之前紧邻的修订。
 
-Through the configured control adapter:
+通过配置的控制适配器：
 
-1. Bring up the baseline app.
-2. Confirm the correct app and environment.
-3. Run the reported path through real UI actions.
-4. Observe the discriminating symptom.
-5. Reset and repeat it.
-6. Capture baseline recording, screenshot, and state check.
+1. 调出基线应用程序。
+2. 确认正确的应用程序和环境。
+3. 通过真实的 UI 操作运行报告的路径。
+4. 观察鉴别症状。
+5. 重置并重复。
+6. 捕获基线记录、屏幕截图和状态检查。
 
-If the symptom does not appear twice on the baseline, there is no baseline. Do not claim that the fix works.
+如果该症状在基线上未出现两次，则不存在基线。不要声称该修复有效。
 
-## Measure the patched build
+<a id="measure-the-patched-build"></a>
+## 测量修补后的版本
 
-Build and run the pull request or fix commit with the same environment and data.
+使用相同的环境和数据构建并运行拉取请求或修复提交。
 
-1. Run the same UI path.
-2. Repeat it twice.
-3. Confirm that the broken state is gone.
-4. Confirm the expected state appears.
-5. Capture after recording, screenshot, and the same state check.
+1. 运行相同的 UI 路径。
+2. 重复两次。
+3. 确认损坏状态已消失。
+4. 确认出现预期状态。
+5. 录制后捕获，截图，并进行相同的状态检查。
 
-Do not stop at compilation or tests. The after result must come from a running patched app.
+不要停留在编译或测试上。之后的结果必须来自正在运行的修补应用程序。
 
-## Outcomes
+<a id="outcomes"></a>
+## 结果
 
-### Confirmed
+<a id="confirmed"></a>
+### 已确认
 
-The baseline reproduces twice and the patched build resolves it twice.
+基线重现两次，修补后的版本解决它两次。
 
-- Mark operations status as verified.
-- Link the artifact.
-- Post one concise source-thread reply after the source preflight.
-- Include the before and after result.
-- Open no pull request.
+- 将操作状态标记为已验证。
+- 链接产物。
+- 在源预检后发布一份简明的源线程回复。
+- 包括之前和之后的结果。
+- 不打开拉取请求。
 
-### Insufficient fix
+<a id="insufficient-fix"></a>
+### 修复不足
 
-The symptom appears on both baseline and patched builds.
+该症状出现在基线版本和修补版本上。
 
-- Mark operations status as reproduced but not fixed.
-- Link the artifact and say it did not resolve the symptom.
-- Post the normal confirmed-repro source update if the run has not already used it.
-- Open no competing pull request.
+- 将操作状态标记为已复制但未修复。
+- 链接该产物并说它没有解决症状。
+- 如果运行尚未使用它，则发布正常的确认复现源更新。
+- 不打开竞争性拉取请求。
 
-### Inconclusive
+<a id="inconclusive"></a>
+### 尚无定论
 
-The baseline does not reproduce, the patched app cannot run, or the evidence does not show the discriminating state.
+基线无法重现，修补后的应用程序无法运行，或者证据未显示歧视状态。
 
-- Do not claim success.
-- State which half could not be measured.
-- Keep the result in the operations thread or run output.
-- Post nothing in the source thread unless a direct question requires an answer.
+- 不要声称成功。
+- 说明哪一半无法测量。
+- 将结果保留在操作线程或运行输出中。
+- 除非直接问题需要答案，否则不要在源线程中发布任何内容。
 
-## Cleanup
+<a id="cleanup"></a>
+## 清理
 
-Stop both builds, remove temporary profiles and captures according to retention policy, and return the repository to its prior state without discarding user work.
+停止两个构建，根据保留策略删除临时配置文件和捕获，并将存储库返回到之前的状态，而不会放弃用户工作。

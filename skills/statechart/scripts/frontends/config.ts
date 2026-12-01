@@ -1,3 +1,5 @@
+// 解析并校验模型检查配置。
+
 import { CHECK_DEADLOCK, type Config } from "../ir.ts";
 
 type ListField = "invariants" | "properties" | "constraints" | "actionConstraints";
@@ -59,6 +61,7 @@ const shown = (c: string) => {
 
 type Token = { image: string; line: number };
 
+// 将配置文本拆分为词法单元（tokenizeConfig）。
 function tokenizeConfig(text: string, cannot: (line: number, words: string) => Error) {
   if (text.startsWith("\uFEFF"))
     throw cannot(1, "The file starts with a byte order mark. Save it as UTF-8 without one.");
@@ -144,6 +147,7 @@ function tokenizeConfig(text: string, cannot: (line: number, words: string) => E
   return { tokens, end: last };
 }
 
+// 读取并解析模型检查配置（readConfig）。
 export function readConfig({ file, text }: { file: string; text: string }): Config {
   const refuse = (line: number, words: string) =>
     new Error(`TLC refuses the config ${file} at line ${line}. ${words}`);

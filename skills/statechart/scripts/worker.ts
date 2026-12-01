@@ -1,3 +1,5 @@
+// 在独立工作进程中执行检查任务。
+
 import { Buffer } from "node:buffer";
 import fs from "node:fs";
 import path from "node:path";

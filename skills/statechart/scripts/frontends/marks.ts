@@ -1,3 +1,5 @@
+// 解析图表标记并关联源数据。
+
 import { EC, type Mark, memo, type Part, type TraceState, type Value } from "../ir.ts";
 import { actionOf, messageState } from "./messages.ts";
 import { BRACKET, isSpace, parseValue, tokenEnd, unreadable } from "./value.ts";
@@ -29,6 +31,7 @@ const ruleNames = (v: Value) => {
   return names;
 };
 
+// 读取状态的规则标记（readMarks）。
 export function* readMarks(messages: Iterable<Part>, tag: string): Generator<Mark> {
   const read = memo(parseValue);
   const start = `"${tag}",`;
@@ -77,6 +80,7 @@ export function* readMarks(messages: Iterable<Part>, tag: string): Generator<Mar
     );
 }
 
+// 读取规则反例轨迹（readCounterexample）。
 export function readCounterexample(messages: Iterable<Part>) {
   const trace: TraceState[] = [];
   for (const m of messages) {

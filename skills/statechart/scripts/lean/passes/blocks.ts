@@ -1,5 +1,8 @@
+// 沿证明目标的闭合关系构建证明块。
+
 import type { Block, GoalId, ProofTree, RootBlock, StepId } from "../ir.ts";
 
+// 沿目标闭合关系构建证明块（buildBlocks）。
 export function buildBlocks(tree: ProofTree): RootBlock[] {
   const buildFrom = (entry: GoalId): Block => {
     const steps: StepId[] = [];

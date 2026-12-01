@@ -1,7 +1,7 @@
 ---
 name: in-your-own-words
-description: "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words."
+description: "用你自己的话重申你认为用户的目标是什么以及他们试图解决什么问题。用于/用你自己的话来说。"
 disable-model-invocation: true
 ---
 
-Restate in your own words what you think the user's goals are and what problem they're trying to solve.
+用你自己的话重申你认为用户的目标是什么以及他们试图解决什么问题。

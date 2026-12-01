@@ -1,6 +1,9 @@
+// 把内部结果整理为可读输出。
+
 import type * as T from "./types.ts";
 export const renderJson = (verdict: T.WatcherVerdict): string =>
   `${JSON.stringify(verdict)}\n`;
+// 生成持续集成状态单元格（ciCell）。
 function ciCell(row: T.PrSnapshot): string {
   if (row.kind !== "open") return "\u2014";
   const was = row.ci.hadPreviousPassingCi ? ", was ✅" : "";
@@ -19,6 +22,7 @@ function ciCell(row: T.PrSnapshot): string {
     }
   }
 }
+// 生成评审状态单元格（reviewCell）。
 function reviewCell(row: T.PrSnapshot): string {
   if (row.kind !== "open") return "\u2014";
   const open = row.threads.length;
@@ -30,6 +34,7 @@ function reviewCell(row: T.PrSnapshot): string {
       ? `📝 ${open} open`
       : "✅";
 }
+// 生成合并状态单元格（mergeCell）。
 function mergeCell(row: T.PrSnapshot): string {
   if (row.kind === "merged") return "✅ merged";
   if (row.kind === "closed") return "❌ closed";
@@ -42,6 +47,7 @@ function mergeCell(row: T.PrSnapshot): string {
     ? "⚠️ conflict"
     : "✅";
 }
+// 生成状态汇总表（renderStatusTable）。
 export function renderStatusTable(rows: T.NonEmpty<T.PrSnapshot>): string {
   const lines = ["| PR | CI | Review | Merge |", "| --- | --- | --- | --- |"];
   for (const row of rows) {
@@ -52,11 +58,13 @@ export function renderStatusTable(rows: T.NonEmpty<T.PrSnapshot>): string {
   }
   return `${lines.join("\n")}\n`;
 }
+// 移除文本中的控制字符（sanitizeText）。
 function sanitizeText(value: string): string {
   return value
     .replace(/\x1b\[[0-9;]*[a-zA-Z]/g, "")
     .replace(/[\x00-\x1f\x7f-\x9f]/g, "");
 }
+// 生成评审讨论摘要行（threadLine）。
 function threadLine(thread: T.ReviewThread): string {
   const comment = thread.firstComment;
   const path = comment?.path ? sanitizeText(comment.path) : "None";
@@ -80,6 +88,7 @@ type StatusQueryBlocker = {
   readonly failures: number;
   readonly failure: { readonly detail: string };
 };
+// 生成阻断原因说明（renderBlocker）。
 function renderBlocker(blocker: T.MergeBlocker | StatusQueryBlocker): string {
   switch (blocker.kind) {
     case "merge-conflicts":
@@ -141,6 +150,7 @@ function renderBlocker(blocker: T.MergeBlocker | StatusQueryBlocker): string {
     }
   }
 }
+// 生成便于阅读的命令行输出（renderPretty）。
 export function renderPretty(verdict: T.WatcherVerdict): string {
   switch (verdict.kind) {
     case "QUEUE":

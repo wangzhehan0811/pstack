@@ -1,17 +1,20 @@
-# DieHard
+<a id="diehard"></a>
+# 顽固分子
 
-TLC reached 16 states and 96 steps. The chart draws 16 states and 58 arrows.
-The chart does not draw 38 steps that stay in one chart state.
+TLC达到了16个状态和96个步骤。该图表绘制了 16 个状态和 58 个箭头。
+该图表不会绘制处于一种图表状态的 38 个步骤。
 
-## NotSolved breaks
-The shortest path has 6 steps:
-0. big=0 small=0
-1. FillBig: big=5 small=0
-2. BigToSmall: big=2 small=3
-3. EmptySmall: big=2 small=0
-4. BigToSmall: big=0 small=2
-5. FillBig: big=5 small=2
-6. BigToSmall: big=4 small=3
+<a id="notsolved-breaks"></a>
+## 未解决中断
+最短路径有 6 步：
+0. 大=0 小=0
+1. FillBig：大=5 小=0
+2. 大到小：大=2 小=3
+3. 空小：大=2 小=0
+4. 大到小：大=0 小=2
+5. FillBig：大=5 小=2
+6. 大到小：大=4 小=3
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 TypeOK, NoDeadlock

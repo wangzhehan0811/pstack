@@ -1,21 +1,22 @@
-### Feature
+<a id="feature"></a>
+### 特点
 
-**You own the design. Plan, review, verify.** Delegate implementation. Stay in the lead.
+**您拥有设计权。计划、审查、验证。** 委托实施。保持领先。
 
-1. Trace the affected subsystem.
-2. `architect` for the shape.
-3. Write the throughput checkpoint as four todo items. A dimension that genuinely does not apply (single file, no fan-out) keeps its item with `n/a: <reason>` rather than being dropped:
-   - **Blocking first steps.** Gates run before fan-out.
-   - **Independent workstreams.** Disjoint files, services, or layers parallelize. Shared writes serialize.
-   - **Shared mutable state.** Default to splitting the target (the **separate-before-serializing-shared-state** principle skill). Serialize only for real invariants.
-   - **Smallest safe decomposition.** If one worker is best, name why.
-4. Delegate code-writing to a subagent using your configured feature model (default `claude-opus-5-5-xhigh-fast`) with a specific scope (file paths, named data shape and its organizing structure per **principle-model-the-domain**, a state machine over scattered booleans, a table/registry over branching, a typed model over repeated shape assumptions, chosen before the delegate writes logic, and success criteria). Pick each subagent's reasoning level for the job, per the Subagents section. When the implementation admits multiple valid shapes (error handling, abstraction layer, test structure), delegate via the **arena** skill instead so the runners surface the alternatives and the cross-judge guards the pick. Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved). A subagent forbidden to spawn satisfies this by owning the diff directly with the same review separation. No "standing by" reply that waits on a nested agent. Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
-5. Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass. Flag it.
-6. Rebase into small, ordered commits. Stack follow-ups.
-   Use the **sequence-verifiable-units** principle skill, building, verifying, and committing each small unit before the next.
-7. If the design is contested, `interrogate` before shipping.
-8. Run **Opening a PR**.
+1. 跟踪受影响的子系统。
+2. 形状为`architect`。
+3. 将吞吐量检查点写为四个待办事项。真正不适用的维度（单个文件，无并行分派）将其项目保留为 `n/a: <reason>` 而不是被丢弃：
+   - **阻止第一步。** 盖茨在并行分派之前运行。
+   - **独立的工作流。** 不相交的文件、服务或层并行。共享写入序列化。
+   - **共享可变状态。**默认分割目标（**序列化共享状态之前的分离**原则技能）。仅针对真正的不变量进行序列化。
+   - **最小的安全分解。** 如果一名工人最好，请说出原因。
+4. 使用配置的功能模型（默认 `claude-opus-5-5-xhigh-fast`）将代码写入委托给具有特定范围（文件路径、命名数据形状及其每个 **principle-model-the-domain** 的组织结构、分散布尔值的状态机、分支上的表/注册表、重复形状假设的类型化模型、在委托编写逻辑之前选择的类型模型）的子代理。根据子代理部分，选择作业的每个子代理的推理级别。当实现允许多个有效形状（错误处理、抽象层、测试结构）时，请通过 **arena** 技能进行委托，以便跑步者提出替代方案，交叉裁判负责保护选择。强制：没有有理由跳过的转义，并且惰性协议不会覆盖它（增益是审查分离，而不是保存行）。禁止生成的子代理通过直接拥有具有相同审查分离的差异来满足这一点。没有等待嵌套代理的“待命”回复。外科手术编辑，根据上游衍生文件的源重新研磨。将共享原语改进移植给所有消费者并验证每个改进。慷慨地承诺。
+5. 验证匹配表面。 “不确定”或错误的表面并不是通过。标记它。
+6. 重新调整为小的、有序的提交。堆栈跟进。
+   使用**序列可验证单元**原则技能，在下一个小单元之前构建、验证和提交每个小单元。
+7. 如果设计有争议，请在交付前 `interrogate`。
+8. 运行**打开 PR**。
 
-Code-coupled work (one feature, one migration) goes to a single owner with the checkpoint inline. That owner fans out internally after the blocking phase. Parent-level fan-out is for slices that produce independent artifacts (audits, cross-subsystem investigations, competing experiments). Rewrite the checkpoint at phase boundaries. Spawn a fresh owner rather than chaining interrupts.
+代码耦合工作（一项功能，一项迁移）通过内联检查点交给单个所有者。该所有者在阻塞阶段后在内部扇出。父级并行分派适用于产生独立产物的切片（审计、跨子系统调查、竞争实验）。重写阶段边界处的检查点。产生一个新的所有者而不是链接中断。
 
-**Reply:** what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.
+**回复：** 您构建了什么，您选择了什么以及原因，吞吐量检查点，开放决策。设计备选方案表。

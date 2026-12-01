@@ -1,17 +1,20 @@
-# TypeGuard
+<a id="typeguard"></a>
+# 类型卫士
 
-TLC reached 3 states and 2 steps. The chart draws 3 states and 2 arrows.
-TLC stopped the drawing run with exit 76, so the chart draws only the states that it reached before it stopped.
+TLC达到3个状态2个步骤。该图表绘制了 3 个状态和 2 个箭头。
+TLC 通过出口 76 停止绘图运行，因此图表仅绘制停止前所达到的状态。
 
-## TypeOK breaks
-The shortest path has 2 steps:
+<a id="typeok-breaks"></a>
+## TypeOK 中断
+最短路径有 2 步：
 0. 0
-1. Next: 1
-2. Next: 2
+1. 下一页： 1
+2. 下一页： 2
 
-## Rules not checked
+<a id="rules-not-checked"></a>
+## 尚未检查的规则
 NeedsTypeOK, NoDeadlock
-TLC stopped with exit 76 before it checked these rules:
+在检查这些规则之前，TLC 在出口 76 处停止：
 ```
 Error: Evaluating invariant NeedsTypeOK failed.
 Attempted to apply tuple

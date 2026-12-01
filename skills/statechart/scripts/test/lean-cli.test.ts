@@ -1,3 +1,5 @@
+// 验证 lean-cli 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
@@ -15,6 +17,7 @@ const entryTs = path.join(here, "../statechart.ts");
 const launcher = path.join(here, "../statechart");
 const read = (file: string) => fs.readFileSync(file, "utf8");
 
+// 执行命令行集成测试（runCli）。
 function runCli(input: {
   args: string[];
   env?: NodeJS.ProcessEnv;
@@ -44,7 +47,7 @@ for (const name of fs.readdirSync(corpus).sort()) {
       const expectedExit = Number(read(path.join(dir, "expected.exit")).trim());
       assert.equal(r.stderr, "");
       assert.equal(r.status, expectedExit);
-      assert.equal(read(path.join(out, "report.md")), read(path.join(dir, "report.md")));
+      assert.equal(read(path.join(out, "report.md")), read(path.join(dir, "report.expected.txt")));
       assert.equal(read(path.join(out, "lemmas.mmd")), read(path.join(dir, "lemmas.mmd")));
       assert.equal(read(path.join(out, "facts.json")), read(path.join(dir, "facts.json")));
       const expectedProof = path.join(dir, "proof.mmd");

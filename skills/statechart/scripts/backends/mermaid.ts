@@ -1,3 +1,5 @@
+// 将图表中间表示转换为 Mermaid 文本。
+
 import { append, byText, type Chart, type ChartState, type Region, tupleKey } from "../ir.ts";
 
 const BLANK = /\p{White_Space}/u;
@@ -99,6 +101,7 @@ const within = (parent: string[], path: string[]) =>
   path.length >= parent.length && parent.every((p, i) => path[i] === p);
 const wayIn = (e: Edge) => tupleKey([e.start, e.from]);
 
+// 收集图中需要绘制的边（drawnEdges）。
 export function drawnEdges(r: Region): Edge[] {
   let out: Edge[] = [];
   for (const s of r.states)
@@ -144,6 +147,7 @@ const MARK_STYLES = {
   mayBreak: "fill:#fff3e6,stroke:#e8730c,stroke-width:2.5px,color:#b85a06",
 };
 
+// 生成 Mermaid 图表文本行（mermaidLines）。
 export function mermaidLines(chart: Chart) {
   let next = 0;
   const marks: string[] = [];

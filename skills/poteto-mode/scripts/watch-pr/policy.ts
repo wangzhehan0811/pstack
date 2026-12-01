@@ -1,3 +1,5 @@
+// 根据检查、评审和堆叠关系决定下一步动作。
+
 import {
   WatcherQueryError,
   resolveChecks,
@@ -5,6 +7,7 @@ import {
 } from "./github.ts";
 import type * as T from "./types.ts";
 import { nonEmpty } from "./types.ts";
+// 评估 GitHub 合并条件（assessGitHubMerge）。
 export function assessGitHubMerge(args: {
   readonly mergeStateStatus: T.MergeStateStatus;
   readonly headRollupState: T.RollupState;
@@ -30,6 +33,7 @@ export function assessGitHubMerge(args: {
     headRollupState: args.headRollupState,
   };
 }
+// 汇总合并条件的评估结果（mergeAssessment）。
 async function mergeAssessment(
   reader: T.GitHubReader,
   facts: T.PullRequestFacts
@@ -56,6 +60,7 @@ const AUTOMATION_TOKENS = [
   "pr review automation",
   "review automation",
 ] as const;
+// 读取当前拉取请求状态快照（readSnapshot）。
 export async function readSnapshot(args: {
   readonly reader: T.GitHubReader;
   readonly context: T.PrContext;
@@ -145,6 +150,7 @@ const conflictBlocker = (row: T.PrSnapshot): T.MergeBlocker | null =>
     row.facts.mergeStateStatus === "CONFLICTING")
     ? { kind: "merge-conflicts", pr: row.context, facts: row.facts }
     : null;
+// 判断评审讨论是否阻断交付（threadBlocker）。
 function threadBlocker(row: T.PrSnapshot): T.MergeBlocker | null {
   if (row.kind !== "open") return null;
   const threads = nonEmpty(row.threads);
@@ -157,6 +163,7 @@ const ciBlocker = (row: T.PrSnapshot): T.MergeBlocker | null =>
   (row.ci.kind === "ci-failing" || row.ci.kind === "ci-github-rejected")
     ? { kind: "failing-checks", pr: row.context, ci: row.ci }
     : null;
+// 说明门禁未通过的原因（gateReason）。
 function gateReason(
   row: T.PrSnapshot,
   allowDraft: boolean
@@ -168,6 +175,7 @@ function gateReason(
     ? "changes-requested"
     : null;
 }
+// 构造门禁阻断结果（gateBlocker）。
 function gateBlocker(
   row: T.PrSnapshot,
   allowDraft: boolean
@@ -180,6 +188,7 @@ function gateBlocker(
     ? null
     : { kind: "merge-gate", pr: row.context, reason };
 }
+// 判断当前变更是否具备推进条件（readyContribution）。
 function readyContribution(
   row: T.PrSnapshot,
   allowDraft: boolean
@@ -215,6 +224,7 @@ function readyContribution(
     },
   };
 }
+// 按交付状态归类拉取请求（classifyPr）。
 export function classifyPr(
   row: T.PrSnapshot,
   allowDraft = false
@@ -234,6 +244,7 @@ export function classifyPr(
     ? { kind: "merged", pr: ready }
     : { kind: "ready", pr: ready };
 }
+// 按优先层级选择堆叠处理决策（selectTierMajorStackDecision）。
 export function selectTierMajorStackDecision(
   rows: T.NonEmpty<T.PrSnapshot>,
   allowDraft = false
@@ -284,6 +295,7 @@ export interface VerdictStamp<M extends T.WatchMode = T.WatchMode> {
     mode: M2
   ): Envelope<M2> & P;
 }
+// 创建统一格式的决策结果（verdictFactory）。
 export function verdictFactory<M extends T.WatchMode>(
   clock: WatchClock,
   mode: M
@@ -308,6 +320,7 @@ export function verdictFactory<M extends T.WatchMode>(
   }
   return stamp;
 }
+// 构造阻断结论（blockerVerdict）。
 function blockerVerdict(
   stamp: VerdictStamp,
   blocker: T.MergeBlocker
@@ -327,6 +340,7 @@ function blockerVerdict(
     }
   }
 }
+// 构造状态查询结论（statusQueryVerdict）。
 export function statusQueryVerdict(
   stamp: VerdictStamp,
   failures: number,
@@ -362,6 +376,7 @@ type StepResult<V> =
       readonly onDeadline?: () => V;
     }
   | { readonly kind: "continue" };
+// 轮询直到进入终态或达到边界（pollUntilTerminal）。
 async function pollUntilTerminal<V>(args: {
   readonly dependencies: RunDependencies;
   readonly options: T.PollingOptions;
@@ -420,6 +435,7 @@ async function pollUntilTerminal<V>(args: {
     }
   }
 }
+// 执行单个拉取请求的处理流程（runSimple）。
 export async function runSimple(args: {
   readonly dependencies: RunDependencies;
   readonly contexts: T.NonEmpty<T.PrContext>;
@@ -557,6 +573,7 @@ const orderedRows = (state: QueueState): T.PrSnapshot[] =>
   });
 const activeRows = (state: QueueState): T.PrSnapshot[] =>
   orderedRows(state).filter((row) => row.kind !== "merged");
+// 规划堆叠处理队列（planQueue）。
 export function planQueue(state: QueueState, now: number): QueueState {
   if (state.work !== null) return state;
   if (state.snapshots.size === 0 || now >= state.nextSweepAt) {
@@ -577,6 +594,7 @@ export interface QueueSnapshotResult {
   readonly state: QueueState;
   readonly completedSweepRows: T.NonEmpty<T.PrSnapshot> | null;
 }
+// 将最新快照应用到处理队列（applyQueueSnapshot）。
 export function applyQueueSnapshot(
   state: QueueState,
   snapshot: T.PrSnapshot,
@@ -647,6 +665,7 @@ export type QueueEvaluation =
         | { readonly kind: "merge-queue"; readonly unmergedCount: number };
       readonly emit: boolean;
     };
+// 评估队列中可推进的项目（evaluateQueue）。
 export function evaluateQueue(
   state: QueueState,
   now: number,
@@ -710,6 +729,7 @@ export function evaluateQueue(
     emit: state.lastWaitKey !== key,
   };
 }
+// 按队列顺序执行处理流程（runQueued）。
 export async function runQueued(args: {
   readonly dependencies: RunDependencies;
   readonly contexts: T.NonEmpty<T.PrContext>;

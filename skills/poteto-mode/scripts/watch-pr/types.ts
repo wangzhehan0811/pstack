@@ -1,9 +1,13 @@
+// 定义模块间共享的数据结构与协议。
+
 declare const prNumberBrand: unique symbol;
 export type PrNumber = number & { readonly [prNumberBrand]: "PrNumber" };
 export type NonEmpty<T> = readonly [T, ...T[]];
+// 校验字符串非空（nonEmpty）。
 export function nonEmpty<T>(items: readonly T[]): NonEmpty<T> | null {
   return items.length === 0 ? null : [items[0], ...items.slice(1)];
 }
+// 解析并校验拉取请求编号（parsePrNumber）。
 export function parsePrNumber(value: unknown, label = "PR number"): PrNumber {
   if (typeof value !== "number" || !Number.isInteger(value) || value <= 0)
     throw new Error(`${label} must be a positive integer`);
@@ -231,15 +235,15 @@ export type QueryFailure =
       readonly rawValue: string;
     };
 /**
- * `frontier` names the lowest unmerged PR that is actually waiting, and
- * `pending` is that PR's checks only. Pooling every row's pending under the
- * bottom PR's number misattributed upstack waits to the frontier.
+ * `frontier` 命名实际正在等待的最低未合并 PR，并且
+ * `pending` 仅为PR 的支票。将每一行的待处理行合并到
+ * 底部 PR 的编号错误分配的 upstack 等待到边界。
  *
- * This decision serves single and `--stack` mode. Queued mode deliberately
- * reports its own merge frontier instead: when that PR is blocker-free it
- * emits a merge-queue wait that ignores upstack pending, because upstack
- * checks do not block the frontier's merge. That is the Python watcher's
- * contract, not an attribution bug.
+ * 此决定服务于单机和`--stack`模式。故意排队模式
+ * 相反，报告其自己的合并边界：当 PR 没有阻塞时，它
+ * 发出合并队列等待，忽略 upstack 挂起，因为 upstack
+ * 检查不会阻止边境的合并。这是Python观察者的
+ * 合同，而不是归因错误。
  */
 export interface WaitingDecision {
   readonly kind: "waiting";

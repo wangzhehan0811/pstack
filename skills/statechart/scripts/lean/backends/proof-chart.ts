@@ -1,3 +1,5 @@
+// 生成证明步骤与目标的流程图结构。
+
 import {
   BLOCK_HYPS,
   BLOCK_LINES,
@@ -44,6 +46,7 @@ const hypLine = (prefix: string, h: Hyp): string => {
   return clipLine(raw, LINE_WIDTH);
 };
 
+// 找出证明步骤新增的假设（newAssumptions）。
 function newAssumptions(input: {
   entryGoal: Goal;
   parentLastGoal: Goal | undefined;
@@ -68,6 +71,7 @@ function newAssumptions(input: {
   return added;
 }
 
+// 按展示顺序排列证明假设（orderHypsForDisplay）。
 function orderHypsForDisplay(hyps: readonly Hyp[]): Hyp[] {
   const named: Hyp[] = [];
   const inaccessible: Hyp[] = [];
@@ -78,6 +82,7 @@ function orderHypsForDisplay(hyps: readonly Hyp[]): Hyp[] {
   return [...named, ...inaccessible];
 }
 
+// 整理证明块中间位置的假设（midBoxAssumptions）。
 function midBoxAssumptions(input: {
   entryGoal: Goal;
   lastGoal: Goal | undefined;
@@ -91,6 +96,7 @@ function midBoxAssumptions(input: {
   return orderHypsForDisplay(raw.filter((h) => !entryAddedNames.has(h.name)));
 }
 
+// 生成证明策略文本行（tacticLines）。
 function tacticLines(block: Drawn, stepById: ReadonlyMap<StepId, Step>): string[] {
   const raw: string[] = [];
   for (const sid of block.steps) {
@@ -112,6 +118,7 @@ function tacticLines(block: Drawn, stepById: ReadonlyMap<StepId, Step>): string[
   return raw;
 }
 
+// 收集证明步骤调用的引理（invokedLemmas）。
 function invokedLemmas(input: {
   block: Drawn;
   stepById: ReadonlyMap<StepId, Step>;
@@ -146,6 +153,7 @@ function invokedLemmas(input: {
   return [...collectFromSteps(input.block.steps)].sort(byText);
 }
 
+// 生成间接信任依赖标记（restsOnBadge）。
 function restsOnBadge(kinds: ReadonlySet<DoubtKind> | undefined): string {
   if (!kinds || kinds.size === 0) return "Depends on unproven gap";
   const parts: string[] = [];
@@ -157,6 +165,7 @@ function restsOnBadge(kinds: ReadonlySet<DoubtKind> | undefined): string {
   return `Depends on ${parts.join(" / ")}`;
 }
 
+// 生成证明节点的信任状态标记（trustBadgeOf）。
 function trustBadgeOf(block: Drawn): string | undefined {
   if (block.marks.has("error")) {
     return block.errorLabel
@@ -169,6 +178,7 @@ function trustBadgeOf(block: Drawn): string | undefined {
   return undefined;
 }
 
+// 构建证明步骤流程图（buildProofChart）。
 export function buildProofChart(input: {
   budgeted: BudgetedBlocks;
   script: Script;

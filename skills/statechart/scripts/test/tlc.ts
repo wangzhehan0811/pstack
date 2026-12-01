@@ -1,3 +1,5 @@
+// tlc 模块：提供状态图测试使用的辅助能力。
+
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -19,6 +21,7 @@ const stepsIn = (text: string) =>
   Math.max((text.match(/^State \d+: (?!Stuttering$)/gm)?.length ?? 0) - 1, 0) +
   (text.match(/^Back to state \d+: </gm)?.length ?? 0);
 
+// 读取测试模型的性质声明（properties）。
 function properties(cfg: string) {
   const names: string[] = [];
   let section = "";
@@ -30,6 +33,7 @@ function properties(cfg: string) {
   return names;
 }
 
+// 执行 TLC 模型检查（tlc）。
 function tlc(dir: string, module: string, cfg: string) {
   const run = `alone-${fs.readdirSync(dir).length}`;
   const file = path.join(dir, `${run}.cfg`);
@@ -63,6 +67,7 @@ function tlc(dir: string, module: string, cfg: string) {
   return { status: r.status, out, broke, steps: stepsIn(out) };
 }
 
+// 独立运行检查以隔离场景影响（alone）。
 function alone(cfg: string, rule: string) {
   const lines: string[] = [];
   let section = "";
@@ -87,6 +92,7 @@ export type Verdict = {
   report: string;
 };
 
+// 比较两种检查方式的结果是否一致（agrees）。
 export function agrees(module: string, files: { [name: string]: string[] }, cfg: string): Verdict {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-plain-"));
   try {

@@ -1,3 +1,5 @@
+// 遍历状态转移关系并记录可达路径。
+
 import {
   type Bug,
   byText,
@@ -13,6 +15,7 @@ import {
   type Walk,
 } from "../ir.ts";
 
+// 遍历状态图并建立索引（walk）。
 export function walk(graph: Graph): Walk {
   const ids: string[] = [];
   const states: State[] = [];
@@ -98,6 +101,7 @@ export function walk(graph: Graph): Walk {
   };
 }
 
+// 确定状态图的绘制顺序（drawOrder）。
 export function drawOrder({ depth, nameRank }: Walk) {
   const n = depth.length;
   let deepest = 0;
@@ -110,6 +114,7 @@ export function drawOrder({ depth, nameRank }: Walk) {
   return { order, rank };
 }
 
+// 收集失败规则对应的反例路径（bugs）。
 export function bugs(graph: Graph, { ids, from, via, reached }: Walk = walk(graph)) {
   const ends = new Map<string, string>();
   for (const [id, s] of graph.states) for (const rule of s.ends ?? []) ends.set(ruleKey(rule), id);

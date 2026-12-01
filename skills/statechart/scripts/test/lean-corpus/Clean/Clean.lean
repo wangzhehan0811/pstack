@@ -23,3 +23,4 @@ theorem main (n : Nat) : ∃ k, double n = 2 * k := by
     omega
 
 end Clean
+-- Clean 测试规格：供状态图或证明分析工具验证对应场景。

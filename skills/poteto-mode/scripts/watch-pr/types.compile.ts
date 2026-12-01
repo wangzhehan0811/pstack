@@ -1,3 +1,5 @@
+// types.compile 模块：提供状态图测试使用的辅助能力。
+
 import { parsePrNumber } from "./types.ts";
 import type {
   CiClean,
@@ -64,8 +66,8 @@ const ready = {
 
 void ready;
 
-// PR 179929's shape. Each assertion below stays a single short statement so a
-// reformat cannot drift the directive away from the line that actually errors.
+// PR 179929 的形状。下面的每个断言都是一个简短的陈述，因此
+// 重新格式化不能使指令偏离实际出错的行。
 const refused = {
   kind: "allowed",
   basis: "rollup",

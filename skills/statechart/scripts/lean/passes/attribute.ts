@@ -1,3 +1,5 @@
+// 把证明步骤和依赖归属到对应证明块。
+
 import type { Close, Event, Goal, GoalId, ProofTree, Script } from "../ir.ts";
 
 type WalkResult = {
@@ -17,6 +19,7 @@ const dedupe = (items: readonly GoalId[]): GoalId[] => {
   return out;
 };
 
+// 将证明依赖归属到对应步骤和证明块（attribute）。
 export function attribute(script: Script): ProofTree {
   const goalById = new Map<GoalId, Goal>();
   for (const g of script.goals) goalById.set(g.id, g);

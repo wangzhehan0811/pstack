@@ -1,26 +1,30 @@
+<a id="mutualmain"></a>
 # Mutual.main
 
-Clean. Closed proof resting on standard axioms at most (Quot.sound, propext).
+验证通过。闭合证明最多只依赖标准公理（Quot.sound，propext）。
 
-File: `Mutual.lean` · Module: `Mutual` · Lean: `v4.34.1`
-Lemmas: 3 drawn of 3 · Proof blocks: 1 drawn of 1.
+文件：`Mutual.lean` · 模块：`Mutual` · Lean：`v4.34.1`
+引理：3 个中的 3 个 · 证明块：1 个中的 1 个。
 
-## Axioms
-- `Quot.sound` (standard)
-- `propext` (standard)
+<a id="axioms"></a>
+## 公理
+- `Quot.sound`（标准）
+- `propext`（标准）
 
-## Goals
-- **root** (clean, assigned, proof)
+<a id="goals"></a>
+## 证明目标
+- **根**（通过、已赋值、证明）
   `n : Nat`
   `⊢ n ≥ 0 ∧ n ≥ 0`
-  Tactics: `exact ⟨even_ge n, odd_ge n⟩`
+  证明策略：`exact ⟨even_ge n, odd_ge n⟩`
 
-## Lemmas
-- `Mutual.main` (theorem, Mutual:20) — Combines both mutual theorems.
+<a id="lemmas"></a>
+## 引理
+- `Mutual.main`（定理，相互：20） - 结合两个相互定理。
   `∀ (n : Nat), n ≥ 0 ∧ n ≥ 0`
-- `Mutual.even_ge` (theorem, Mutual:5) — Every even step is reflexive.
+- `Mutual.even_ge`（定理，相互：5） - 每个偶数步都是自反的。
   `∀ (n : Nat), n ≥ 0`
-  Library: Decidable.byContradiction, Eq.symm, Eq.trans, Int.add_one_le_of_lt, Int.natCast_add, Int.sub_nonneg_of_le, Lean.Omega.Constraint.addInequality_sat, Lean.Omega.Constraint.combine_sat', Lean.Omega.Constraint.not_sat'_of_isImpossible, Lean.Omega.Int.add_congr, Lean.Omega.Int.ofNat_le_of_le, Lean.Omega.Int.ofNat_lt_of_lt, Lean.Omega.Int.sub_congr, Lean.Omega.LinearCombo.add_eval, Lean.Omega.LinearCombo.coordinate_eval_0, Lean.Omega.LinearCombo.sub_eval, Lean.Omega.tidy_sat, Nat.lt_of_not_le, le_of_le_of_eq, of_decide_eq_true
-- `Mutual.odd_ge` (theorem, Mutual:12) — Every odd step is reflexive.
+  库：Decidable.byContradiction、Eq.symm、Eq.trans、Int.add_one_le_of_lt、Int.natCast_add、Int.sub_nonneg_of_le、Lean.Omega.Constraint.addInequality_sat、Lean.Omega.Constraint.combine_sat'、 Lean.Omega.Constraint.not_sat'_of_isImpossible，Lean.Omega.Int.add_congr，Lean.Omega.Int.ofNat_le_of_le，Lean.Omega.Int.ofNat_lt_of_lt，Lean.Omega.Int.sub_congr，Lean.Omega.LinearCombo.add_eval，Lean.Omega.LinearCombo.coordinate_eval_0，Lean.Omega.LinearCombo.sub_eval，Lean.Omega.tidy_sat， Nat.lt_of_not_le、le_of_le_of_eq、of_decide_eq_true
+- `Mutual.odd_ge`（定理，相互：12）——每个奇怪的步骤都是自反的。
   `∀ (n : Nat), n ≥ 0`
-  Library: Decidable.byContradiction, Eq.symm, Eq.trans, Int.add_one_le_of_lt, Int.natCast_add, Int.sub_nonneg_of_le, Lean.Omega.Constraint.addInequality_sat, Lean.Omega.Constraint.combine_sat', Lean.Omega.Constraint.not_sat'_of_isImpossible, Lean.Omega.Int.add_congr, Lean.Omega.Int.ofNat_le_of_le, Lean.Omega.Int.ofNat_lt_of_lt, Lean.Omega.Int.sub_congr, Lean.Omega.LinearCombo.add_eval, Lean.Omega.LinearCombo.coordinate_eval_0, Lean.Omega.LinearCombo.sub_eval, Lean.Omega.tidy_sat, Nat.lt_of_not_le, le_of_le_of_eq, of_decide_eq_true
+  库：Decidable.byContradiction、Eq.symm、Eq.trans、Int.add_one_le_of_lt、Int.natCast_add、Int.sub_nonneg_of_le、Lean.Omega.Constraint.addInequality_sat、Lean.Omega.Constraint.combine_sat'、 Lean.Omega.Constraint.not_sat'_of_isImpossible，Lean.Omega.Int.add_congr，Lean.Omega.Int.ofNat_le_of_le，Lean.Omega.Int.ofNat_lt_of_lt，Lean.Omega.Int.sub_congr，Lean.Omega.LinearCombo.add_eval，Lean.Omega.LinearCombo.coordinate_eval_0，Lean.Omega.LinearCombo.sub_eval，Lean.Omega.tidy_sat， Nat.lt_of_not_le、le_of_le_of_eq、of_decide_eq_true

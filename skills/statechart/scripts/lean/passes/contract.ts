@@ -1,3 +1,5 @@
+// 合并可收缩结构，保留外部可见的连接关系。
+
 import {
   byText,
   type Decl,
@@ -10,6 +12,7 @@ import {
   type Through,
 } from "../ir.ts";
 
+// 检查依赖图是否无环（checkAcyclic）。
 function checkAcyclic(lemmas: ReadonlyMap<string, Lemma>, start: string): void {
   const state = new Map<string, 1 | 2>();
   const stack: string[] = [];
@@ -34,6 +37,7 @@ function checkAcyclic(lemmas: ReadonlyMap<string, Lemma>, start: string): void {
   visit(start);
 }
 
+// 收缩可合并的图结构（contract）。
 export function contract(facts: Facts): LemmaGraph {
   const decls = new Map<string, Decl>();
   for (const d of facts.decls) decls.set(d.name, d);

@@ -1,11 +1,14 @@
-# CounterTieInGraph
+<a id="countertieingraph"></a>
+# 反捆绑图
 
-TLC reached 4 states and 6 steps. The chart draws 4 states and 6 arrows.
+TLC达到4个状态6个步骤。该图表绘制了 4 个状态和 6 个箭头。
 
-## OneOrThree breaks
-The shortest path has 1 step:
+<a id="oneorthree-breaks"></a>
+## 一次或三次休息
+最短路径有 1 步：
 0. 0
-1. Inc: 1
+1. 公司：1
 
-## Rules that hold
+<a id="rules-that-hold"></a>
+## 通过检查的规则
 NoDeadlock

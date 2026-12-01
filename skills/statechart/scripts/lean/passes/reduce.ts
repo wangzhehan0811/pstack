@@ -1,5 +1,8 @@
+// 删除依赖图中的冗余传递边。
+
 import { edgeKey, type Lemma, type LemmaGraph, type Through, type Trust } from "../ir.ts";
 
+// 按依赖种类计算可达节点（reachByKind）。
 function reachByKind(graph: LemmaGraph, kind: Through): Map<string, Set<string>> {
   const memo = new Map<string, Set<string>>();
   const visit = (name: string): Set<string> => {
@@ -21,6 +24,7 @@ function reachByKind(graph: LemmaGraph, kind: Through): Map<string, Set<string>>
   return memo;
 }
 
+// 移除引理图中的冗余传递依赖（reduceLemmas）。
 export function reduceLemmas(input: { graph: LemmaGraph; trust: Trust }): LemmaGraph {
   const { graph, trust } = input;
   const protectedEdges = new Set<string>();

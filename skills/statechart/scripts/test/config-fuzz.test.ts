@@ -1,3 +1,5 @@
+// 验证 config-fuzz 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -98,6 +100,7 @@ const tableOf = (reading: Reading) => {
   return reading.table;
 };
 
+// 创建可复现的伪随机数生成器（mulberry32）。
 function mulberry32(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -107,6 +110,7 @@ function mulberry32(seed: number) {
   };
 }
 
+// 生成测试输入（generate）。
 function generate(random: () => number) {
   const int = (n: number) => Math.floor(random() * n);
   const pick = <T>(list: T[]) => list[int(list.length)];
@@ -155,6 +159,7 @@ function generate(random: () => number) {
   return { text: `${text}\n`, mutated: mutations > 0 };
 }
 
+// 通过 TLC 读取测试配置（readInTlc）。
 function readInTlc(files: string[], jar: string) {
   const r = spawnSync(
     process.env.JAVA || "java",
@@ -172,6 +177,7 @@ function readInTlc(files: string[], jar: string) {
   return readings;
 }
 
+// 检查测试规格能否通过 TLC 启动校验（passesTlcStartChecks）。
 function passesTlcStartChecks(reading: Reading) {
   if (reading.error) return false;
   const table = tableOf(reading);
@@ -185,6 +191,7 @@ function passesTlcStartChecks(reading: Reading) {
   return table.SPECIFICATION ? !table.INIT && !table.NEXT : Boolean(table.INIT);
 }
 
+// 构造测试模型（model）。
 function model(reading: Reading | undefined) {
   if (!reading || reading.error) return reading;
   const { overrides, modConstants, modOverrides } = reading;

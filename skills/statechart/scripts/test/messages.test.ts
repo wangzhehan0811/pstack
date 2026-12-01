@@ -1,3 +1,5 @@
+// 验证 messages 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";

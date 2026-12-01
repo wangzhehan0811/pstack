@@ -1,3 +1,5 @@
+// 将检查结果关联到图中的节点和边。
+
 import {
   findLoop,
   findTrace,
@@ -32,6 +34,7 @@ export const finder = (graph: Graph, names: string[]) => {
   return find;
 };
 
+// 将规则失败标记关联到状态（mark）。
 export function mark(
   graph: Graph,
   marks: Iterable<Mark>,
@@ -54,12 +57,14 @@ export function mark(
   return past;
 }
 
+// 标记没有后继转移的状态（deadEnds）。
 export function deadEnds(graph: Graph, rule: Rule) {
   const from = new Set<string>();
   for (const t of graph.steps) from.add(t.from);
   for (const [id, s] of graph.states) if (!s.past && !from.has(id)) s.breaks.push(rule);
 }
 
+// 补充约束边界之外的反例末端状态（addPast）。
 export function addPast(
   graph: Graph,
   counterexample: TraceState[],
@@ -95,6 +100,7 @@ export function addPast(
   if (from !== undefined && last.past && !taken(to)) graph.steps.push({ from, to, action });
 }
 
+// 将循环反例关联到状态图（lasso）。
 export function lasso(
   graph: Graph,
   trace: Trace,

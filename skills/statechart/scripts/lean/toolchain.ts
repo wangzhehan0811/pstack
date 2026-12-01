@@ -1,3 +1,5 @@
+// 定位并准备 Lean 工具链及证明提取环境。
+
 import { SUPPORTED_LEAN } from "./ir.ts";
 
 export type PlatformKey = "darwin_aarch64" | "darwin_x86_64" | "linux_x86_64" | "linux_aarch64";
@@ -31,6 +33,7 @@ export const SUPPORTED_RELEASES: Readonly<Record<string, LeanRelease>> = {
   },
 };
 
+// 解析项目的 Lean 工具链声明（parseLeanToolchain）。
 export function parseLeanToolchain(raw: string): string {
   const line = raw
     .split(/\r?\n/)
@@ -43,6 +46,7 @@ export function parseLeanToolchain(raw: string): string {
   return tag.startsWith("v") ? tag : `v${tag}`;
 }
 
+// 校验 Lean 版本是否受支持（assertSupportedLean）。
 export function assertSupportedLean(version: string): string {
   if (!(version in SUPPORTED_RELEASES))
     throw new Error(
@@ -51,6 +55,7 @@ export function assertSupportedLean(version: string): string {
   return version;
 }
 
+// 确定工具下载所需的平台标识（platformKeyOf）。
 export function platformKeyOf(input: { platform: string; arch: string }): PlatformKey | undefined {
   if (input.platform === "darwin" && input.arch === "arm64") return "darwin_aarch64";
   if (input.platform === "darwin" && input.arch === "x64") return "darwin_x86_64";
@@ -59,6 +64,7 @@ export function platformKeyOf(input: { platform: string; arch: string }): Platfo
   return undefined;
 }
 
+// 通过 mise 定位 Lean 工具（miseLeanTool）。
 export function miseLeanTool(input: {
   version: string;
   platform: PlatformKey;

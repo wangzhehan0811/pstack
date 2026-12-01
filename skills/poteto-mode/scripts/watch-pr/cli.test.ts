@@ -1,3 +1,5 @@
+// 验证 cli 模块的公开行为、边界条件与回归场景。
+
 import { describe, expect, it } from "bun:test";
 import { type CliRuntime, main, parseArgs } from "./cli.ts";
 import { fakeReader, passingCheck } from "./fakes.test-helper.ts";
@@ -7,6 +9,7 @@ import { parsePrNumber } from "./types.ts";
 
 const silentIo = { stdout: () => {}, stderr: () => {} };
 
+// 构造命令行测试使用的运行环境（testRuntime）。
 function testRuntime(reader: GitHubReader): {
   readonly runtime: CliRuntime;
   readonly stdout: string[];

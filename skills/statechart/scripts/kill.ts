@@ -1,3 +1,5 @@
+// 终止任务及其关联的子进程。
+
 import { spawn } from "node:child_process";
 
 export const killGroup = (pid: number) =>

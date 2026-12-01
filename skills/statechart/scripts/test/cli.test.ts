@@ -1,3 +1,5 @@
+// 验证 cli 模块的公开行为、边界条件与回归场景。
+
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
@@ -15,6 +17,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const corpus = path.join(here, "corpus");
 const read = (file: string) => fs.readFileSync(file, "utf8");
 
+// 执行命令并返回结果（run）。
 function run(
   dir: string,
   {
@@ -71,6 +74,7 @@ function run(
   };
 }
 
+// 将测试场景复制到临时目录（copyCase）。
 function copyCase(name: string, edit: (dir: string) => void = () => {}) {
   const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "statechart-case-")), name);
   fs.cpSync(path.join(corpus, name), dir, { recursive: true });
@@ -93,7 +97,7 @@ for (const name of fs.readdirSync(corpus)) {
     const first = path.join(dir, "verdict-1.exit");
     const plain = fs.existsSync(first) ? Number(read(first)) : 0;
     assert.equal(r.status, plain === 0 ? 0 : [11, 12, 13].includes(plain) ? 1 : 2);
-    assert.equal(r.report, read(path.join(dir, "report.md")));
+    assert.equal(r.report, read(path.join(dir, "report.expected.txt")));
     assert.equal(read(path.join(r.out, "chart.mmd")), read(path.join(dir, "chart.mmd")));
     assert.deepEqual(r.files, ["chart.mmd", "report.md", "tlc.out", ...named(r.report)].sort());
     for (const f of r.files) assert.doesNotMatch(read(path.join(r.out, f)), /@!@!@/, f);
@@ -102,6 +106,7 @@ for (const name of fs.readdirSync(corpus)) {
   });
 }
 
+// 模拟 TLC 在 Windows 下的输出格式（asTlcPrintsOnWindows）。
 function asTlcPrintsOnWindows(text: string) {
   const lines = text.split("\n");
   let depth = 0;
@@ -125,7 +130,7 @@ for (const name of fs.readdirSync(corpus)) {
     const first = path.join(dir, "verdict-1.exit");
     const plain = fs.existsSync(first) ? Number(read(first)) : 0;
     assert.equal(r.status, plain === 0 ? 0 : [11, 12, 13].includes(plain) ? 1 : 2);
-    assert.equal(r.report, read(path.join(corpus, name, "report.md")));
+    assert.equal(r.report, read(path.join(corpus, name, "report.expected.txt")));
     assert.equal(read(path.join(r.out, "chart.mmd")), read(path.join(corpus, name, "chart.mmd")));
     for (const f of r.files) assert.doesNotMatch(read(path.join(r.out, f)), /\r|@!@!@/, f);
   });
@@ -238,7 +243,7 @@ test("the order of TLC's dump and its state IDs do not change the chart or the r
       fs.writeFileSync(file, ["strict digraph DiskGraph {", ...lines, "}"].join("\n"));
     });
     const r = run(dir);
-    assert.equal(r.report, read(path.join(corpus, name, "report.md")), name);
+    assert.equal(r.report, read(path.join(corpus, name, "report.expected.txt")), name);
     assert.equal(
       read(path.join(r.out, "chart.mmd")),
       read(path.join(corpus, name, "chart.mmd")),
@@ -247,6 +252,7 @@ test("the order of TLC's dump and its state IDs do not change the chart or the r
   }
 });
 
+// 启动测试命令并记录进程（startCommand）。
 function startCommand(
   dir: string,
   parent: string,
@@ -279,6 +285,7 @@ function startCommand(
   );
 }
 
+// 在命令运行期间发送指定信号（signalWhile）。
 async function signalWhile<T extends { dir: string; reached: (parent: string) => boolean }>(
   signal: NodeJS.Signals,
   setup: (fakes: string) => T & { java?: string },
@@ -303,6 +310,7 @@ async function signalWhile<T extends { dir: string; reached: (parent: string) =>
   return phase;
 }
 
+// 校验目标进程已经退出（assertGone）。
 async function assertGone(pid: number) {
   for (let i = 0; ; i++) {
     let code: string | undefined;
@@ -310,7 +318,7 @@ async function assertGone(pid: number) {
       process.kill(pid, 0);
     } catch (error) {
       code = (error as NodeJS.ErrnoException).code;
-      // macOS gives EPERM for a process group of only zombies, until they are reaped.
+      // macOS 为仅由僵尸组成的进程组提供 EPERM，直到它们被收获。
       if (code !== "EPERM") {
         assert.equal(code, "ESRCH");
         return;
@@ -324,11 +332,13 @@ async function assertGone(pid: number) {
   }
 }
 
+// 校验临时目录或结果为空（assertEmpty）。
 async function assertEmpty(dir: string) {
   for (let i = 0; i < 250 && fs.readdirSync(dir).length; i++) await sleep(20);
   assert.deepEqual(fs.readdirSync(dir), []);
 }
 
+// 构造网格状态模型测试场景（gridCase）。
 function gridCase(n: number) {
   const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "statechart-case-")), "Grid");
   fs.cpSync(path.join(here, "grid"), dir, { recursive: true });
@@ -349,6 +359,7 @@ function gridCase(n: number) {
   return dir;
 }
 
+// 构造可控延迟的 Java 启动替身（sleepyJava）。
 function sleepyJava(fakes: string) {
   const java = path.join(fakes, "java.mjs");
   const pidFile = path.join(fakes, "java.pid");
@@ -1204,7 +1215,7 @@ test("an empty --out folder gets the chart and the report", () => {
   fs.mkdirSync(out);
   const r = run(path.join(corpus, "Login"), { args: ["--out", out] });
   assert.equal(r.stderr, "");
-  assert.equal(read(path.join(out, "report.md")), read(path.join(corpus, "Login", "report.md")));
+  assert.equal(read(path.join(out, "report.md")), read(path.join(corpus, "Login", "report.expected.txt")));
   assert.deepEqual(fs.readdirSync(out).sort(), ["chart.mmd", "report.md", "tlc.out"]);
 });
 
@@ -1312,7 +1323,7 @@ test("a nested comment hides all of its text, as in TLC", () => {
   });
   const r = run(dir);
   assert.equal(r.status, 0);
-  assert.equal(r.report, read(path.join(corpus, "Login", "report.md")));
+  assert.equal(r.report, read(path.join(corpus, "Login", "report.expected.txt")));
 });
 
 test("a string constant keeps the keywords and comment markers in it", () => {
@@ -1324,7 +1335,7 @@ test("a string constant keeps the keywords and comment markers in it", () => {
   );
   const r = run(dir);
   assert.equal(r.status, 1);
-  assert.equal(r.report, read(path.join(corpus, "TwoPhase", "report.md")));
+  assert.equal(r.report, read(path.join(corpus, "TwoPhase", "report.expected.txt")));
   assert.match(r.configs.ChartRun, /^CONSTANT RM = .*"INVARIANT \(\*".*"\\\\\* r2"/m);
   assert.deepEqual(r.configs.ChartRun.match(/^INVARIANT.*$/gm), ["INVARIANT ChartMark"]);
 });
@@ -1338,7 +1349,7 @@ test("TYPE and TYPE_CONSTRAINT are config keywords, as in TLC", () => {
   );
   const r = run(dir);
   assert.equal(r.status, 0);
-  assert.equal(r.report, read(path.join(corpus, "Login", "report.md")));
+  assert.equal(r.report, read(path.join(corpus, "Login", "report.expected.txt")));
   assert.match(r.configs.ChartRun, /^TYPE TypeOK$/m);
   assert.match(r.configs.ChartRun, /^TYPE_CONSTRAINT TypeOK$/m);
 });

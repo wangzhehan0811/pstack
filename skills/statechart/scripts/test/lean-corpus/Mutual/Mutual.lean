@@ -21,3 +21,4 @@ theorem main (n : Nat) : n ≥ 0 ∧ n ≥ 0 := by
   exact ⟨even_ge n, odd_ge n⟩
 
 end Mutual
+-- Mutual 测试规格：供状态图或证明分析工具验证对应场景。

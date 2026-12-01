@@ -1,6 +1,6 @@
 ---- MODULE DieHard ----
-\* The classic jug puzzle from Die Hard 3: a 3-gallon jug, a 5-gallon jug,
-\* and a fountain. Get exactly 4 gallons in the big jug.
+\* 《虎胆龙威 3》中的经典水罐拼图：一个 3 加仑的水罐，一个 5 加仑的水罐，
+\* 和一个喷泉。在大壶中倒入正好 4 加仑的水。
 EXTENDS Naturals
 
 VARIABLES big, small
@@ -32,7 +32,8 @@ Next ==
 
 Spec == Init /\ [][Next]_vars
 
-\* The puzzle's goal, written as a rule that should break: TLC's
-\* counterexample is the solution.
+\* 谜题的目标，写成应该打破的规则：TLC's
+\* 反例就是解决方案。
 NotSolved == big # 4
 ====
+\* DieHard 测试规格：供状态图或证明分析工具验证对应场景。

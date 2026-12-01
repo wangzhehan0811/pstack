@@ -1,31 +1,32 @@
 ---
 name: typescript-best-practices
-description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+description: "TypeScript 最佳实践。在读取或编辑任何 .ts 或 .tsx 文件时使用。"
 paths: ["**/*.ts", "**/*.tsx"]
 disable-model-invocation: true
 ---
 
-# TypeScript best practices
+<a id="typescript-best-practices"></a>
+# TypeScript 最佳实践
 
-Apply the **type-system-discipline** principle skill first.
+首先应用**类型系统规则**原则技能。
 
-| Rule | Summary |
+|规则|总结|
 |------|---------|
-| Discriminated unions | Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. |
-| Branded types | Brand primitives with `& { readonly __brand: "X" }` so they can't be mixed up. Validate once at the boundary. A brand comes from a verifying type guard (`input is AgentId`), never from `as`. |
-| Constructive modeling | Build the shape so the illegal value can't be constructed. `[T, ...T[]]` for non-empty, `[T, T][]` for even length, `start` plus `duration` for a range. Not a runtime guard, not a wish for refinement types. |
-| Simplest total type | Keep `T[]` while every operation on it stays total. Strengthen to `NonEmpty<T>` only where the loose type forces `!`, a cast, or a "should never happen" throw. |
-| `unknown` over `any` | External data is `unknown`. |
-| Schemas before guards | Before hand-writing a property-by-property type guard, use the repository's runtime schema library and infer the type from the schema, such as `z.infer`. |
-| No `as` casts | Every `as` is a runtime crash waiting. Cast only after validation. |
-| Narrowing hierarchy | Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`. |
-| Type guards | Must verify the claim. A lying guard is worse than `as` because the bug hides behind a name that says it's safe. Name them `isX` or `hasX`. |
-| Exhaustiveness | Inline `const _exhaustive: never = x;` in default arms so the compiler errors when a new variant is added. |
-| `satisfies` over `as` | Validates the value without widening literal types. |
-| Boundary validation | Parse where data crosses in, into a named domain type. `Record<string, unknown>` (however spelled) stops at that parse. Trust types inside. See the **boundary-discipline** principle skill. |
-| Schema-derived types | Reach for `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof` before declaring a new interface. |
-| Object args | Pass objects, not positional, so argument order is self-documenting. Skip on hot paths (per-frame render, tokenizers, parsers). |
-| Real tests | Don't mock what you can run. Prefer the framework's real test primitives with leak/disposable checks, and verify UI in a running build. Mock only what you can't run locally. |
-| Structured telemetry | Prefer structured logger diagnostics with enough context to debug from an id. No `console.log` in shipped code. |
+|受歧视的工会|具有 `kind` 字面判别式的模型变体，因此无法表示不可能的状态。没有可选的野战包。 |
+|品牌类型 |品牌基元带有 `& { readonly __brand: "X" }`，因此它们不会混淆。在边界处验证一次。品牌来自验证型防护装置 (`input is AgentId`)，而不是来自 `as`。 |
+|建设性建模 |构建形状，以便无法构建非法值。 `[T, ...T[]]` 表示非空，`[T, T][]` 表示偶数长度，`start` 加上 `duration` 表示范围。不是运行时守卫，也不是对细化类型的希望。 |
+|最简单的总型 |保留 `T[]`，同时对其进行的每次操作都保持完整。仅在松散类型迫使 `!`、投掷或“永远不应该发生”的投掷时加强到 `NonEmpty<T>`。 |
+| `unknown` 优于 `any` |外部数据为`unknown`。 |
+|守卫之前的模式|在手动编写逐个属性类型守卫之前，请使用存储库的运行时模式库并从模式推断类型，例如 `z.infer`。 |
+|没有 `as` 类型断言表 |每个 `as` 都是一个运行时崩溃等待。仅在验证后才进行投射。 |
+|缩小层次结构|判别开关 > `in` 运算符 > `typeof`/`instanceof` > 用户定义类型防护 > `as`。 |
+|类型守卫器 |必须验证索赔。说谎的守卫比 `as` 更糟糕，因为该错误隐藏在一个安全的名称后面。将它们命名为 `isX` 或 `hasX`。 |
+|详尽性|默认 Arm 中内联 `const _exhaustive: never = x;`，因此添加新变体时编译器会出错。 |
+| `satisfies` 优于 `as` |验证值而不扩大文字类型。 |
+|边界验证 |将数据交叉的位置解析为命名域类型。 `Record<string, unknown>`（无论拼写如何）在该解析处停止。信任里面的类型。请参阅**边界纪律**原则技能。 |
+|模式派生类型 |在声明新接口之前，请先找到 `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof`。 |
+|对象参数 |传递对象，而不是位置，因此参数顺序是自记录的。跳过热路径（每帧渲染、分词器、解析器）。 |
+|真实测试|不要嘲笑你能跑的东西。更喜欢框架的真实测试原语以及泄漏/一次性检查，并在运行的构建中验证 UI。仅模拟无法在本地运行的内容。 |
+|结构化遥测|更喜欢具有足够上下文的结构化记录器诊断，以便从 ID 进行调试。交付代码中没有 `console.log`。 |
 
-Examples: `references/patterns.md`.
+示例：`references/patterns.md`。

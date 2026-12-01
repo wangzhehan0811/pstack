@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+// 准备依赖后加载命令行入口，并将处理结果作为进程退出码。
 import { ensureDependenciesInstalled } from "../bootstrap.ts";
 
 ensureDependenciesInstalled();

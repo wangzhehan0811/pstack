@@ -9,3 +9,4 @@ Spec == Init /\ [][Next]_x
 NoJump == ~(x = 0 /\ x' = 3)
 NotThree == x # 3
 ====
+\* CounterDeadlock 测试规格：供状态图或证明分析工具验证对应场景。

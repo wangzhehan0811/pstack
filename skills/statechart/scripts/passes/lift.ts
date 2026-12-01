@@ -1,3 +1,5 @@
+// 将底层状态与转移提升为图表结构。
+
 import {
   append,
   type Chart,
@@ -9,6 +11,7 @@ import {
   unkey,
 } from "../ir.ts";
 
+// 将状态转移提升到父状态层次（liftToParents）。
 export function liftToParents(states: ChartState[], steps: ChartStep[]) {
   const depths = new Map<string, number>();
   const leaves = new Map<string, number>();
@@ -48,6 +51,7 @@ export function liftToParents(states: ChartState[], steps: ChartStep[]) {
   return kept;
 }
 
+// 将底层状态图提升为展示结构（lift）。
 export function lift(chart: Chart): Chart {
   const regions: Region[] = [];
   for (const r of chart.regions) {
