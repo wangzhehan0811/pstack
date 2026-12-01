@@ -75,18 +75,18 @@ const refused = {
   headRollupState: "FAILURE",
 } as const;
 
-// @ts-expect-error BLOCKED with a failing rollup is a refusal, not an allowance.
+// @ts-expect-error 汇总检查失败时，BLOCKED 表示拒绝合并，不能表示允许。
 const refusalIsNotAllowed: GitHubMergeAllowed = refused;
 
-// @ts-expect-error CI cannot be clean while GitHub refuses the merge.
+// @ts-expect-error GitHub 拒绝合并时，CI 不能被标为通过。
 const refusalIsNotClean: CiClean = { ...cleanCi, github: refused };
 
-// @ts-expect-error READY cannot carry the failing-checks exit code.
+// @ts-expect-error READY 状态不能携带检查失败的退出码。
 const readyWithBlockerExit: ReadyVerdict = { ...ready, exitCode: 4 };
 
 const unprovenPr = { kind: "ready-pr", context } as const;
 
-// @ts-expect-error An open READY row must carry positive readiness proof.
+// @ts-expect-error 处于打开状态的 READY 条目必须携带明确的就绪证据。
 const readyWithoutProof: ReadyPr = unprovenPr;
 
 void refusalIsNotAllowed;

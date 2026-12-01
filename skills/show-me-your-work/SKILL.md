@@ -5,14 +5,14 @@ disable-model-invocation: true
 ---
 
 <a id="show-me-your-work"></a>
-# 给我看看你的作品
+# 展示工作过程
 
 保留一份规范日志。
 
 <a id="the-format"></a>
 ## 格式
 
-单个 TSV 文件，每个决策一行。细胞保持单行。证据是指针，而不是文字表达。
+使用一个 TSV 文件，每项决策一行，每个单元格也只占一行。证据应填写可追溯的链接或路径，而不是长段说明。
 
 复制 `references/decision-log-template.tsv`（标题行）以启动干净日志。栏目：
 
@@ -27,10 +27,10 @@ disable-model-invocation: true
 
 ```
 ts	phase	decision	why	evidence	result
-2026-05-24T09:02:00Z	frame	counted the work first, about 100 components and roughly 75 hours	wanted to know the size before starting a long run	commit 3a9f1c2	found 5 things to sort out before starting
-2026-05-24T09:40:00Z	harness	took screenshots of the old version before changing anything	so we can compare old against new and catch any visual change	scripts/snapshot.sh, baseline/	saved 120 reference screenshots
-2026-05-24T11:15:00Z	widget	moved the widget styles over without changing how it looks	keep the change small and the result identical	commit 7c21e0a, pixel-diff 0	looks identical, tests pass
-2026-05-24T12:30:00Z	widget	threw out a helper's work because its screenshots were blank	checked the real files instead of trusting its summary	worktree reset	reverted, tightened the instructions for next time
+2026-05-24T09:02:00Z	frame	先估算工作量，约 100 个组件、75 小时	长时间执行前先明确规模	commit 3a9f1c2	发现 5 个需要先厘清的问题
+2026-05-24T09:40:00Z	harness	修改前先截取旧版本界面	用于比较新旧版本并发现视觉变化	scripts/snapshot.sh, baseline/	保存了 120 张基准截图
+2026-05-24T11:15:00Z	widget	迁移组件样式并保持外观不变	控制修改范围并保持结果一致	commit 7c21e0a, pixel-diff 0	外观一致，测试通过
+2026-05-24T12:30:00Z	widget	因辅助代理提供的截图为空白而放弃其修改	核查实际文件，不仅依赖摘要	worktree reset	已回退，并明确了后续执行要求
 ```
 
 <a id="logging-a-row"></a>
@@ -45,7 +45,7 @@ ts	phase	decision	why	evidence	result
 一次运行是一次代理对话，包括其后续回合及其任何摘要。接机、更换代理或新的聊天会开始新的运行。当一次运行添加到已有行的日志时，其第一行具有阶段 `start`，并且在另一次运行的 `start` 行之后其第一行也是如此。因此，稍后返回日志的运行首先读取日志的最后几行，以查看此后另一个运行是否写入。 `start` 行命名此运行未写入的之前的 `ts` 行范围，其证据命名此运行，例如其代理 ID。仅使用相位 `start`。
 
 <a id="where-it-lives"></a>
-## 它住在哪里
+## 存放位置
 
 默认情况下，日志是工作产物，未提交。将其保留在工作目录中的 `decisions.tsv` 中，或者当同时运行多个工作时将其保留在 `.audit/<task-slug>.tsv` 中，并将其保留在 git 之外。
 
@@ -60,7 +60,7 @@ ts	phase	decision	why	evidence	result
 <a id="audit-the-log-against-the-transcript"></a>
 ## 根据记录审核日志
 
-运行结束时，在交还之前，请检查日志是否属实。从活动工作区的会话目录中读取此运行的记录：在 Cursor 中，系统提示符命名的 `agent-transcripts/` 目录。在Claude Code、`~/.claude/projects/<slug>/`（工作空间路径中每个非字母或数字的字符都变成“-”）。在Pi、`~/.pi/agent/sessions/--<slug>--/`。在 Codex 中，`~/.codex/sessions/` 文件的第一行 `payload.cwd` 等于工作空间路径。不要遍历每个项目的目录。读取不相关的私人聊天记录。对照实际发生的情况来回顾本次跑步的行数。它们的每个部分都从此运行的 `start` 行之一开始，或者如果此运行创建了日志，则从第一行开始，并在另一次运行的下一个 `start` 行结束：
+运行结束时，在交还之前，请检查日志是否属实。从活动工作区的会话目录中读取此运行的记录：在 Cursor 中，系统提示符命名的 `agent-transcripts/` 目录。在Claude Code、`~/.claude/projects/<slug>/`（工作空间路径中每个非字母或数字的字符都变成“-”）。在Pi、`~/.pi/agent/sessions/--<slug>--/`。在 Codex 中，`~/.codex/sessions/` 文件的第一行 `payload.cwd` 等于工作空间路径。不要遍历所有项目的目录，那样会读到无关的私人聊天记录。应逐行对照本次运行实际发生的事情。它们的每个部分都从此运行的 `start` 行之一开始，或者如果此运行创建了日志，则从第一行开始，并在另一次运行的下一个 `start` 行结束：
 
 - 检查每一行是否都映射到真实的决策或操作。
 - 检查每一行的证据是否已解析并显示该行所主张的内容。

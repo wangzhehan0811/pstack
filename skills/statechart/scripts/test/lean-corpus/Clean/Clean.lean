@@ -1,16 +1,16 @@
 namespace Clean
 
-/-- Doubling a natural number preserves zero. -/
+/-- 零的两倍仍为零。 -/
 theorem double_zero : 0 + 0 = 0 := rfl
 
 def double (n : Nat) : Nat := n + n
 
-/-- Helper for successor doubling. -/
+/-- 关于后继数加倍的辅助引理。 -/
 theorem double_succ (n : Nat) : double (n + 1) = double n + 2 := by
   simp [double]
   omega
 
-/-- Every natural number has an even double. -/
+/-- 每个自然数的两倍都是偶数。 -/
 theorem main (n : Nat) : ∃ k, double n = 2 * k := by
   induction n with
   | zero =>

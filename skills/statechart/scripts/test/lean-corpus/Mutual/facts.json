@@ -23,7 +23,7 @@
       "isUserDef": false,
       "module": "Mutual",
       "line": 20,
-      "doc": "Combines both mutual theorems.",
+      "doc": "组合两个相互递归的定理。",
       "statement": "∀ (n : Nat), n ≥ 0 ∧ n ≥ 0",
       "group": [
         "Mutual.main"
@@ -49,7 +49,7 @@
       "isUserDef": false,
       "module": "Mutual",
       "line": 5,
-      "doc": "Every even step is reflexive.",
+      "doc": "偶数步骤满足自反性。",
       "statement": "∀ (n : Nat), n ≥ 0",
       "group": [
         "Mutual.even_ge",
@@ -78,7 +78,7 @@
       "isUserDef": false,
       "module": "Mutual",
       "line": 12,
-      "doc": "Every odd step is reflexive.",
+      "doc": "奇数步骤满足自反性。",
       "statement": "∀ (n : Nat), n ≥ 0",
       "group": [
         "Mutual.even_ge",

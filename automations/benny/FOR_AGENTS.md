@@ -44,17 +44,17 @@
 ### 我的配置
 
 - 源Slack 频道：`<channel>`
-- 可选操作通道：`<channel or none>`
+- 可选操作通道：`<频道，或填无>`
 - 存储库和默认分支：`<repo>`、`<branch>`
-- 追踪器：`<type, team, project, labels, intake status>`
-- 路线图：`<path or none>`
-- 问题分流身份：`<slack identity>`
-- 控制技能：`<configured skill or adapter>`
-- 特征图：`<committed same-repo path outside the copied pack, or behavior to paraphrase>`
-- 型号：`<triage, reproduce, code, media review>`
-- 状态表情符号字符串：`<seen, reproducing, reproduced, blocked, fixing, failed, pull request opened>`
-- 预算：`<polling, verdict wait, follow-up, repro, rejection, fix>`
-- 可选机器人令牌功能：`<none, file download, or editable operations status>`
+- 追踪器：`<类型、团队、项目、标签、接收状态>`
+- 路线图：`<路径，或填无>`
+- 问题分流身份：`<Slack 身份>`
+- 控制技能：`<已配置的技能或适配器>`
+- 特征图：`<同仓库中已提交且位于复制包之外的路径，或需要转述的行为>`
+- 模型：`<问题分流、复现、编码、媒体审查>`
+- 状态表情符号字符串：`<已查看、复现中、已复现、阻塞、修复中、失败、已创建拉取请求>`
+- 预算：`<轮询、结论等待、跟进、复现、拒绝窗口、修复>`
+- 可选机器人令牌功能：`<无、文件下载，或可编辑的操作状态>`
 
 从[`configuration.example.yaml`](./templates/configuration.example.yaml)和[`feature-map.example.md`](./skills/reproduce-and-fix-issues/references/feature-map.example.md)开始。将它们复制并填充到此包之外，例如在 `.cursor/benny/` 下。将秘密值保存在秘密管理者或环境中。
 

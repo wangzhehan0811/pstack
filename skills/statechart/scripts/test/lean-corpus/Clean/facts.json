@@ -23,7 +23,7 @@
       "isUserDef": false,
       "module": "Clean",
       "line": 14,
-      "doc": "Every natural number has an even double.",
+      "doc": "每个自然数的两倍都是偶数。",
       "statement": "∀ (n : Nat), ∃ k, Clean.double n = 2 * k",
       "group": [
         "Clean.main"
@@ -84,7 +84,7 @@
       "isUserDef": false,
       "module": "Clean",
       "line": 9,
-      "doc": "Helper for successor doubling.",
+      "doc": "关于后继数加倍的辅助引理。",
       "statement": "∀ (n : Nat), Clean.double (n + 1) = Clean.double n + 2",
       "group": [
         "Clean.double_succ"
@@ -114,7 +114,7 @@
       "isUserDef": false,
       "module": "Clean",
       "line": 4,
-      "doc": "Doubling a natural number preserves zero.",
+      "doc": "零的两倍仍为零。",
       "statement": "0 + 0 = 0",
       "group": [
         "Clean.double_zero"

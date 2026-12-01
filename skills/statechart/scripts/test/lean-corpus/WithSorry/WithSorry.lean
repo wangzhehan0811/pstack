@@ -1,6 +1,6 @@
 namespace WithSorry
 
-/-- Unfinished helper lemma. -/
+/-- 尚未完成证明的辅助引理。 -/
 theorem bad_helper (n : Nat) : n + 1 > 0 := by
   sorry
 

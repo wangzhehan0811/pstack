@@ -23,7 +23,7 @@ description: "配置 pstack 每个角色使用哪些模型以及推理预算。�
 枚举您可以在此会话中传递给子代理的型号标识（Cursor `Task`、Claude Code `Agent`、OpenCode `task`、Codex `spawn_agent`）。那是可靠的来源。如果您的运行环境还有一个列出用户模型的命令，则出于完整性考虑更喜欢它（例如 `opencode models` 或 `pi --list-models`）。如果您无法检测到任何内容，请要求用户粘贴他们有权访问的标识。切勿写下您尚未确认可用的真实标识。别名 `inherit-parent` 和 `auto` 始终有效，即使未检测到标识也是如此。
 
 <a id="2-load-current-state"></a>
-### 2. 负载当前状态
+### 2. 读取当前状态
 
 默认的角色到模型映射是下面步骤 5 中所示的规则形状。如果设置文件已存在，则读取该文件并将其 `# budget` 行及其角色值视为当前选择。否则从这些默认值开始。角色不在步骤 5 中的线路（例如 `hardest tasks`、`architect runners`、`reflect tooling` 或 `why investigators`）来自已停用的角色。放下它。
 
@@ -38,7 +38,7 @@ description: "配置 pstack 每个角色使用哪些模型以及推理预算。�
 每个其他值都是用户的选择并保留，包括任何其他角色中的旧标识以及每个 `inherit-parent` 或 `auto` 值。告诉用户您替换了哪些值。
 
 <a id="3-budget-map-and-confirm"></a>
-### 3. 预算、地图并确认
+### 3. 确定预算、映射模型并确认
 
 **(a) 询问预算。** 优先使用结构化问题工具（Cursor 中的 `AskQuestion`、Claude Code 中的 `AskUserQuestion`、OpenCode 中的 `question`）而不是自由文本。为这三个选项提供这些确切的标签，并在规则记录一项时命名当前预算。如果没有规则，则假设 `large` 与技能默认值匹配。
 
@@ -62,11 +62,11 @@ description: "配置 pstack 每个角色使用哪些模型以及推理预算。�
 
 ```
 ---
-description: pstack per-role model choices (overrides skill defaults)
+description: pstack 各角色的模型配置（覆盖技能默认值）
 alwaysApply: true
 ---
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model` and spawn a general-purpose subagent). Alias entries in a panel list still count toward its fan-out.
+# pstack 模型配置：每个角色一行；删除某行即可恢复该角色的技能默认值。
+# 值为 `inherit-parent` 或 `auto` 时，角色使用父对话模型：省略子代理的 `model` 参数，启动通用子代理。评审小组列表中的别名条目也计入并行数量。
 # defaults: 3
 # budget: large (xhigh)
 feature, refactoring: claude-opus-5-5-xhigh-fast

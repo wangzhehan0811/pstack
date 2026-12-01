@@ -39,7 +39,7 @@
 有时您在进行任何修复之前都需要先找到原因。对于实时症状，例如泄漏、空闲的 CPU 旋转或视觉故障，[运行时取证操作手册](../../skills/poteto-mode/playbooks/runtime-forensics.md) 会检测运行过程。对于您已经捕获的配置文件，[跟踪取证操作手册](../../skills/poteto-mode/playbooks/trace-forensics.md) 会读取产物并将热帧映射到源。两者都返回诊断结果，而不是修复结果：
 
 ```text
-/poteto-mode here's a cpuprofile from the slow startup.告诉我时间都去哪儿了以及哪些源代码行拥有它。还没有修复。
+/poteto-mode 这是启动缓慢时采集的 cpuprofile。请说明时间耗在哪里，并定位到对应源码行，暂时不要修复。
 ```
 
 <a id="write-the-failing-test-first-with-tdd"></a>

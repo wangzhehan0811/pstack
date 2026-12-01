@@ -17,20 +17,20 @@
 #### 用户如何到达那里
 
 - 点击路径：`<screen> -> <menu, tab, or panel> -> <control>`
-- 键盘快捷键：`<shortcut or none>`
+- 键盘快捷键：`<快捷键，或填无>`
 
 <a id="how-the-control-adapter-drives-it"></a>
 #### 控制适配器如何驱动它
 
 - `<adapter action>` 与 `<inputs>` 应为 `<visible result>`。
-- 复位：`<how the adapter returns to a fresh state>`。
+- 复位：`<适配器如何恢复初始状态>`。
 
 <a id="stable-selectors"></a>
 #### 稳定的选择器
 
-- `<role and accessible name>`
+- `<角色与无障碍名称>`
 - `<ARIA relationship>`
-- `<data-component or purpose-named data attribute>`
+- `<data-component 属性，或按用途命名的 data 属性>`
 
 切勿使用生成的 CSS 或 StyleX 类、动态哈希、子索引或脆弱的 DOM 位置。
 
@@ -50,21 +50,21 @@
 - 授权：`<account state>`
 - 数据：`<fixture>`
 - 权限：`<role>`
-- 标志: `<flag or none>`
+- 标志: `<参数开关，或填无>`
 - 服务：`<required availability>`
 
 <a id="evidence-and-cross-check"></a>
 #### 证据和交叉检查
 
-- 截图：`<app identity, feature, and discriminating state>`
-- 视频：`<entry path, interaction, and final state>`
-- 核对：`<read-only state or value that confirms the UI>`
+- 截图：`<应用标识、功能及用于区分结果的状态>`
+- 视频：`<入口路径、交互过程和最终状态>`
+- 核对：`<用于核对界面的只读状态或数值>`
 
 <a id="gotchas"></a>
 #### 陷阱
 
-- `<known dead end or wrong surface>`
-- `<safe environment translation>`
+- `<已知无法走通的路径或错误操作界面>`
+- `<安全的环境适配方式>`
 
 <a id="fictional-example"></a>
 ## 虚构的例子
